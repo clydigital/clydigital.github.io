@@ -1,3 +1,4 @@
+import {loadCoverageSummary} from "./market-coverage-summary.mjs?v=20261130-coverage1";
 import {mountTradeBrief,initOpenTradeBrief} from "./ema-trade-brief.mjs?v=20261130-conditions1";
 // Generic, owner-only rendering. No private research or portfolio data in this asset.
 export const CONTRACT="ps-investment-intelligence/1";
@@ -127,7 +128,17 @@ export function mountInvestmentIntelligence(page,main,raw,options={}){
  const p=readEdition(raw);const root=el("section",undefined,"ps-investment-intelligence");root.id="ps-investment-intelligence";
  const header=el("header",undefined,"ps-recap-intro");header.append(el("p","POWER STACK / INVESTMENT INTELLIGENCE","ps-recap-kicker"),el("h1",({index:"Is this a good time to invest?",ideas:"Investment opportunities",sectors:"Sector rotation & exposure",research:"Market evidence & scenarios",portfolio:"Portfolio risk & allocation",decisions:"Investment decision records",archive:"Research editions & history"})[page]||"Investment intelligence"));root.append(header);
  if(!p){root.append(el("p","No approved manual investment-intelligence edition available. Existing research and decision history remain accessible."));}
- else{header.append(el("p","Manual research edition · "+p.asOf+" · not streaming market data"));if(p.classification?.kind==="CLASSIFICATION_ONLY"){line(header,"Classification-only update","Underlying research as of "+(str(p.classification.researchAsOf)||"unknown")+"; prices, decisions and evidence are unchanged.");line(header,"Taxonomy basis",p.classification.basis);}if(p.marketCoverage){const m=p.marketCoverage;line(header,"Bluebelly coverage",m.sourceDated+" / "+m.tracked+" source-dated; "+m.unavailable+" unavailable");line(header,"Observation sessions",Object.entries(m.sessionDates||{}).map(([d,n])=>d+": "+n).join(" · "));}
+ else{header.append(el("p","Manual research edition · "+p.asOf+" · not streaming market data"));if(p.classification?.kind==="CLASSIFICATION_ONLY"){line(header,"Classification-only update","Underlying research as of "+(str(p.classification.researchAsOf)||"unknown")+"; prices, decisions and evidence are unchanged.");line(header,"Taxonomy basis",p.classification.basis);}if(p.marketCoverage){const m=p.marketCoverage;line(header,"Archived edition coverage",m.sourceDated+" / "+m.tracked+" source-dated; "+m.unavailable+" unavailable");line(header,"Archived observation sessions",Object.entries(m.sessionDates||{}).map(([d,n])=>d+": "+n).join(" · "));}
+ if(page==="index"){
+ const current=el("div",undefined,"ps-recap-fact");current.setAttribute("role","status");current.append(el("p","Checking current Bluebelly coverage…"));header.append(current);
+ loadCoverageSummary().then(m=>{if(!current.isConnected)return;current.replaceChildren();if(!m){line(current,"Current Bluebelly coverage","Unavailable or not verified. Archived counts above are not current.");return;}
+ const c=m.coverage,q=m.quality;line(current,"Bluebelly coverage",c.sourceDated+" / "+c.tracked+" source-dated; "+c.unavailable+" unavailable");
+ line(current,"Observation sessions",Object.entries(m.sessionDates).sort(([a],[b])=>a.localeCompare(b)).map(([d,n])=>d+": "+n).join(" · "));
+ line(current,"US completed-session freshness",q.latestUs+" / "+c.US+" on "+q.expectedUsSession+" · "+q.behindUs+" behind · "+q.unavailableUs+" unavailable");
+ line(current,"Local markets",q.datedLocal+" dated; exchange-calendar freshness not verified");
+ line(current,"Coverage checked",m.generatedAt+" · market monitor "+m.monitorUpdatedAt+" · delayed observations, not streaming");
+ });
+ }
  if(["index","ideas","research"].includes(page))observedConditions(root,p,options);
  if(page==="index"){macro(root,p);sectors(root,p);divergences(root,p);technical(root,p);opportunities(root,p);}
  if(page==="sectors"){sectors(root,p);opportunities(root,p);scenarioRisk(root,p)}
