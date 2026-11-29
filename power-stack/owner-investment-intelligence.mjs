@@ -80,6 +80,46 @@ function opportunities(root,p){const n=section(root,"05 / Fundamental Watch & op
  overview.append(el("h3","Research categories","ps-recap-class-heading"));for(const [name,count] of classificationGroups(rows,"sector")){const b=el("button",name+" · "+count);b.type="button";b.addEventListener("click",()=>{sector.value=name;industry.value="All industries";region.value="All regions";theme.value="All themes";input.value="";browse.open=true;render();});overview.append(b);}overview.append(el("p","Candidate counts, not portfolio weights. Classification describes primary business exposure; it is not a buy signal or an official industry index.","ps-recap-lead"));
 }
 function scenarioRisk(root,p){const n=section(root,"Scenario playbook & portfolio risk");const grid=el("div",undefined,"ps-recap-scenario-grid");for(const x of list(p.scenarios)){if(!obj(x))continue;const card=el("article",undefined,"ps-recap-visual-card");card.append(el("h3",str(x.name)||"Scenario"));line(card,"Mechanism",x.mechanism);const flow=el("div",undefined,"ps-recap-flow");line(flow,"Beneficiaries",x.beneficiaries);line(flow,"Vulnerable",x.vulnerable);line(flow,"Response",x.response);card.append(flow);const more=details(card,"Confirmation, countercase and invalidation");line(more,"Supporting view",x.why);line(more,"Counterevidence",x.countercase);line(more,"Leading indicators",x.triggers);line(more,"Invalidation",x.invalidation);grid.append(card)}n.append(grid);const full=details(n,"Full scenario records");records(full,p.scenarios,[["mechanism","Causal chain"],["why","Supporting view"],["countercase","Counterevidence"],["triggers","Leading indicators"],["beneficiaries","Beneficiaries"],["vulnerable","Vulnerable sectors"],["response","Positioning"],["invalidation","Invalidation"]]);records(n,p.hedges,[["risk","Risk targeted"],["mechanism","Hedge mechanism"],["cost","Cost, carry and FX"],["failure","Failure condition"],["response","Portfolio response"]]);line(n,"Portfolio overlap",p.portfolio?.overlap);line(n,"Capital recycling",p.portfolio?.capitalRecycling);line(n,"Broker evidence",p.portfolio?.brokerStatus);}
+
+/** Owner edition only; generic presentation, never a decision filter. */
+function observedConditions(root,p){
+ const review=p.watchlistReview||{},m=review.monitoringInstructions||{},rows=m.rows;
+ if(!obj(rows))return;
+ const entries=Object.entries(rows).filter(([ticker,x])=>/^[A-Z0-9][A-Z0-9.\-]{0,17}$/.test(ticker)&&obj(x));
+ if(!entries.length)return;
+ const n=section(root,"Current conditions · dated research","Observations first; prior analyst views are optional. No mandatory EMA or framework pass. This edition is not a live quote; shared market feeds update independently.");
+ n.id="ps-conditions-first";
+ const number=(v,d=2)=>Number.isFinite(v)?v.toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+ const pct=(v,suffix="%")=>Number.isFinite(v)?(v>0?"+":"")+number(v)+suffix:"—";
+ const money=(v,c)=>Number.isFinite(v)?(str(c)||"")+" "+number(v,Math.abs(v)<10?3:2):"—";
+ const table=(host,headers,data)=>{const wrap=el("div");wrap.style.overflowX="auto";const t=el("table");t.style.width="100%";const head=el("thead"),tr=el("tr");headers.forEach(x=>tr.append(el("th",x)));head.append(tr);t.append(head);const body=el("tbody");for(const r of data){const row=el("tr");r.forEach((x,i)=>row.append(el(i===0?"th":"td",x)));body.append(row)}t.append(body);wrap.append(t);host.append(wrap)};
+ const frames=x=>list(x.observedLevels??x.levels).filter(obj);
+ line(n,"Observation session",str(m.baselineSession)||str(review.asOf)||"Unknown");
+ line(n,"Coverage",entries.length+" reviewed names · "+entries.filter(([,x])=>frames(x).some(b=>b.frame==="D")).length+" daily · "+entries.filter(([,x])=>frames(x).some(b=>b.frame==="W")).length+" weekly · "+entries.filter(([,x])=>frames(x).some(b=>b.frame==="M")).length+" monthly (at least one period; not full coverage)");
+ const market=details(n,"Market reference levels",true);
+ table(market,["Asset","Dated close","1D","3D","5D","Reference levels","Next levels"],Object.entries(m.benchmarks||{}).map(([t,x])=>[t,number(x.price),pct(x.returns?.d1),pct(x.returns?.d3),pct(x.returns?.d5),list(x.support).map(v=>number(v)).join(" / ")||"—",list(x.confirm).map(v=>number(v)).join(" / ")||"—"]));
+ const div=details(n,"Matched relative returns (pp)",true);
+ table(div,["Pair","1D","3D","5D"],list(m.divergences).map(x=>[str(x.pair),...[0,1,2].map(i=>pct(x.spreadPP?.[i]," pp"))]));
+ const credit=details(n,"Dated credit conditions");
+ line(credit,"As of",str(m.credit?.asOf)||"Unavailable");
+ for(const k of ["HY","IG","BBB","BB"])if(Number.isFinite(m.credit?.[k]))line(credit,k,m.credit[k]+" bps");
+ line(credit,"Analyst context",m.credit?.warning);
+ const browse=details(n,"All "+entries.length+" stock observations · search",true);
+ const search=el("input");search.type="search";search.placeholder="Ticker, company, sector…";search.setAttribute("aria-label","Search stock observations");const count=el("p");count.setAttribute("role","status");const host=el("div");browse.append(search,count,host);
+ const universe=new Map(opportunityRows(p).map(x=>[x.ticker,x]));
+ function render(){const term=str(search.value).toLowerCase();const found=entries.filter(([ticker])=>{const u=universe.get(ticker)||{};return [ticker,u.name,u.industry,u.sector].map(str).join(" ").toLowerCase().includes(term)});count.textContent=found.length+" of "+entries.length+" reviewed stocks";host.replaceChildren();
+ for(const [ticker,x] of found){const r=review.rows?.[ticker]||{},raw=r.raw||{},model=r.model||{},ret=x.returns||{},bands=frames(x),u=universe.get(ticker)||{};const d=details(host,ticker+" · "+money(x.price,x.currency)+" · "+[ret.d1,ret.d3,ret.d5].map(v=>pct(v)).join(" / "));line(d,"Company / sector",[str(u.name),str(u.industry)].filter(Boolean).join(" · "));line(d,"Price session",str(x.asOf)||"Unknown");const source=safeUrl(raw.priceSource);if(source){const a=el("a","Dated price source");a.href=source;a.target="_blank";a.rel="noopener noreferrer";d.append(a)}
+ if(bands.length){table(d,["Band","Date","Period close","Lower","EMA","Upper","Position","Prior","Last exit","Price vs lower","Price vs upper"],bands.map(b=>[str(b.frame)+b.period,str(b.asOf),number(b.close),number(b.lower),number(b.ema),number(b.upper),str(b.state)||"—",str(b.priorState)||"—",b.lastExit?[str(b.lastExit.direction),str(b.lastExit.asOf)].filter(Boolean).join(" · "):"—",pct(b.distanceToLowerPct),pct(b.distanceToUpperPct)]));line(d,"Unavailable EMA periods",["D","W","M"].flatMap(f=>[20,50,100,200].filter(k=>!bands.some(b=>b.frame===f&&b.period===k)).map(k=>f+k)).join(", ")||"None");}else line(d,"Technical coverage",raw.techStatus==="VALUATION_ONLY_REAL_ESTATE"?"Valuation only":"Unavailable — no inferred signal");
+ const rel=Object.entries(x.relativeSpreadPP||{});if(rel.length)table(d,["Benchmark","1D","3D","5D"],rel.map(([k,v])=>[k,...[0,1,2].map(i=>pct(v?.[i]," pp"))]));
+ line(d,"P/E (retained dated source)",number(raw.ttm)+" trailing / "+number(raw.fwd)+" forward"+(Number.isFinite(raw.pffo)?" · P/FFO "+number(raw.pffo):""));const ratio=safeUrl(raw.ratioSource);if(ratio){const a=el("a","Ratio source");a.href=ratio;a.target="_blank";a.rel="noopener noreferrer";d.append(a)}
+ if(Number.isFinite(model.base)){table(d,["Subjective scenario","Future value","Implied return"],[["Bear",money(model.bear,x.currency),pct(model.bearReturn)],["Base",money(model.base,x.currency),pct(model.baseReturn)],["Bull",money(model.bull,x.currency),pct(model.bullReturn)]]);line(d,"Assumptions",model.basis);line(d,"Subjective valuation reference",money(x.valuationCeiling,x.currency));}else line(d,"Valuation","Scenario model unavailable");
+ const opinion=details(d,"Analyst interpretation · optional");line(opinion,"View",x.analystInterpretation);line(opinion,"Prior stance",x.stance);line(opinion,"Status","Not an order, consensus valuation or mandatory eligibility test.");
+ }}
+ search.addEventListener("input",render);render();
+ const analysts=details(n,"External analyst levels and counterviews · "+list(m.analysts).length,true);
+ for(const a of list(m.analysts)){const card=el("article",undefined,"ps-recap-visual-card");card.append(el("h3",str(a.source)+" · "+str(a.asset)));line(card,"Source date",[str(a.date),str(a.timecode),str(a.status)].filter(Boolean).join(" · "));line(card,"Level",Array.isArray(a.level)?a.level.map(v=>number(v)).join(" / "):Number.isFinite(a.level)?number(a.level):"Numeric level not recovered");line(card,"Attributed view",a.view);const url=safeUrl(a.video);if(url){const l=el("a","Original source / timecode");l.href=url;l.target="_blank";l.rel="noopener noreferrer";card.append(l)}analysts.append(card)}
+}
+
 export function mountInvestmentIntelligence(page,main,raw,options={}){
  if(!activePages.has(page)||!main||main.querySelector("#ps-investment-intelligence"))return;
  const source=main.querySelector("#ps-investment-intelligence-data");if(source)source.hidden=true;
@@ -87,6 +127,7 @@ export function mountInvestmentIntelligence(page,main,raw,options={}){
  const header=el("header",undefined,"ps-recap-intro");header.append(el("p","POWER STACK / INVESTMENT INTELLIGENCE","ps-recap-kicker"),el("h1",({index:"Is this a good time to invest?",ideas:"Investment opportunities",sectors:"Sector rotation & exposure",research:"Market evidence & scenarios",portfolio:"Portfolio risk & allocation",decisions:"Investment decision records",archive:"Research editions & history"})[page]||"Investment intelligence"));root.append(header);
  if(!p){root.append(el("p","No approved manual investment-intelligence edition available. Existing research and decision history remain accessible."));}
  else{header.append(el("p","Manual research edition · "+p.asOf+" · not streaming market data"));if(p.classification?.kind==="CLASSIFICATION_ONLY"){line(header,"Classification-only update","Underlying research as of "+(str(p.classification.researchAsOf)||"unknown")+"; prices, decisions and evidence are unchanged.");line(header,"Taxonomy basis",p.classification.basis);}if(p.marketCoverage){const m=p.marketCoverage;line(header,"Bluebelly coverage",m.sourceDated+" / "+m.tracked+" source-dated; "+m.unavailable+" unavailable");line(header,"Observation sessions",Object.entries(m.sessionDates||{}).map(([d,n])=>d+": "+n).join(" · "));}
+ if(["index","ideas","research"].includes(page))observedConditions(root,p);
  if(page==="index"){macro(root,p);sectors(root,p);divergences(root,p);technical(root,p);opportunities(root,p);}
  if(page==="sectors"){sectors(root,p);opportunities(root,p);scenarioRisk(root,p)}
  if(page==="ideas"){opportunities(root,p);technical(root,p)}
