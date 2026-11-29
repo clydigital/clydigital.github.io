@@ -6,3 +6,11 @@ test("weekly and monthly anchored boundary observations surface as watch states"
 
 import {OPEN_FEED_TIMEOUT_MS} from "../ema-trade-brief.mjs";
 test("cold monitor budget accommodates the upstream bounded batches",()=>assert.ok(OPEN_FEED_TIMEOUT_MS>=60000&&OPEN_FEED_TIMEOUT_MS<=120000));
+
+import {mountCurrentConditions} from "../ema-trade-brief.mjs";
+test("shared market observations keep unavailable and valuation-only names",()=>{
+ class N{constructor(t){this.tag=t;this.nodes=[];this.style={};this.value="";this._text="";this.handlers={}}append(...x){this.nodes.push(...x)}replaceChildren(...x){this.nodes=x}setAttribute(){}addEventListener(k,f){this.handlers[k]=f}set textContent(v){this._text=String(v);this.nodes=[]}get textContent(){return this._text+this.nodes.map(n=>n.textContent).join("")}all(){return [this,...this.nodes.flatMap(n=>n.all())]}}
+ const previous=globalThis.document;globalThis.document={createElement:t=>new N(t),createTextNode:t=>{const n=new N("text");n.textContent=t;return n}};
+ try{const h=new N("main");mountCurrentConditions(h,[row(),{...row(),ticker:"MAA"},{ticker:"MISSING",company:"Missing",status:"MONITORED_UNAVAILABLE"}],now);assert.match(h.textContent,/3 of 3 monitored instruments/);assert.match(h.textContent,/Valuation-only property research/);assert.match(h.textContent,/No validated matching EMA history/);assert.match(h.textContent,/D 20 EMA/);const search=h.all().find(x=>x.tag==="input");search.value="MISSING";search.handlers.input();assert.match(h.textContent,/1 of 3 monitored instruments/);assert.match(h.textContent,/MISSING/);}
+ finally{globalThis.document=previous}
+});
