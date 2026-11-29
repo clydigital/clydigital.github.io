@@ -1,4 +1,4 @@
-import {mountTradeBrief} from "./ema-trade-brief.mjs?v=20261127-dwm1";
+import {mountTradeBrief,initOpenTradeBrief} from "./ema-trade-brief.mjs?v=20261130-conditions1";
 // Generic, owner-only rendering. No private research or portfolio data in this asset.
 export const CONTRACT="ps-investment-intelligence/1";
 const list=x=>Array.isArray(x)?x:[];
@@ -82,13 +82,14 @@ function opportunities(root,p){const n=section(root,"05 / Fundamental Watch & op
 function scenarioRisk(root,p){const n=section(root,"Scenario playbook & portfolio risk");const grid=el("div",undefined,"ps-recap-scenario-grid");for(const x of list(p.scenarios)){if(!obj(x))continue;const card=el("article",undefined,"ps-recap-visual-card");card.append(el("h3",str(x.name)||"Scenario"));line(card,"Mechanism",x.mechanism);const flow=el("div",undefined,"ps-recap-flow");line(flow,"Beneficiaries",x.beneficiaries);line(flow,"Vulnerable",x.vulnerable);line(flow,"Response",x.response);card.append(flow);const more=details(card,"Confirmation, countercase and invalidation");line(more,"Supporting view",x.why);line(more,"Counterevidence",x.countercase);line(more,"Leading indicators",x.triggers);line(more,"Invalidation",x.invalidation);grid.append(card)}n.append(grid);const full=details(n,"Full scenario records");records(full,p.scenarios,[["mechanism","Causal chain"],["why","Supporting view"],["countercase","Counterevidence"],["triggers","Leading indicators"],["beneficiaries","Beneficiaries"],["vulnerable","Vulnerable sectors"],["response","Positioning"],["invalidation","Invalidation"]]);records(n,p.hedges,[["risk","Risk targeted"],["mechanism","Hedge mechanism"],["cost","Cost, carry and FX"],["failure","Failure condition"],["response","Portfolio response"]]);line(n,"Portfolio overlap",p.portfolio?.overlap);line(n,"Capital recycling",p.portfolio?.capitalRecycling);line(n,"Broker evidence",p.portfolio?.brokerStatus);}
 
 /** Owner edition only; generic presentation, never a decision filter. */
-function observedConditions(root,p){
+function observedConditions(root,p,options={}){
  const review=p.watchlistReview||{},m=review.monitoringInstructions||{},rows=m.rows;
  if(!obj(rows))return;
  const entries=Object.entries(rows).filter(([ticker,x])=>/^[A-Z0-9][A-Z0-9.\-]{0,17}$/.test(ticker)&&obj(x));
  if(!entries.length)return;
  const n=section(root,"Current conditions · dated research","Observations first; prior analyst views are optional. No mandatory EMA or framework pass. This edition is not a live quote; shared market feeds update independently.");
  n.id="ps-conditions-first";
+ if(typeof window!=="undefined"&&!options.localCopy){const live=el("div");n.append(live);void initOpenTradeBrief(live).catch(()=>{live.textContent="Shared market conditions unavailable; dated research remains below."});}
  const number=(v,d=2)=>Number.isFinite(v)?v.toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
  const pct=(v,suffix="%")=>Number.isFinite(v)?(v>0?"+":"")+number(v)+suffix:"—";
  const money=(v,c)=>Number.isFinite(v)?(str(c)||"")+" "+number(v,Math.abs(v)<10?3:2):"—";
@@ -127,7 +128,7 @@ export function mountInvestmentIntelligence(page,main,raw,options={}){
  const header=el("header",undefined,"ps-recap-intro");header.append(el("p","POWER STACK / INVESTMENT INTELLIGENCE","ps-recap-kicker"),el("h1",({index:"Is this a good time to invest?",ideas:"Investment opportunities",sectors:"Sector rotation & exposure",research:"Market evidence & scenarios",portfolio:"Portfolio risk & allocation",decisions:"Investment decision records",archive:"Research editions & history"})[page]||"Investment intelligence"));root.append(header);
  if(!p){root.append(el("p","No approved manual investment-intelligence edition available. Existing research and decision history remain accessible."));}
  else{header.append(el("p","Manual research edition · "+p.asOf+" · not streaming market data"));if(p.classification?.kind==="CLASSIFICATION_ONLY"){line(header,"Classification-only update","Underlying research as of "+(str(p.classification.researchAsOf)||"unknown")+"; prices, decisions and evidence are unchanged.");line(header,"Taxonomy basis",p.classification.basis);}if(p.marketCoverage){const m=p.marketCoverage;line(header,"Bluebelly coverage",m.sourceDated+" / "+m.tracked+" source-dated; "+m.unavailable+" unavailable");line(header,"Observation sessions",Object.entries(m.sessionDates||{}).map(([d,n])=>d+": "+n).join(" · "));}
- if(["index","ideas","research"].includes(page))observedConditions(root,p);
+ if(["index","ideas","research"].includes(page))observedConditions(root,p,options);
  if(page==="index"){macro(root,p);sectors(root,p);divergences(root,p);technical(root,p);opportunities(root,p);}
  if(page==="sectors"){sectors(root,p);opportunities(root,p);scenarioRisk(root,p)}
  if(page==="ideas"){opportunities(root,p);technical(root,p)}
