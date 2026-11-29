@@ -87,6 +87,21 @@ export function renderTradeCard(t){
 
  const d=node("details");d.append(node("summary","Daily / weekly / monthly levels & evidence"));for(const v of t.levels){let note=v.frame+" "+v.period+" EMA "+price(v.ema)+" · "+price(v.lower)+" – "+price(v.upper)+" · "+v.side+" EMA";if(v.anchorDay)note+=" · anchor "+v.anchorDay;if(v.bandRespect?.status)note+=" · "+v.bandRespect.status;const h=list(v.closeHolds).filter(x=>x.status==="HOLD_CONFIRMED");if(h.length)note+=" · "+h.map(x=>x.boundary+" "+x.direction+" "+x.consecutiveCloses+" daily closes").join(", ");d.append(node("p",note));}source(d,t.sourceUrl);c.append(d);return c;
 }
+
+/** Source-dated coverage is an observation, not a directional trade screen. */
+export function mountCurrentConditions(host,rows,now=new Date()){
+ const all=list(rows),wrap=node("section",undefined,"ps-recap-visual-card");
+ wrap.append(node("h3","Shared market conditions · automatically read on page load"),node("p","All listed assets, including unavailable and conflicting readings. Higher-frame bands are prior completed anchors evaluated against the dated daily close, not native W/M close signals. Research valuations remain separate."));
+ const search=node("input");search.type="search";search.placeholder="Search market conditions";search.setAttribute("aria-label","Search current market conditions");const status=node("p");status.setAttribute("role","status");const results=node("div");wrap.append(search,status,results);
+ function render(){const q=String(search.value||"").toLowerCase().trim(),found=all.filter(r=>[r.ticker,r.company,r.theme].join(" ").toLowerCase().includes(q));status.textContent=found.length+" of "+all.length+" monitored instruments · "+found.filter(r=>r.status==="SOURCE_DATED").length+" source-dated";results.replaceChildren();
+ for(const r of found){const d=node("details");const obs=tradeObservation(r,now);const price=r.status==="SOURCE_DATED"&&finite(r.price)?fmt(r.price,r.currency)+" · "+r.asOf:"Unavailable";d.append(node("summary",r.ticker+" · "+price+" · "+[r.changePct,r.change3dPct,r.change5dPct].map(v=>finite(v)?(v>0?"+":"")+v.toFixed(2)+"%":"—").join(" / ")));fact(d,"1D / 3D / 5D","Matched source returns; missing is not zero.");
+ fact(d,"Session status",r.sessionFreshness||r.unavailableReason||r.status);if(r.sourceUrl)source(d,r.sourceUrl);
+ if(obs){fact(d,"Coverage",obs.verified?"Session continuity verified":"Dated levels only; continuity not verified");for(const b of obs.levels){fact(d,b.frame+" "+b.period+" EMA",fmt(b.ema,r.currency)+" · lower "+fmt(b.lower,r.currency)+" · upper "+fmt(b.upper,r.currency)+" · "+String(b.band||"unknown")+" · "+String(b.side||"unknown")+" EMA"+(b.anchorDay?" · anchor "+b.anchorDay:"")+" · "+b.distancePct.toFixed(2)+"% vs EMA");}const missing=["D","W","M"].flatMap(f=>[20,50,100,200].filter(k=>!obs.levels.some(b=>b.frame===f&&b.period===k)).map(k=>f+k));fact(d,"Unavailable periods",missing.join(", ")||"None");if(obs.events.length)fact(d,"Observed events",obs.events.map(e=>e.frame+e.period+" "+e.boundary+" "+e.direction+" "+e.kind+" · "+e.asOf).join(" / "));
+ }else fact(d,"Technical coverage",String(r.theme||"").toUpperCase()==="REAL_ESTATE"||realEstate.has(r.ticker)?"Valuation-only property research":"No validated matching EMA history; no inferred signal");results.append(d);
+ }}
+ search.addEventListener("input",render);render();host.append(wrap);
+}
+
 export function mountTradeBrief(host,rows,now=new Date()){
  const ranked=rankedTrades(rows,now),active=ranked.filter(x=>x.side).length;
  host.append(node("p",ranked.length+" instruments with usable dated EMA levels · "+active+" conditional directional watches · D/W/M only. Weekly and monthly bands use completed prior periods; crosses and holds count daily price observations, not weekly/monthly closes.","ps-open-muted"));
@@ -102,5 +117,6 @@ export async function initOpenTradeBrief(host,loader=()=>loadBluebellyStockCover
  let p=null;try{p=await loader()}catch{}
  host.replaceChildren();
  if(!p){host.append(node("p","Bluebelly EMA feed unavailable or failed validation. Historical reference levels are below; no current signals."));const retry=node("button","Retry Bluebelly data");retry.type="button";retry.addEventListener("click",()=>{retry.disabled=true;void initOpenTradeBrief(host,loader);},{once:true});host.append(retry);return;}
- mountTradeBrief(host,p.rows);
+ mountCurrentConditions(host,p.rows);
+ const optional=node("details");optional.append(node("summary","Optional analyst-style technical interpretation"));mountTradeBrief(optional,p.rows);host.append(optional);
 }
