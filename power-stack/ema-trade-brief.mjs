@@ -120,25 +120,25 @@ export function independentTapeRows(packet,now=new Date()){
  const seen=new Set(),out=[];
  const currencies=new Set(["USD","HKD","MYR","CNY","EUR","DKK","KRW","TWD","GBP","JPY","SGD","CHF","CAD","AUD","NOK","SEK","INR"]);
  for(const r of packet.rows){
-  if(!r||typeof r.ticker!=="string"||!/^[A-Z0-9][A-Z0-9.\-]{0,17}$/.test(r.ticker)||seen.has(r.ticker)||!currencies.has(r.currency))continue;
+  if(!r||typeof r.ticker!=="string"||!/^[A-Z0-9][A-Z0-9.\-]{0,17}$/.test(r.ticker)||seen.has(r.ticker))continue;
   seen.add(r.ticker);
   let validSource=false;
   try{const u=new URL(r.sourceUrl);validSource=u.protocol==="https:"&&!u.username&&!u.password&&((["query1.finance.yahoo.com","query2.finance.yahoo.com"].includes(u.hostname)&&u.pathname.startsWith("/v8/finance/chart/"))||(u.hostname==="stooq.com"&&u.pathname==="/q/d/l/")||(r.ticker==="BTC"&&u.hostname==="api.coingecko.com"&&u.pathname==="/api/v3/coins/bitcoin/market_chart"));}catch{}
   const dated=day(r.sessionDate)&&new Date(r.sessionDate+"T00:00:00Z").toISOString().slice(0,10)===r.sessionDate&&r.sessionDate<=now.toISOString().slice(0,10);
-  const available=validSource&&dated&&finite(r.close)&&r.close>0&&["CLOSED","STALE"].includes(r.status);
+  const available=currencies.has(r.currency)&&validSource&&dated&&finite(r.close)&&r.close>0&&["CLOSED","STALE"].includes(r.status);
   const age=available?days(now.toISOString().slice(0,10),r.sessionDate):null;
   out.push({ticker:r.ticker,currency:r.currency,session:available?r.sessionDate:null,price:available?r.close:null,status:!available?"UNAVAILABLE":r.status==="STALE"||age>8?"STALE":"DATED",moves:available?[r.changePct,r.change3dPct,r.change5dPct].map(v=>finite(v)?v:null):[null,null,null],source:available?r.sourceUrl:null});
  }
  return out;
 }
 export function mountIndependentTape(host,packet,now=new Date()){
- const rows=independentTapeRows(packet,now);host.replaceChildren();const d=node("details");d.open=true;d.append(node("summary","Independent PowerStack scheduled closes · "+rows.length+" listed"),node("p","Separate public delayed price tape. Dates and returns belong to this source only. No substitution into Bluebelly EMA bands, valuations or portfolio accounting."));
+ const rows=independentTapeRows(packet,now);host.replaceChildren();const d=node("details");d.append(node("summary","Independent PowerStack scheduled closes · "+rows.length+" listed"),node("p","Separate public delayed price tape. Dates and returns belong to this source only. No substitution into Bluebelly EMA bands, valuations or portfolio accounting."));
  if(!rows.length){d.append(node("p","Independent scheduled tape unavailable."));host.append(d);return;}
  const counts={};for(const r of rows)if(r.session)counts[r.session]=(counts[r.session]||0)+1;
- d.append(node("p",Object.entries(counts).sort((a,b)=>b[0].localeCompare(a[0])).map(([date,n])=>date+" · "+n).join(" / ")+" · "+rows.filter(r=>r.status==="STALE").length+" stale · "+rows.filter(r=>r.status==="UNAVAILABLE").length+" unavailable"));
+ host.append(node("p",Object.entries(counts).sort((a,b)=>b[0].localeCompare(a[0])).map(([date,n])=>date+" · "+n).join(" / ")+" · "+rows.filter(r=>r.status==="STALE").length+" stale · "+rows.filter(r=>r.status==="UNAVAILABLE").length+" unavailable"));
  const search=node("input");search.type="search";search.placeholder="Search independent closes";search.setAttribute("aria-label","Search independent closes");const results=node("div");d.append(search,results);
  function render(){results.replaceChildren();const q=String(search.value||"").trim().toUpperCase();for(const r of rows.filter(r=>r.ticker.includes(q))){const line=node("p",r.ticker+" · "+(r.price===null?"Unavailable":fmt(r.price,r.currency)+" · "+r.session+" · "+r.status+" · 1/3/5D "+r.moves.map(v=>finite(v)?(v>0?"+":"")+v.toFixed(2)+"%":"—").join(" / ")));if(r.source)source(line,r.source);results.append(line);}}
- search.addEventListener("input",render);render();host.append(d);
+ search.addEventListener("input",render);d.addEventListener("toggle",()=>{if(d.open&&!results.childNodes.length)render()});host.append(d);
 }
 export async function loadIndependentTape(fetcher=fetch){
  try{const r=await fetcher("./market-prices.json",{cache:"no-store",signal:AbortSignal.timeout(10000)});return r.ok?await r.json():null}catch{return null}

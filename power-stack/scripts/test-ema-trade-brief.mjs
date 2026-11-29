@@ -18,7 +18,7 @@ test("shared market observations keep unavailable and valuation-only names",()=>
 import {independentTapeRows} from "../ema-trade-brief.mjs";
 test("standalone tape retains source dates, stale status and distinct closes",()=>{
  const r={ticker:"TEST",currency:"USD",status:"CLOSED",sessionDate:"2026-11-27",close:101,changePct:1,sourceUrl:"https://query2.finance.yahoo.com/v8/finance/chart/TEST"};
- const p={contractVersion:"power-stack-public-prices/1",rows:[r,{...r,ticker:"STALE",sessionDate:"2026-11-19",status:"STALE"},{...r,ticker:"BAD",sourceUrl:"javascript:alert(1)"},{...r,ticker:"FUTURE",sessionDate:"2026-12-01"}]};
- const x=independentTapeRows(p,new Date("2026-11-29T19:00:00Z"));assert.equal(x[0].price,101);assert.equal(x[0].session,"2026-11-27");assert.equal(x[0].moves[1],null);assert.equal(x[1].status,"STALE");assert.equal(x[2].price,null);assert.equal(x[3].status,"UNAVAILABLE");
+ const p={contractVersion:"power-stack-public-prices/1",rows:[r,{...r,ticker:"STALE",sessionDate:"2026-11-19",status:"STALE"},{...r,ticker:"BAD",sourceUrl:"javascript:alert(1)"},{...r,ticker:"FUTURE",sessionDate:"2026-12-01"},{ticker:"6742UW",currency:null,status:"UNAVAILABLE",sessionDate:null,close:null}]};
+ const x=independentTapeRows(p,new Date("2026-11-29T19:00:00Z"));assert.equal(x[0].price,101);assert.equal(x[0].session,"2026-11-27");assert.equal(x[0].moves[1],null);assert.equal(x[1].status,"STALE");assert.equal(x[2].price,null);assert.equal(x[3].status,"UNAVAILABLE");assert.equal(x.length,5);assert.equal(x[4].ticker,"6742UW");assert.equal(x[4].price,null);assert.equal(x[4].status,"UNAVAILABLE");
  assert.equal(independentTapeRows({rows:[r]},now).length,0);
 });
