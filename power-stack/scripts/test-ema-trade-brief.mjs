@@ -14,3 +14,11 @@ test("shared market observations keep unavailable and valuation-only names",()=>
  try{const h=new N("main");mountCurrentConditions(h,[row(),{...row(),ticker:"MAA"},{ticker:"MISSING",company:"Missing",status:"MONITORED_UNAVAILABLE"}],now);assert.match(h.textContent,/3 of 3 monitored instruments/);assert.match(h.textContent,/Valuation-only property research/);assert.match(h.textContent,/No validated matching EMA history/);assert.match(h.textContent,/D 20 EMA/);const search=h.all().find(x=>x.tag==="input");search.value="MISSING";search.handlers.input();assert.match(h.textContent,/1 of 3 monitored instruments/);assert.match(h.textContent,/MISSING/);}
  finally{globalThis.document=previous}
 });
+
+import {independentTapeRows} from "../ema-trade-brief.mjs";
+test("standalone tape retains source dates, stale status and distinct closes",()=>{
+ const r={ticker:"TEST",currency:"USD",status:"CLOSED",sessionDate:"2026-11-27",close:101,changePct:1,sourceUrl:"https://query2.finance.yahoo.com/v8/finance/chart/TEST"};
+ const p={contractVersion:"power-stack-public-prices/1",rows:[r,{...r,ticker:"STALE",sessionDate:"2026-11-19",status:"STALE"},{...r,ticker:"BAD",sourceUrl:"javascript:alert(1)"},{...r,ticker:"FUTURE",sessionDate:"2026-12-01"}]};
+ const x=independentTapeRows(p,new Date("2026-11-29T19:00:00Z"));assert.equal(x[0].price,101);assert.equal(x[0].session,"2026-11-27");assert.equal(x[0].moves[1],null);assert.equal(x[1].status,"STALE");assert.equal(x[2].price,null);assert.equal(x[3].status,"UNAVAILABLE");
+ assert.equal(independentTapeRows({rows:[r]},now).length,0);
+});
