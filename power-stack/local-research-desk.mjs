@@ -15,5 +15,5 @@ export function mountLocalCopy(host,storage=localStorage){
  if(!p){host.append(node("p","No saved research edition on this browser. The market desk below is available without sign-in. To keep the latest private research edition here, unlock protected records once and save a local copy."));const a=node("a","Unlock protected records / save a local copy →");a.href="index.html?unlock=1";host.append(a);return;}
  const notice=node("p","Browser-local read-only edition · "+p.asOf+" · not refreshed from the private database. Market data below is separate. Verify the date before acting.");host.append(notice);
  const clear=node("button","Remove this browser copy");clear.type="button";clear.addEventListener("click",()=>{try{storage.removeItem(LOCAL_KEY);mountLocalCopy(host,storage);}catch{notice.textContent="Unable to remove local copy."}});host.append(clear);
- const view=node("div");host.append(view);mountInvestmentIntelligence("index",view,p);
+ const view=node("div");host.append(view);mountInvestmentIntelligence("index",view,p,{localCopy:true});
 }
