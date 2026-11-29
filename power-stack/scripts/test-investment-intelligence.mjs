@@ -125,3 +125,9 @@ test("industry labels, sector filters and grouped browsing work without altering
  assert.match(drawer.textContent,/Memory · 1/);assert.match(drawer.textContent,/Unclassified industry · 1/);assert.match(drawer.textContent,/RESEARCH \/ RECHECK/);
  }finally{globalThis.document=prior}
 });
+
+test("standalone reader shows every observed stock independent of EMA pass",()=>{
+ const prior=globalThis.document;globalThis.document={createElement:t=>new TestNode(t),createTextNode:t=>{const n=new TestNode("#text");n.textContent=t;return n}};
+ try{const main=new TestNode("main");const p={...edition([]),watchlistReview:{monitoringInstructions:{baselineSession:"2026-11-27",rows:{AAA:{price:10,currency:"USD",asOf:"2026-11-27",returns:{d1:-3,d3:2,d5:-1},observedLevels:[{frame:"D",period:20,state:"below",ema:12,lower:11,upper:13}],analystInterpretation:"Optional view"},BBB:{price:20,currency:"USD",asOf:"2026-11-27",observedLevels:[]}},analysts:[{source:"Test analyst",asset:"AAA",level:11,date:"2026-11-27",timecode:"1:23",video:"https://example.com/video"}]},rows:{AAA:{raw:{ttm:10},model:{base:15,bear:8,bull:20}},BBB:{raw:{techStatus:"NOT_REFRESHED"}}}}};mountInvestmentIntelligence("index",main,p);const panel=main.querySelector("#ps-conditions-first");assert.ok(panel);assert.match(panel.textContent,/2 of 2 reviewed stocks/);assert.match(panel.textContent,/below/);assert.match(panel.textContent,/Unavailable — no inferred signal/);assert.match(panel.textContent,/Analyst interpretation · optional/);assert.match(panel.textContent,/1:23/);assert.match(panel.textContent,/No mandatory EMA or framework pass/);const input=panel.all().find(x=>x.tagName==="input");input.value="BBB";input.listeners.input();assert.match(panel.textContent,/1 of 2 reviewed stocks/);
+ }finally{globalThis.document=prior}
+});
