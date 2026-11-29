@@ -1,4 +1,4 @@
-import {readEdition,mountInvestmentIntelligence} from "./owner-investment-intelligence.mjs?v=20261130-conditions1";
+import {readEdition,mountInvestmentIntelligence} from "./owner-investment-intelligence.mjs?v=20261130-coverage1";
 export const LOCAL_KEY="ps-local-research-edition/1";
 const node=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
 export function readLocalCopy(storage){try{return readEdition(storage.getItem(LOCAL_KEY));}catch{return null}}
