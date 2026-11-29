@@ -229,8 +229,8 @@ async function load(styleReady){
  if(PAGE!=="dossiers"){
   try{
    const edition=await editionPromise;
-   const {mountInvestmentIntelligence}=await import("./owner-investment-intelligence.mjs?v=20261127-industry1-dwm1");
-   if(authorised&&ownerId===user.id){mountInvestmentIntelligence(PAGE,content,edition);if(PAGE==="index"&&edition){const {offerLocalCopy}=await import("./local-research-desk.mjs?v=20261127-dwm1");offerLocalCopy(content,edition);}}
+   const {mountInvestmentIntelligence}=await import("./owner-investment-intelligence.mjs?v=20261130-conditions1");
+   if(authorised&&ownerId===user.id){mountInvestmentIntelligence(PAGE,content,edition);if(PAGE==="index"&&edition){const {offerLocalCopy}=await import("./local-research-desk.mjs?v=20261130-conditions1");offerLocalCopy(content,edition);}}
   }catch(error){console.error("Investment intelligence edition unavailable",error);}
  }
  if(PAGE==="index"){
@@ -314,7 +314,7 @@ async function openDesk(){
  document.body.classList.remove("ps-auth-pending","ps-fin-pulse","psr-landing-active");
  document.body.classList.add("ps-open-mode");
  for(const l of document.querySelectorAll("link[data-private-style]"))l.media="print";
- const local=$("ps-local-desk");if(local&&!local.dataset.loaded){local.dataset.loaded="1";try{const {mountLocalCopy}=await import("./local-research-desk.mjs?v=20261127-dwm1");mountLocalCopy(local);}catch{local.textContent="Local research copy unavailable.";}}
+ const local=$("ps-local-desk");if(local&&!local.dataset.loaded){local.dataset.loaded="1";try{const {mountLocalCopy}=await import("./local-research-desk.mjs?v=20261130-conditions1");mountLocalCopy(local);}catch{local.textContent="Local research copy unavailable.";}}
  const host=$("ps-open-ema");if(host&&!host.dataset.loaded){host.dataset.loaded="1";try{const {initOpenTradeBrief}=await import("./ema-trade-brief.mjs?v=20261127-dwm2");await initOpenTradeBrief(host);}catch{host.textContent="EMA feed unavailable; no current technical signal."}}
 }
 if(PAGE==="index"&&publicOverview&&!explicitUnlock){
