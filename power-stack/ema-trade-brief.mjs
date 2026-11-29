@@ -112,11 +112,48 @@ export function mountTradeBrief(host,rows,now=new Date()){
 // A cold canonical monitor refresh can exceed the normal interactive timeout.
 // One request per click; no parallel retry loop or independent scanner.
 export const OPEN_FEED_TIMEOUT_MS=90000;
-export async function initOpenTradeBrief(host,loader=()=>loadBluebellyStockCoverage((url,opts)=>fetch(url,{...opts,signal:AbortSignal.timeout(OPEN_FEED_TIMEOUT_MS)}))){
- host.replaceChildren();const status=node("p","Reading Bluebelly D/W/M observations. A cold market cache can take longer.");status.setAttribute("role","status");host.append(status);
+
+/** Independent scheduled tape: retain its own listing identity, dates and basis.
+ * Never merge these close values with a Bluebelly band or private valuation. */
+export function independentTapeRows(packet,now=new Date()){
+ if(packet?.contractVersion!=="power-stack-public-prices/1"||!Array.isArray(packet.rows)||packet.rows.length>200)return [];
+ const seen=new Set(),out=[];
+ const currencies=new Set(["USD","HKD","MYR","CNY","EUR","DKK","KRW","TWD","GBP","JPY","SGD","CHF","CAD","AUD","NOK","SEK","INR"]);
+ for(const r of packet.rows){
+  if(!r||typeof r.ticker!=="string"||!/^[A-Z0-9][A-Z0-9.\-]{0,17}$/.test(r.ticker)||seen.has(r.ticker)||!currencies.has(r.currency))continue;
+  seen.add(r.ticker);
+  let validSource=false;
+  try{const u=new URL(r.sourceUrl);validSource=u.protocol==="https:"&&!u.username&&!u.password&&((["query1.finance.yahoo.com","query2.finance.yahoo.com"].includes(u.hostname)&&u.pathname.startsWith("/v8/finance/chart/"))||(u.hostname==="stooq.com"&&u.pathname==="/q/d/l/")||(r.ticker==="BTC"&&u.hostname==="api.coingecko.com"&&u.pathname==="/api/v3/coins/bitcoin/market_chart"));}catch{}
+  const dated=day(r.sessionDate)&&new Date(r.sessionDate+"T00:00:00Z").toISOString().slice(0,10)===r.sessionDate&&r.sessionDate<=now.toISOString().slice(0,10);
+  const available=validSource&&dated&&finite(r.close)&&r.close>0&&["CLOSED","STALE"].includes(r.status);
+  const age=available?days(now.toISOString().slice(0,10),r.sessionDate):null;
+  out.push({ticker:r.ticker,currency:r.currency,session:available?r.sessionDate:null,price:available?r.close:null,status:!available?"UNAVAILABLE":r.status==="STALE"||age>8?"STALE":"DATED",moves:available?[r.changePct,r.change3dPct,r.change5dPct].map(v=>finite(v)?v:null):[null,null,null],source:available?r.sourceUrl:null});
+ }
+ return out;
+}
+export function mountIndependentTape(host,packet,now=new Date()){
+ const rows=independentTapeRows(packet,now);host.replaceChildren();const d=node("details");d.open=true;d.append(node("summary","Independent PowerStack scheduled closes · "+rows.length+" listed"),node("p","Separate public delayed price tape. Dates and returns belong to this source only. No substitution into Bluebelly EMA bands, valuations or portfolio accounting."));
+ if(!rows.length){d.append(node("p","Independent scheduled tape unavailable."));host.append(d);return;}
+ const counts={};for(const r of rows)if(r.session)counts[r.session]=(counts[r.session]||0)+1;
+ d.append(node("p",Object.entries(counts).sort((a,b)=>b[0].localeCompare(a[0])).map(([date,n])=>date+" · "+n).join(" / ")+" · "+rows.filter(r=>r.status==="STALE").length+" stale · "+rows.filter(r=>r.status==="UNAVAILABLE").length+" unavailable"));
+ const search=node("input");search.type="search";search.placeholder="Search independent closes";search.setAttribute("aria-label","Search independent closes");const results=node("div");d.append(search,results);
+ function render(){results.replaceChildren();const q=String(search.value||"").trim().toUpperCase();for(const r of rows.filter(r=>r.ticker.includes(q))){const line=node("p",r.ticker+" · "+(r.price===null?"Unavailable":fmt(r.price,r.currency)+" · "+r.session+" · "+r.status+" · 1/3/5D "+r.moves.map(v=>finite(v)?(v>0?"+":"")+v.toFixed(2)+"%":"—").join(" / ")));if(r.source)source(line,r.source);results.append(line);}}
+ search.addEventListener("input",render);render();host.append(d);
+}
+export async function loadIndependentTape(fetcher=fetch){
+ try{const r=await fetcher("./market-prices.json",{cache:"no-store",signal:AbortSignal.timeout(10000)});return r.ok?await r.json():null}catch{return null}
+}
+
+export async function initOpenTradeBrief(host,loader=()=>loadBluebellyStockCoverage((url,opts)=>fetch(url,{...opts,signal:AbortSignal.timeout(OPEN_FEED_TIMEOUT_MS)})),independentLoader=loadIndependentTape){
+ host.replaceChildren();const independent=node("div"),shared=node("div");host.append(independent,shared);
+ independent.append(node("p","Reading scheduled independent price tape…"));
+ const status=node("p","Reading Bluebelly D/W/M observations. A cold market cache can take longer.");status.setAttribute("role","status");shared.append(status);
+ const independentWork=Promise.resolve().then(()=>independentLoader()).then(p=>mountIndependentTape(independent,p),()=>mountIndependentTape(independent,null));
  let p=null;try{p=await loader()}catch{}
- host.replaceChildren();
- if(!p){host.append(node("p","Bluebelly EMA feed unavailable or failed validation. Historical reference levels are below; no current signals."));const retry=node("button","Retry Bluebelly data");retry.type="button";retry.addEventListener("click",()=>{retry.disabled=true;void initOpenTradeBrief(host,loader);},{once:true});host.append(retry);return;}
- mountCurrentConditions(host,p.rows);
- const optional=node("details");optional.append(node("summary","Optional analyst-style technical interpretation"));mountTradeBrief(optional,p.rows);host.append(optional);
+ shared.replaceChildren();
+ if(!p){shared.append(node("p","Bluebelly EMA feed unavailable or failed validation. Independent dated closes remain separate; no inferred EMA signals."));const retry=node("button","Retry Bluebelly data");retry.type="button";retry.addEventListener("click",()=>{retry.disabled=true;void initOpenTradeBrief(host,loader,independentLoader);},{once:true});shared.append(retry);await independentWork;return;}
+ const us=p.rows.filter(r=>r.region==="US"),latest=us.filter(r=>r.sessionFreshness==="LATEST_COMPLETED_US_SESSION").length,behind=us.filter(r=>r.sessionFreshness==="BEHIND_US_SESSION").length;
+ shared.append(node("p","Bluebelly US freshness: "+latest+"/"+us.length+" latest completed session · "+behind+" behind · "+(us.length-latest-behind)+" unavailable or unverified. Dated coverage is not current-session coverage."));
+ mountCurrentConditions(shared,p.rows);
+ const optional=node("details");optional.append(node("summary","Optional analyst-style technical interpretation"));mountTradeBrief(optional,p.rows);shared.append(optional);await independentWork;
 }
