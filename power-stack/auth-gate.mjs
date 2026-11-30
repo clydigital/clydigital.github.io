@@ -229,9 +229,18 @@ async function load(styleReady){
  if(PAGE!=="dossiers"){
   try{
    const edition=await editionPromise;
-   const {mountInvestmentIntelligence}=await import("./owner-investment-intelligence.mjs?v=20261130-tape3");
-   if(authorised&&ownerId===user.id){mountInvestmentIntelligence(PAGE,content,edition);if(PAGE==="index"&&edition){const {offerLocalCopy}=await import("./local-research-desk.mjs?v=20261130-tape3");offerLocalCopy(content,edition);}}
+   const {mountInvestmentIntelligence}=await import("./owner-investment-intelligence.mjs?v=20261130-ed1");
+   if(authorised&&ownerId===user.id){mountInvestmentIntelligence(PAGE,content,edition);if(PAGE==="index"&&edition){const {offerLocalCopy}=await import("./local-research-desk.mjs?v=20261130-ed1");offerLocalCopy(content,edition);}}
   }catch(error){console.error("Investment intelligence edition unavailable",error);}
+ }
+ if(["sectors","research","decisions","ideas","portfolio","archive"].includes(PAGE)){
+  const brief=content.querySelector("#ps-investment-intelligence");
+  if(brief?.classList.contains("pse-terminal")){
+   const legacy=document.createElement("details");legacy.className="ps-pareto-legacy";const label=document.createElement("summary");label.textContent=PAGE==="portfolio"?"Protected holdings, broker ledger and prior research":"Full tools, research and earlier records";legacy.append(label);
+   brief.remove();for(const child of [...content.children])legacy.append(child);content.prepend(brief);content.append(legacy);
+   const reveal=()=>{const id=location.hash.slice(1);if(id&&[...legacy.querySelectorAll("[id]")].some(x=>x.id===id)){legacy.open=true;document.getElementById(id)?.scrollIntoView();}};
+   window.addEventListener("hashchange",reveal);requestAnimationFrame(reveal);
+  }
  }
  if(PAGE==="index"){
   const brief=content.querySelector("#ps-investment-intelligence");
@@ -314,8 +323,16 @@ async function openDesk(){
  document.body.classList.remove("ps-auth-pending","ps-fin-pulse","psr-landing-active");
  document.body.classList.add("ps-open-mode");
  for(const l of document.querySelectorAll("link[data-private-style]"))l.media="print";
- const local=$("ps-local-desk");if(local&&!local.dataset.loaded){local.dataset.loaded="1";try{const {mountLocalCopy}=await import("./local-research-desk.mjs?v=20261130-tape3");mountLocalCopy(local);}catch{local.textContent="Local research copy unavailable.";}}
- const host=$("ps-open-ema");if(host&&!host.dataset.loaded){host.dataset.loaded="1";try{const {initOpenTradeBrief}=await import("./ema-trade-brief.mjs?v=20261130-tape3");await initOpenTradeBrief(host);}catch{host.textContent="EMA feed unavailable; no current technical signal."}}
+ const local=$("ps-local-desk");if(local&&!local.dataset.loaded){local.dataset.loaded="1";try{const {mountLocalCopy}=await import("./local-research-desk.mjs?v=20261130-ed1");mountLocalCopy(local);}catch{local.textContent="Local research copy unavailable.";}}
+ const wrap=publicOverview.querySelector(".ps-open-wrap");
+ if(wrap&&!wrap.querySelector("#ps-public-editorial")){
+  const slot=document.createElement("div");slot.id="ps-public-editorial";
+  const localEdition=$("local-edition");const archive=document.createElement("details");archive.className="ps-open-more";const summary=document.createElement("summary");summary.textContent="Historical macro and research archive";archive.append(summary);
+  for(const child of [...wrap.children])if(child!==localEdition)archive.append(child);
+  wrap.prepend(slot);if(localEdition){try{localEdition.open=Boolean(localStorage.getItem("ps-local-research-edition/1"));}catch{localEdition.open=false;}wrap.append(localEdition);}wrap.append(archive);
+  archive.addEventListener("toggle",async()=>{const host=$("ps-open-ema");if(!archive.open||!host||host.dataset.loaded)return;host.dataset.loaded="1";try{const {initOpenTradeBrief}=await import("./ema-trade-brief.mjs?v=20261130-tape3");await initOpenTradeBrief(host);}catch{host.textContent="EMA feed unavailable.";}});
+  try{const {mountPublicEditorial}=await import("./editorial-terminal.mjs?v=20261130-ed1");await mountPublicEditorial(slot);}catch(e){slot.textContent="Current public terminal unavailable. Open historical archive or unlock protected research.";archive.open=true;console.error(e);}
+ }
 }
 if(PAGE==="index"&&publicOverview&&!explicitUnlock){
  if(wantsOwner){await init();}else await openDesk();
