@@ -153,3 +153,16 @@ test("active editorial renderer exposes dated regime, action filter, EMA state a
   assert(root.all().some(x=>x.tagName==="summary"&&x.textContent.includes("Full research")));
  }finally{globalThis.document=prior}
 });
+
+test("editorial actions require complete underwriting; reviewed EMA anchors require exact quote identity",()=>{
+ const prior=globalThis.document;globalThis.document={head:new TestNode("head"),querySelector:()=>null,createElement:t=>{const n=new TestNode(t);if(t==="select")n.value="all";return n},createTextNode:t=>{const n=new TestNode("#text");n.textContent=t;return n}};
+ try{
+  const base={...bb("MU"),action:"BUY",evidenceStatus:"VERIFIED",why:"Incomplete research"};
+  const monitor={price:50,currency:"USD",asOf:"2026-11-25",observedLevels:[{frame:"D",period:20,asOf:"2026-11-25",ema:52,lower:48,upper:56}],levels:[]};
+  const run=(m)=>mountInvestmentIntelligence("ideas",new TestNode("main"),{...edition([base]),watchlistReview:{monitoringInstructions:{rows:{MU:m}}}});
+  const valid=run(monitor);assert.match(valid.textContent,/48.00–56.00/);assert(valid.all().some(n=>n.className==="pse-action research"));
+  assert(!run({...monitor,currency:"EUR"}).textContent.includes("48.00–56.00"));
+  assert(!run({...monitor,price:51}).textContent.includes("48.00–56.00"));
+  assert(!run({...monitor,asOf:"2026-11-24"}).textContent.includes("48.00–56.00"));
+ }finally{globalThis.document=prior}
+});
