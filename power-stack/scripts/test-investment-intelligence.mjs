@@ -23,7 +23,7 @@ test("unavailable BB observation cannot silently resurrect legacy equity price",
 test("new full universe is not truncated in holdings and market selectors",()=>{const p=mergeEditionQuotes(legacy([]),edition(Array.from({length:180},(_,i)=>bb("Z"+i))),now);const q=quotes(p,now).holding;assert.equal(q.size,180);assert.equal(expandMarketRows([],[],p,q).length,180)});
 test("stale edition and old tape cannot invent a valid quote",()=>{const p=mergeEditionQuotes(legacy([legacyRow("TLT")]),edition([bb("NVDA")]),new Date("2026-12-10T00:00:00Z"));assert.equal(quotes(p,new Date("2026-12-10T00:00:00Z")).holding.size,0)});
 
-import {mountInvestmentIntelligence,sectorDailyReturn,businessClassification,classificationGroups} from "../owner-investment-intelligence.mjs";
+import {mountInvestmentIntelligence,mountLegacyInvestmentIntelligence,sectorDailyReturn,businessClassification,classificationGroups} from "../owner-investment-intelligence.mjs";
 class TestNode {
  constructor(tag){this.tagName=tag;this.childNodes=[];this.listeners={};this.attrs={};this.dataset={};this.style={};this.open=false;this.value="";this._text="";this.id="";}
  set textContent(v){this._text=String(v);this.childNodes=[]}
@@ -41,7 +41,7 @@ test("sitewide mount preserves Action Log and shows historical gauge with full s
  try{
  const main=new TestNode("main"),log=new TestNode("section"),war=new TestNode("section"),old=new TestNode("p");log.id="action-log";war.id="war-room";old.textContent="Saved instructions";log.append(old);main.append(log,war);
  const p={...edition(Array.from({length:155},(_,i)=>bb("Z"+i))),macro:{score:null,previousScore:6.5,evidenceStatus:"PARTIAL",verdict:"Previous lean buy"},scenarios:[{name:"Recession",response:"Keep liquidity"}]};
- mountInvestmentIntelligence("index",main,p);
+ mountLegacyInvestmentIntelligence("index",main,p);
  const root=main.querySelector("#ps-investment-intelligence");
  assert.equal(log.childNodes[0],root);assert.equal(log.childNodes.includes(old),true);
  assert.match(root.textContent,/Not scored/);assert.match(root.textContent,/historical/);
@@ -90,7 +90,7 @@ test("sector charts only use explicitly comparable dated secondary returns",()=>
 test("white editorial scenes show distinct compositions with retained source labels",()=>{
  const prior=globalThis.document;globalThis.document={createElement:t=>new TestNode(t),createTextNode:t=>{const n=new TestNode("#text");n.textContent=t;return n}};
  try{const main=new TestNode("main"),p={...edition([]),macro:{verdict:"Lean wait",score:null,previousScore:6.5,evidenceStatus:"PARTIAL"},rotation:{verdict:"Mixed"},sectors:[{name:"Materials (XLB)",performance:"Nov25 secondary close +2.05%"},{name:"Technology (XLK)",performance:"Nov25 secondary close -0.81%"},{name:"Other",performance:"Unavailable"}],divergences:[{name:"Divergence",why:"A",countercase:"B",resolution:"C"}]};
- mountInvestmentIntelligence("index",main,p);const all=main.all();
+ mountLegacyInvestmentIntelligence("index",main,p);const all=main.all();
  assert(all.some(x=>x.className==="ps-recap-macro-scene"));
  assert(all.some(x=>x.className==="ps-recap-sector-scene"));
  const bars=all.filter(x=>x.className==="ps-recap-sector-fill");assert.equal(bars.length,2);assert.equal(bars[0].dataset.sign,"positive");assert.equal(bars[1].dataset.sign,"negative");
@@ -111,7 +111,7 @@ test("industry labels, sector filters and grouped browsing work without altering
  try{
  const main=new TestNode("main");
  const p={...edition([{...bb("X"),researchSector:"Technology",industry:"Memory",theme:"AI",rank:1,why:"Check earnings"},{...bb("Y"),researchSector:"Healthcare",industry:"Insurance",theme:"HEALTH"},{...bb("Z"),theme:"ENERGY"}]),classification:{kind:"CLASSIFICATION_ONLY",researchAsOf:"2026-11-25T23:00:00Z",basis:"Curated taxonomy"}};
- mountInvestmentIntelligence("ideas",main,p);
+ mountLegacyInvestmentIntelligence("ideas",main,p);
  assert.match(main.textContent,/Classification-only update/);
  assert.match(main.textContent,/Technology · Memory · AI/);
  assert.match(main.textContent,/Candidate counts, not portfolio weights/);
@@ -128,6 +128,27 @@ test("industry labels, sector filters and grouped browsing work without altering
 
 test("standalone reader shows every observed stock independent of EMA pass",()=>{
  const prior=globalThis.document;globalThis.document={createElement:t=>new TestNode(t),createTextNode:t=>{const n=new TestNode("#text");n.textContent=t;return n}};
- try{const main=new TestNode("main");const p={...edition([]),watchlistReview:{monitoringInstructions:{baselineSession:"2026-11-27",rows:{AAA:{price:10,currency:"USD",asOf:"2026-11-27",returns:{d1:-3,d3:2,d5:-1},observedLevels:[{frame:"D",period:20,state:"below",ema:12,lower:11,upper:13}],analystInterpretation:"Optional view"},BBB:{price:20,currency:"USD",asOf:"2026-11-27",observedLevels:[]}},analysts:[{source:"Test analyst",asset:"AAA",level:11,date:"2026-11-27",timecode:"1:23",video:"https://example.com/video"}]},rows:{AAA:{raw:{ttm:10},model:{base:15,bear:8,bull:20}},BBB:{raw:{techStatus:"NOT_REFRESHED"}}}}};mountInvestmentIntelligence("index",main,p);const panel=main.querySelector("#ps-conditions-first");assert.ok(panel);assert.match(panel.textContent,/2 of 2 reviewed stocks/);assert.match(panel.textContent,/below/);assert.match(panel.textContent,/Unavailable — no inferred signal/);assert.match(panel.textContent,/Analyst interpretation · optional/);assert.match(panel.textContent,/1:23/);assert.match(panel.textContent,/No mandatory EMA or framework pass/);const input=panel.all().find(x=>x.tagName==="input");input.value="BBB";input.listeners.input();assert.match(panel.textContent,/1 of 2 reviewed stocks/);
+ try{const main=new TestNode("main");const p={...edition([]),watchlistReview:{monitoringInstructions:{baselineSession:"2026-11-27",rows:{AAA:{price:10,currency:"USD",asOf:"2026-11-27",returns:{d1:-3,d3:2,d5:-1},observedLevels:[{frame:"D",period:20,state:"below",ema:12,lower:11,upper:13}],analystInterpretation:"Optional view"},BBB:{price:20,currency:"USD",asOf:"2026-11-27",observedLevels:[]}},analysts:[{source:"Test analyst",asset:"AAA",level:11,date:"2026-11-27",timecode:"1:23",video:"https://example.com/video"}]},rows:{AAA:{raw:{ttm:10},model:{base:15,bear:8,bull:20}},BBB:{raw:{techStatus:"NOT_REFRESHED"}}}}};mountLegacyInvestmentIntelligence("index",main,p);const panel=main.querySelector("#ps-conditions-first");assert.ok(panel);assert.match(panel.textContent,/2 of 2 reviewed stocks/);assert.match(panel.textContent,/below/);assert.match(panel.textContent,/Unavailable — no inferred signal/);assert.match(panel.textContent,/Analyst interpretation · optional/);assert.match(panel.textContent,/1:23/);assert.match(panel.textContent,/No mandatory EMA or framework pass/);const input=panel.all().find(x=>x.tagName==="input");input.value="BBB";input.listeners.input();assert.match(panel.textContent,/1 of 2 reviewed stocks/);
+ }finally{globalThis.document=prior}
+});
+
+test("active editorial renderer exposes dated regime, action filter, EMA state and retained research drawer",()=>{
+ const prior=globalThis.document;const head=new TestNode("head");globalThis.document={head,querySelector:()=>null,createElement:t=>{const n=new TestNode(t);if(t==="select")n.value="all";return n},createTextNode:t=>{const n=new TestNode("#text");n.textContent=t;return n}};
+ try{
+  const main=new TestNode("main");
+  const p={...edition([{...bb("MU"),why:"Advanced memory research",action:"RESEARCH / RECHECK"},{...bb("SNDK"),why:"Storage research",action:"RESEARCH / RECHECK"}]),macro:{verdict:"NEUTRAL",score:null,evidenceStatus:"PARTIAL"},regimeAssessment:{sourceDate:"2026-11-30",basis:"Provisional research",lenses:[{name:"Advanced memory",state:"Relative scarcity"}],priorities:{"MU":"Review cash margins"},caveats:["Forecast only"],validatedScore:null,discretionaryScore:5}};
+  const root=mountInvestmentIntelligence("index",main,p);
+  assert.equal(root.className,"pse-terminal");
+  assert.match(root.textContent,/Relative scarcity/);
+  assert.match(root.textContent,/Forecast only/);
+  assert.match(root.textContent,/Validated score unscored/);
+  assert.match(root.textContent,/MU/);
+  assert.match(root.textContent,/SNDK/);
+  assert.match(root.textContent,/Unavailable/);
+  const select=root.all().find(x=>x.attrs["aria-label"]==="Filter action");
+  select.value="buy";select.listeners.change();assert.match(root.textContent,/0 of 0 matching/);
+  select.value="research";select.listeners.change();assert.match(root.textContent,/2 of 2 matching/);
+  const detail=root.all().find(x=>x.className==="pse-view");detail.listeners.click();assert.match(root.textContent,/No validated matching history/);
+  assert(root.all().some(x=>x.tagName==="summary"&&x.textContent.includes("Full research")));
  }finally{globalThis.document=prior}
 });
