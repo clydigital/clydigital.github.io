@@ -14,7 +14,7 @@ function bandPosition(price,b){return !finite(price)||!b?"unavailable":price<b.l
 function validBand(b){return b&&["D","W","M"].includes(b.frame)&&[20,50,100,200].includes(b.period)&&[b.lower,b.ema,b.upper].every(finite)&&b.lower>0&&b.lower<=b.ema&&b.ema<=b.upper&&b.lower<b.upper;}
 function levelSet(r,q,m){
  if(property.has(r.ticker)||String(r.theme).toUpperCase()==="REAL_ESTATE"||String(r.sector).toLowerCase()==="real estate")return [];
- const source=list(m?.observedLevels||m?.levels).filter(b=>validBand(b)&&m.asOf===q.asOf&&(b.frame==="M"?b.asOf<=q.asOf:b.asOf===q.asOf));
+ const source=list(list(m?.observedLevels).length?m.observedLevels:m?.levels).filter(b=>validBand(b)&&m.asOf===q.asOf&&m.currency===q.currency&&finite(m.price)&&finite(q.price)&&Math.abs(m.price-q.price)<=Math.max(0.00001,Math.abs(q.price)*0.00001)&&(b.frame==="M"?b.asOf<=q.asOf:b.asOf===q.asOf));
  if(source.length)return source.map(b=>({...b,anchorDay:b.asOf,position:bandPosition(q.price,b)}));
  const s=r.emaScan||q.emaScan;
  if(s?.asOf!==q.asOf||s?.method!=="FIRST_CLOSE_EMA_ROLLING_CLOSE_POPULATION_SD")return [];
@@ -24,11 +24,11 @@ function levelSet(r,q,m){
 export function actionFor(r,m,q){
  const a=txt(r.action).toUpperCase(),stance=txt(m?.stance).toUpperCase(),view=txt(m?.analystInterpretation),why=txt(r.why),ceiling=r.entryCheck?.currency===q.currency?r.entryCheck?.ceiling:m?.valuationCeiling;
  const explicit={"BUY":"buy","ADD":"add","HOLD":"hold","HOLD / NO ADD":"hold","HOLD, DO NOT ADD":"hold","REDUCE":"reduce","EXIT":"exit","WAIT FOR ENTRY":"wait","WAIT FOR EVENT":"event"};
- if(r.evidenceStatus==="VERIFIED"&&explicit[a])return {key:explicit[a],reason:why||view||"Recorded research decision"};
+ if(r.evidenceStatus==="VERIFIED"&&["why","business","valuation","downside","catalyst","invalidation","portfolioFit"].every(k=>txt(r[k]))&&list(r.evidence).some(e=>txt(e.claim)&&Number.isFinite(Date.parse(e.asOf))&&cleanUrl(e.url))&&list(r.scenarios).length&&list(r.hedges).length&&explicit[a])return {key:explicit[a],reason:why||view||"Recorded research decision"};
  if(!m&&!a&&!why)return {key:"unreviewed",reason:"No reviewed investment stance"};
- if(/(?:NO PRE[- ]EARNINGS ADD|WAIT.*EARNINGS|WAIT FOR EVENT|EARNINGS WATCH)/i.test([stance,view,why].join(" "))||/^(CRM|AVGO)$/.test(r.ticker)&&/earnings|results/i.test(why))return {key:"event",reason:txt(r.catalyst)||why||view};
- if(/HOLD|NO ADD/.test(stance)&&!/CONDITIONAL ACCUMULATION/.test(stance))return {key:"hold",reason:"If held; "+(view||why||"prior hold stance")};
- if(r.ticker==="SNDK"&&/HIGH|RISK|RESEARCH/i.test([stance,why,view].join(" ")))return {key:"research",reason:why||view||"Higher-risk research"};
+ if(/(?:NO PRE[- ]EARNINGS ADD|WAIT.*EARNINGS|WAIT FOR EVENT|EARNINGS WATCH)/i.test([stance,view,why].join(" ")))return {key:"event",reason:txt(r.catalyst)||why||view};
+ if(/^(HOLD|NO ADD)/.test(stance)&&!/CONDITIONAL ACCUMULATION/.test(stance))return {key:"hold",reason:"If held; "+(view||why||"prior hold stance")};
+ if(/HIGH[- ]RISK|RESEARCH ONLY/i.test([stance,why,view].join(" ")))return {key:"research",reason:why||view||"Higher-risk research"};
  if(finite(ceiling)&&finite(q.price)&&q.price>ceiling)return {key:"wait",reason:"Above research ceiling "+q.currency+" "+fmt(ceiling)};
  if(/CONDITIONAL ACCUMULATION|WAIT FOR ENTRY|PRICE WATCH|PULLBACK/i.test(stance+" "+view))return {key:"wait",reason:view||why||"Conditional research; no buy approval"};
  return {key:"research",reason:why||view||"Underwriting incomplete"};
