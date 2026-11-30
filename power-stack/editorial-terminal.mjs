@@ -67,14 +67,26 @@ function sectorPanel(root,p){const rows=list(p.sectors).map(s=>{const a=[...txt(
 function hero(root,p){const hero=add(root,"div",undefined,"pse-hero");hero.dataset.section="01";const v=add(hero,"section",undefined,"pse-verdict");add(v,"small","01 / DEPLOYMENT","pse-eyebrow");add(v,"h2",p.macro?.verdict||"Macro assessment unavailable");add(v,"p",p.macro?.why||"No current verified macro assessment.");add(v,"small",p.macro?.evidenceStatus==="VERIFIED"&&finite(p.macro.score)?p.macro.score+"/10 · verified":"Current macro score unverified · no automatic buys","pse-caption");const metrics=add(hero,"div",undefined,"pse-metrics");const benchmarks=p.watchlistReview?.monitoringInstructions?.benchmarks||{};for(const [t,period] of [["SMH","d1"],["RSP","d5"],["IWM","d5"],["QQQ","d5"]]){const v=benchmarks[t]?.returns?.[period];const a=add(metrics,"div");add(a,"small",t+" · "+period.replace("d","")+"D");add(a,"strong",pct(v),v>0?"positive":v<0?"negative":"");}}
 const titles={index:"The investment desk",ideas:"Investment watchlist",sectors:"Sector rotation",portfolio:"Portfolio & allocation",research:"Research & evidence",decisions:"Decision records",archive:"Research archive"};
 function mast(root,page,p){const h=add(root,"header",undefined,"pse-mast");const d=add(h,"div");add(d,"div","POWER STACK / INVESTMENT INTELLIGENCE","pse-eyebrow");add(d,"h1",titles[page]||"Investment desk");add(d,"p","What matters now. What to watch next.","pse-caption");const m=p.marketCoverage||{};const data=add(h,"div",undefined,"pse-dates");add(data,"strong",Object.keys(m.sessionDates||{}).filter(k=>k!=="unavailable").sort().reverse().join(" · ")||"Dated market observations");add(data,"small",finite(m.sourceDated)?m.sourceDated+" / "+m.tracked+" dated observations":"Source dates shown per row");add(data,"small",p.asOf?"Edition "+String(p.asOf).slice(0,16).replace("T"," "):"Public market data");}
+function regimePanel(root,p,page){
+ const r=p.regimeAssessment;if(!r||!Array.isArray(r.lenses)||!r.lenses.length)return;
+ const n=panel(root,"Regime assessment","Provisional research · "+(r.sourceDate||"Undated"));
+ add(n,"p",txt(r.basis)||"Research interpretation, not a confirmed signal.","pse-caption");
+ const rows=table(n,["Driver","Assessment"],"pse-sector");
+ for(const v of r.lenses){const tr=add(rows,"tr");add(tr,"td",v.name);const cell=add(tr,"td");const state=txt(v.state);const k=/deteriorat|pressure/i.test(state)?"risk":/scarcity|opportunity/i.test(state)?"opportunity":"watch";const label=add(cell,"strong",state);label.style.color=k==="risk"?"#a14c45":k==="opportunity"?"#286447":"#80531b";}
+ const d=add(n,"details",undefined,"pse-archive");add(d,"summary","Research priorities and evidence limits");
+ const priorities=table(d,["Research universe","Priority"],"pse-sector");for(const [name,why] of Object.entries(r.priorities||{})){const tr=add(priorities,"tr");add(tr,"td",name);add(tr,"td",why);}
+ for(const c of list(r.caveats))add(d,"p",c,"pse-caption");
+ add(d,"p","Market session "+(r.marketSession||"unknown")+" · Discretionary score "+(finite(r.discretionaryScore)?r.discretionaryScore+"/10":"unavailable")+" · Validated score "+(finite(r.validatedScore)?r.validatedScore+"/10":"unscored")+".","pse-caption");
+ const u=cleanUrl(r.sourceUrl);if(u){const a=add(d,"a","Private research plan ↗");a.href=u;a.target="_blank";a.rel="noopener noreferrer";}
+}
 export function mountEditorial(page,main,p,legacy,options={}){
  if(!p||main.querySelector("#ps-investment-intelligence"))return;
  loadStyle();const root=node("section",undefined,"pse-terminal");root.id="ps-investment-intelligence";mast(root,page,p);const rows=rowsFor(p);
- if(page==="index"){hero(root,p);sectorPanel(root,p);stockPanel(root,rows,"Priority watchlist",8);}
- else if(page==="sectors"){sectorPanel(root,p);stockPanel(root,rows,"Stock opportunities by sector",10);}
+ if(page==="index"){hero(root,p);regimePanel(root,p,page);sectorPanel(root,p);stockPanel(root,rows,"Priority watchlist",8);}
+ else if(page==="sectors"){sectorPanel(root,p);regimePanel(root,p,page);stockPanel(root,rows,"Stock opportunities by sector",10);}
  else if(page==="portfolio"){add(root,"p","Research universe, not live broker holdings. Protected holdings and ledger are preserved below.","pse-caption");stockPanel(root,rows,"Holdings research & comparison",8);}
  else if(page==="archive"){hero(root,p);}
- else stockPanel(root,rows,page==="decisions"?"Conditional investment actions":"Investment watchlist",page==="ideas"?12:8);
+ else {if(["research","decisions","ideas"].includes(page))regimePanel(root,p,page);stockPanel(root,rows,page==="decisions"?"Conditional investment actions":"Investment watchlist",page==="ideas"?12:8);}
  const d=add(root,"details",undefined,"pse-archive");add(d,"summary","Full research, divergences, valuation scenarios and previous interface");let rendered=false;d.addEventListener("toggle",()=>{if(!d.open||rendered)return;rendered=true;const slot=add(d,"div");try{legacy(page,slot,p,options);const old=slot.querySelector("#ps-investment-intelligence");if(old)old.id="ps-editorial-legacy";}catch(e){add(slot,"p","Detailed research could not be loaded; original protected records remain available.");console.error(e);}});
  for(const old of main.querySelectorAll("#ps-pareto-quick,#ps-pareto-format-20261130"))old.remove();
  main.prepend(root);return root;
