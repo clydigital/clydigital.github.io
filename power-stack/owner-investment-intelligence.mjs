@@ -122,7 +122,7 @@ function observedConditions(root,p,options={}){
  for(const a of list(m.analysts)){const card=el("article",undefined,"ps-recap-visual-card");card.append(el("h3",str(a.source)+" · "+str(a.asset)));line(card,"Source date",[str(a.date),str(a.timecode),str(a.status)].filter(Boolean).join(" · "));line(card,"Level",Array.isArray(a.level)?a.level.map(v=>number(v)).join(" / "):Number.isFinite(a.level)?number(a.level):"Numeric level not recovered");line(card,"Attributed view",a.view);const url=safeUrl(a.video);if(url){const l=el("a","Original source / timecode");l.href=url;l.target="_blank";l.rel="noopener noreferrer";card.append(l)}analysts.append(card)}
 }
 
-function mountLegacyInvestmentIntelligence(page,main,raw,options={}){
+export function mountLegacyInvestmentIntelligence(page,main,raw,options={}){
  if(!activePages.has(page)||!main||main.querySelector("#ps-investment-intelligence"))return;
  const source=main.querySelector("#ps-investment-intelligence-data");if(source)source.hidden=true;
  const p=readEdition(raw);const root=el("section",undefined,"ps-investment-intelligence");root.id="ps-investment-intelligence";
