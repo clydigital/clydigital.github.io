@@ -237,7 +237,7 @@ async function load(styleReady){
   const brief=content.querySelector("#ps-investment-intelligence");
   if(brief?.classList.contains("pse-terminal")){
    const legacy=document.createElement("details");legacy.className="ps-pareto-legacy";const label=document.createElement("summary");label.textContent=PAGE==="portfolio"?"Protected holdings, broker ledger and prior research":"Full tools, research and earlier records";legacy.append(label);
-   brief.remove();for(const child of [...content.children])legacy.append(child);content.prepend(brief);content.append(legacy);
+   brief.remove();const ledger=PAGE==="portfolio"?content.querySelector("#owner-sortable-portfolio"):null;if(ledger)ledger.remove();for(const child of [...content.children])legacy.append(child);content.prepend(brief);if(ledger)brief.after(ledger);content.append(legacy);
    const reveal=()=>{const id=location.hash.slice(1);if(id&&[...legacy.querySelectorAll("[id]")].some(x=>x.id===id)){legacy.open=true;document.getElementById(id)?.scrollIntoView();}};
    window.addEventListener("hashchange",reveal);requestAnimationFrame(reveal);
   }
