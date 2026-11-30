@@ -34,6 +34,7 @@ class TestNode {
  setAttribute(k,v){this.attrs[k]=String(v)}
  addEventListener(k,fn){this.listeners[k]=fn}
  querySelector(q){return this.all().find(n=>q.startsWith("#")&&n.id===q.slice(1))||null}
+ querySelectorAll(q){const ids=q.split(",").map(x=>x.trim()).filter(x=>x.startsWith("#")).map(x=>x.slice(1));return this.all().filter(n=>ids.includes(n.id))}
  all(){return [this,...this.childNodes.flatMap(x=>x.all())]}
 }
 test("sitewide mount preserves Action Log and shows historical gauge with full searchable universe",()=>{
