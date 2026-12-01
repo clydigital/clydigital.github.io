@@ -265,6 +265,7 @@ async function load(styleReady){
  mark("psReadyMs");
 }
 async function init(){
+ $("pp-loading")?.remove();
  $("login-button").addEventListener("click",async()=>{
   $("login-button").disabled=true;status("Opening Google sign-in…");
   try{
@@ -317,6 +318,7 @@ async function init(){
 const publicOverview=$("ps-open-overview");
 const wantsOwner=new URLSearchParams(location.search).get("owner")==="1"||new URLSearchParams(location.search).has("legacy")||Boolean(location.hash);
 async function openDesk(){
+ $("pp-loading")?.remove();
  if(!publicOverview)return;
  publicOverview.hidden=false;$("gate-panel").hidden=true;$("site-header").hidden=true;
  if(privateContent){privateContent.replaceChildren();privateContent.hidden=true;}authorised=false;ownerId=null;
@@ -334,9 +336,10 @@ async function openDesk(){
   try{const {mountPublicEditorial}=await import("./editorial-terminal.mjs?v=20261202-simple1");await mountPublicEditorial(slot);}catch(e){slot.textContent="Current public terminal unavailable. Open historical archive or unlock protected research.";archive.open=true;console.error(e);}
  }
 }
-if(PAGE==="index"&&publicOverview&&!location.hash&&!new URLSearchParams(location.search).has("legacy")){
- const {mountParetoHome}=await import("./pareto-home.mjs?v=20261202-pareto2");
- await mountParetoHome({url:SUPABASE_URL,key:SUPABASE_PUBLISHABLE_KEY,explicitUnlock});
+const isParetoHash=!location.hash||/^#pp-(decisions|watchlist|research)$/.test(location.hash);
+if(PAGE==="index"&&publicOverview&&isParetoHash&&!new URLSearchParams(location.search).has("legacy")){
+ try{const {mountParetoHome}=await import("./pareto-home.mjs?v=20261202-pareto3");
+ await mountParetoHome({url:SUPABASE_URL,key:SUPABASE_PUBLISHABLE_KEY,explicitUnlock});}catch(error){$("pp-loading")?.remove();await openDesk();console.error("Minimal desk unavailable",error);}
 }else if(PAGE==="index"&&publicOverview&&!explicitUnlock){
  if(wantsOwner){await init();}else await openDesk();
 }else{

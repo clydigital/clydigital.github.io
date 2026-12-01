@@ -39,3 +39,5 @@ body.ps-pareto-home::before,body.ps-pareto-home::after{display:none!important}
 .pp-watch-row strong,.pp-watch-row small{display:block}.pp-watch-state{font-size:13px;font-weight:650}
 .pp-watch-rows{margin-bottom:12px}.pp-links{margin-top:12px}.pp-footer{border-top:1px solid #dedfd7;padding-top:15px;margin-top:22px}
 @media(max-width:760px){.pp-home{padding:14px 12px 28px}.pp-board{grid-template-columns:1fr}.pp-panel{padding:13px}.pp-nav{align-items:flex-start}.pp-navlinks{justify-content:flex-end;gap:9px}.pp-watch-row{grid-template-columns:minmax(85px,1fr) minmax(0,1.5fr)}}
+
+#pp-loading{padding:32px 22px}#pp-loading h1{font-size:30px;letter-spacing:-.04em;margin:0 0 8px}

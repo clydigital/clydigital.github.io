@@ -73,7 +73,8 @@ export function renderDesk(host,p,mode){
 }
 export async function mountParetoHome({url,key,explicitUnlock=false}){
  if(location.protocol!=="https:"||location.hostname!=="clydigital.github.io"||!location.pathname.startsWith("/power-stack/"))return;
- const style=el("link");style.rel="stylesheet";style.href="./pareto-home.css?v=20261202-pareto2";document.head.append(style);
+ if(!document.querySelector("[data-pp-style]")){const style=el("link");style.rel="stylesheet";style.href="./pareto-home.css?v=20261202-pareto3";style.setAttribute("data-pp-style","");document.head.append(style);}
+ document.getElementById("pp-loading")?.remove();
  document.body.classList.add("ps-pareto-home");document.body.classList.remove("ps-open-mode","ps-auth-pending","ps-fin-pulse");
  for(const id of ["ps-open-overview","gate-panel","site-header","private-main"]){const n=document.getElementById(id);if(n)n.hidden=true;}
  const root=el("main",undefined,"pp-home");root.id="pp-home";document.body.prepend(root);
@@ -99,7 +100,7 @@ export async function mountParetoHome({url,key,explicitUnlock=false}){
    if(attempt!==epoch||owner!==id)return;
    const p=edition.error?null:projectEdition(edition.data?.payload,tracker.error?[]:tracker.data);
    if(!p){publicView("Latest private edition unavailable. Any displayed saved copy is dated and separate.");return;}
-   ownerView(p,Boolean(tracker.error));
+   ownerView(p,Boolean(tracker.error));if(/^#pp-(decisions|watchlist|research)$/.test(location.hash))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }catch(e){if(attempt===epoch)publicView("Session or research unavailable. Retry Open latest research; saved copies remain dated.");}
   finally{busy=false;}
  }
