@@ -224,7 +224,7 @@ test("browser module versions invalidate cached pre-12-Nov quote display and ear
  assert(ideas.includes('owner-opportunity-terminal.mjs?v=20261117-agri1'));
  for(const page of ["index","ideas","archive","research","sectors","decisions","portfolio","dossiers"]){
    const html=read(page+".html");
-   assert(html.includes('src="auth-gate.mjs?v=20261130-ed1"'),page);
+   assert(html.includes('src="auth-gate.mjs?v=20261202-acc1"'),page);
  }
  for(const page of ["index","ideas"])assert(read(page+".html").includes('owner-legibility-contrast.css?v=20261113-c1'));
 });
@@ -270,8 +270,23 @@ test("Figtree UI, icons and regional market bridge have font CSP and accessible 
   assert(html.includes("owner-figtree-visuals.css?v=20261113-fg1"),page);
   assert(html.includes("fonts.googleapis.com/css2?family=Figtree"),page);
   assert(html.includes("font-src 'self' https://fonts.gstatic.com"),page);
-  assert(html.includes('src="auth-gate.mjs?v=20261130-ed1"'),page);
+  assert(html.includes('src="auth-gate.mjs?v=20261202-acc1"'),page);
  }
  for(const page of ["index","ideas"])
   assert(read(page+".html").includes("connect-src 'self' https://qdtlrfgxpsnxajiptrno.supabase.co https://bluebelly-desk.vercel.app"));
+});
+
+
+test("manual accumulation cards preserve the source and non-quote boundary",()=>{
+ const source=read("editorial-terminal.mjs"),style=read("editorial-terminal.css"),gate=read("auth-gate.mjs"),local=read("local-research-desk.mjs");
+ assert(source.includes('x.status==="RESEARCH_ONLY"'));
+ assert(source.includes('Not a verified closing quote'));
+ assert(source.includes('manualChartPanel(root,p)'));
+ assert(source.includes('txt(x.risk)'));
+ assert(source.includes('txt(x.trigger)'));
+ assert(style.includes('.pse-chart-grid'));
+ assert(style.includes('.pse-chart-grid{grid-template-columns:1fr}'));
+ assert(gate.includes('editorial-terminal.mjs?v=20261202-acc1'));
+ assert(local.includes('owner-investment-intelligence.mjs?v=20261202-acc1'));
+ assert(!source.includes('3500.120')&&!source.includes('51.06'));
 });
