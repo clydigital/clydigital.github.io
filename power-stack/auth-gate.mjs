@@ -276,7 +276,7 @@ async function init(){
  });
  $("logout-button").addEventListener("click",async()=>{
   deny("Signing out…");$("login-button").hidden=true;
-  try{await db?.auth.signOut()}finally{sessionStorage.removeItem("power-stack-target");try{localStorage.removeItem("ps-local-research-edition/1")}catch{}location.replace("index.html");}
+  try{await db?.auth.signOut()}finally{sessionStorage.removeItem("power-stack-target");try{localStorage.removeItem("ps-local-research-edition/1");localStorage.removeItem("ps-pareto-snapshot/1")}catch{}location.replace("index.html");}
  });
  try{
   if(location.protocol!=="https:"||location.hostname!=="clydigital.github.io"||
@@ -315,7 +315,7 @@ async function init(){
 // restores a verified persistent session if present, otherwise opens the same desk.
 // Only an explicit unlock or a request for protected specialist records prompts login.
 const publicOverview=$("ps-open-overview");
-const wantsOwner=new URLSearchParams(location.search).get("owner")==="1"||Boolean(location.hash);
+const wantsOwner=new URLSearchParams(location.search).get("owner")==="1"||new URLSearchParams(location.search).has("legacy")||Boolean(location.hash);
 async function openDesk(){
  if(!publicOverview)return;
  publicOverview.hidden=false;$("gate-panel").hidden=true;$("site-header").hidden=true;
@@ -334,7 +334,10 @@ async function openDesk(){
   try{const {mountPublicEditorial}=await import("./editorial-terminal.mjs?v=20261202-simple1");await mountPublicEditorial(slot);}catch(e){slot.textContent="Current public terminal unavailable. Open historical archive or unlock protected research.";archive.open=true;console.error(e);}
  }
 }
-if(PAGE==="index"&&publicOverview&&!explicitUnlock){
+if(PAGE==="index"&&publicOverview&&!location.hash&&!new URLSearchParams(location.search).has("legacy")){
+ const {mountParetoHome}=await import("./pareto-home.mjs?v=20261202-pareto2");
+ await mountParetoHome({url:SUPABASE_URL,key:SUPABASE_PUBLISHABLE_KEY,explicitUnlock});
+}else if(PAGE==="index"&&publicOverview&&!explicitUnlock){
  if(wantsOwner){await init();}else await openDesk();
 }else{
  if(publicOverview){publicOverview.hidden=true;$("gate-panel").hidden=false;document.body.classList.remove("ps-open-mode");document.body.classList.add("ps-auth-pending");}

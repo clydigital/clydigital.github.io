@@ -1,0 +1,41 @@
+/* Isolated minimal home: no inherited legacy dashboard presentation. */
+body.ps-pareto-home{margin:0!important;background:#f6f5f1!important;color:#232821!important;display:block!important;min-height:100vh;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+body.ps-pareto-home::before,body.ps-pareto-home::after{display:none!important}
+.pp-home{box-sizing:border-box;max-width:1120px;margin:0 auto;padding:20px 22px 40px;color:#232821}
+.pp-home *, .pp-home *::before,.pp-home *::after{box-sizing:border-box}
+.pp-home a{color:#365d47;text-decoration:underline;text-underline-offset:3px}
+.pp-home [hidden]{display:none!important}
+.pp-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #dedfd7;padding:0 0 15px}
+.pp-nav>a{font-weight:850;color:#232821;text-decoration:none;letter-spacing:-.04em;font-size:19px}
+.pp-navlinks,.pp-links,.pp-footer{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}
+.pp-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}
+.pp-controls>div,.pp-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pp-home button,.pp-home input{font:inherit;color:#232821;background:#fff;border:1px solid #c7cdc0;border-radius:6px;padding:7px 11px}
+.pp-home button{cursor:pointer;font-weight:650;font-size:13px}
+.pp-home button:hover{background:#ebefe6}
+.pp-home :focus-visible{outline:2px solid #456b53;outline-offset:3px}
+.pp-heading{margin:24px 0 18px}
+.pp-heading h1,.pp-home>div>h1{font-size:clamp(29px,5vw,48px);letter-spacing:-.045em;line-height:1.12;margin:6px 0}
+.pp-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;color:#65725f;margin:0}
+.pp-muted,.pp-home small{font-size:12px;color:#5d6659}
+.pp-controls p{margin:0;max-width:56ch}
+.pp-panel{background:#fff;border:1px solid #e0e1d8;border-radius:10px;padding:18px;margin:0 0 16px;min-width:0;scroll-margin-top:12px}
+.pp-panel h2{font-size:21px;line-height:1.2;letter-spacing:-.025em;margin:0 0 14px}
+.pp-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.pp-col{min-width:0;border:1px solid #dedfd7;border-top:3px solid #9c8b68;border-radius:7px;padding:12px;background:#faf9f6}
+.pp-col[data-group=BUY]{border-top-color:#527b5d}.pp-col[data-group=SELL]{border-top-color:#ad6761}
+.pp-col h3{font-size:19px;margin:0;line-height:1.3}
+.pp-col[data-group=BUY] h3{color:#305d3c}.pp-col[data-group=SELL] h3{color:#8c3b35}
+.pp-col>small{display:block;margin:2px 0 10px}
+.pp-item{padding:11px 0;border-top:1px solid #e3e4dc}
+.pp-item h4{font-size:19px;margin:0;letter-spacing:-.025em}
+.pp-item p,.pp-panel p{margin:5px 0;overflow-wrap:anywhere}
+.pp-condition{font-size:12px;font-weight:700;color:#5e6758}
+.pp-item>p:not(.pp-condition){font-size:14px}
+.pp-detail{margin:7px 0 0;font-size:12px}.pp-detail summary{cursor:pointer;color:#365d47;font-weight:650}
+.pp-detail p{margin:5px 0}.pp-detail small{display:block;margin-top:6px}
+.pp-tools{justify-content:space-between;margin:0 0 8px}.pp-tools input{width:min(100%,320px)}
+.pp-watch-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr);gap:14px;padding:11px 0;border-top:1px solid #e4e5dd}
+.pp-watch-row strong,.pp-watch-row small{display:block}.pp-watch-state{font-size:13px;font-weight:650}
+.pp-watch-rows{margin-bottom:12px}.pp-links{margin-top:12px}.pp-footer{border-top:1px solid #dedfd7;padding-top:15px;margin-top:22px}
+@media(max-width:760px){.pp-home{padding:14px 12px 28px}.pp-board{grid-template-columns:1fr}.pp-panel{padding:13px}.pp-nav{align-items:flex-start}.pp-navlinks{justify-content:flex-end;gap:9px}.pp-watch-row{grid-template-columns:minmax(85px,1fr) minmax(0,1.5fr)}}
