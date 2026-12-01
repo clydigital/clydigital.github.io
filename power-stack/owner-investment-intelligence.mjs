@@ -1,4 +1,4 @@
-import {mountEditorial} from "./editorial-terminal.mjs?v=20261202-acc1";
+import {mountEditorial} from "./editorial-terminal.mjs?v=20261202-simple1";
 import {mountTradeBrief,initOpenTradeBrief} from "./ema-trade-brief.mjs?v=20261130-tape3";
 // Generic, owner-only rendering. No private research or portfolio data in this asset.
 export const CONTRACT="ps-investment-intelligence/1";

@@ -31,3 +31,19 @@
 .pse-terminal .pse-chart-risk p{padding-top:6px}
 .pse-terminal .pse-chart-source{margin-top:auto!important;background:transparent!important;color:#6e746a!important;font-size:10px!important;line-height:1.45!important;border:0!important;padding:0!important}
 @media(max-width:700px){.pse-terminal .pse-chart-grid{grid-template-columns:1fr}.pse-terminal .pse-chart-watch{padding:14px!important}.pse-terminal .pse-chart-card{padding:14px}}
+
+/* Simple decision board, details remain available below. */
+.pse-terminal .pse-simple-watch{padding:20px!important}
+.pse-terminal .pse-simple-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pse-terminal .pse-simple-col{min-width:0;border:1px solid #e1ddd2;border-radius:9px;padding:12px;background:#faf9f5}
+.pse-terminal .pse-simple-col h3{margin:0 0 10px!important;font-size:17px!important;font-weight:850;letter-spacing:.03em;border-bottom:2px solid #ae986f;padding:0 0 8px;color:#6b5838!important}
+.pse-terminal .pse-simple-col[data-group=BUY] h3{color:#285c40!important;border-color:#6e9b78}
+.pse-terminal .pse-simple-col[data-group=SELL] h3{color:#963f38!important;border-color:#b87870}
+.pse-terminal .pse-simple-item{background:#fff;border:1px solid #e6e2d7;border-radius:7px;padding:11px;margin:0 0 8px}
+.pse-terminal .pse-simple-item h4{margin:0!important;font-size:19px!important;font-weight:800;color:#252b25!important}
+.pse-terminal .pse-simple-condition{font-weight:700;color:#62664f!important;font-size:12px!important;margin:4px 0!important}
+.pse-terminal .pse-simple-summary{font-size:13px!important;line-height:1.45!important;color:#434a42!important;margin:5px 0 0!important;overflow-wrap:anywhere}
+.pse-terminal .pse-simple-drawer{margin-bottom:10px}
+.pse-terminal .pse-simple-drawer>summary{padding:4px 0}
+.pse-terminal .pse-simple-drawer[open]>summary{margin-bottom:12px}
+@media(max-width:760px){.pse-terminal .pse-simple-grid{grid-template-columns:1fr}.pse-terminal .pse-simple-watch{padding:13px!important}}

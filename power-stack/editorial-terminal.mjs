@@ -9,7 +9,7 @@ const cleanUrl=x=>{try{const u=new URL(x);return u.protocol==="https:"&&!u.usern
 const labels={buy:"BUY",add:"ADD",hold:"HOLD / NO ADD",wait:"WAIT FOR ENTRY",event:"WAIT FOR EVENT",reduce:"REDUCE",exit:"EXIT",research:"RESEARCH",unreviewed:"UNREVIEWED"};
 const regions=["US","EU","ASIA"];
 const property=new Set(["MAA","CPT","O","ESS","INVH","EXR","PLD","TOL","PHM","GRBK"]);
-function loadStyle(){if(document.querySelector('link[data-ps-editorial]'))return;const l=node("link");l.rel="stylesheet";l.href="./editorial-terminal.css?v=20261202-acc1";l.dataset.psEditorial="1";document.head.append(l);}
+function loadStyle(){if(document.querySelector('link[data-ps-editorial]'))return;const l=node("link");l.rel="stylesheet";l.href="./editorial-terminal.css?v=20261202-simple1";l.dataset.psEditorial="1";document.head.append(l);}
 function bandPosition(price,b){return !finite(price)||!b?"unavailable":price<b.lower?"below":price>b.upper?"above":"inside"}
 function validBand(b){return b&&["D","W","M"].includes(b.frame)&&[20,50,100,200].includes(b.period)&&[b.lower,b.ema,b.upper].every(finite)&&b.lower>0&&b.lower<=b.ema&&b.ema<=b.upper&&b.lower<b.upper;}
 function levelSet(r,q,m){
@@ -36,7 +36,8 @@ export function actionFor(r,m,q){
 function rowsFor(p){
  const m=p.watchlistReview?.monitoringInstructions?.rows||{}, map=new Map();
  for(const r of [...list(p.universe),...list(p.opportunities)]){const t=txt(r.ticker||r.id);if(t)map.set(t,{...map.get(t),...r,ticker:t});}
- return [...map.values()].map(r=>{const q=r.marketObservation||{},o=m[r.ticker];const price=q.status==="SOURCE_DATED"&&finite(q.price)?q.price:null;const bands=finite(price)?levelSet(r,q,o):[];return {r,q,price,bands,action:actionFor(r,o,q),monitor:o}}).sort((a,b)=>(finite(a.r.rank)?a.r.rank:1e9)-(finite(b.r.rank)?b.r.rank:1e9)||a.r.ticker.localeCompare(b.r.ticker));
+ const pinned=new Map(list(p.decisionWatch).map((r,i)=>[r.ticker,i]));
+ return [...map.values()].map(r=>{const q=r.marketObservation||{},o=m[r.ticker];const price=q.status==="SOURCE_DATED"&&finite(q.price)?q.price:null;const bands=finite(price)?levelSet(r,q,o):[];return {r,q,price,bands,action:actionFor(r,o,q),monitor:o}}).sort((a,b)=>(pinned.get(a.r.ticker)??999)-(pinned.get(b.r.ticker)??999)||(finite(a.r.rank)?a.r.rank:1e9)-(finite(b.r.rank)?b.r.rank:1e9)||a.r.ticker.localeCompare(b.r.ticker));
 }
 function publicRows(data){return list(data?.rows).map(q=>({r:{ticker:q.ticker,name:q.company,theme:q.theme,region:q.region},q,price:q.status==="SOURCE_DATED"?q.price:null,bands:levelSet(q,q,null),action:{key:"unreviewed",reason:"Public market data only"}}));}
 function tag(a){return node("span",labels[a.key]||"UNREVIEWED","pse-action "+a.key)}
@@ -110,14 +111,36 @@ function manualChartPanel(root,p){
  }
 }
 
+
+/** Compact owner decision watch. Conditional analyst research; not broker instructions. */
+function decisionWatchPanel(root,p){
+ const rows=list(p.decisionWatch).filter(x=>x&&txt(x.ticker)&&["BUY","SELL","CONSIDER"].includes(x.group));
+ if(!rows.length)return false;
+ const n=panel(root,"What to buy / sell / consider","DATED RESEARCH · "+(rows[0].asOf||"Date unavailable"));
+ n.id="ps-decision-watch";n.classList.add("pse-simple-watch");
+ const grid=add(n,"div",undefined,"pse-simple-grid");
+ for(const [key,title,empty] of [["BUY","BUY","No conditional buy candidates recorded."],["SELL","SELL","No sell candidates recorded."],["CONSIDER","CONSIDER","No other watch candidates recorded."]]){
+  const col=add(grid,"section",undefined,"pse-simple-col");col.dataset.group=key;
+  add(col,"h3",title);const subset=rows.filter(r=>r.group===key);
+  if(!subset.length){add(col,"p",empty,"pse-caption");continue;}
+  for(const row of subset){
+   const item=add(col,"article",undefined,"pse-simple-item");
+   add(item,"h4",row.ticker);add(item,"p",txt(row.condition),"pse-simple-condition");
+   add(item,"p",txt(row.summary),"pse-simple-summary");
+  }
+ }
+ add(n,"p","Conditional views, not executed trades. Sell only if held and the stated setup confirms. Chart marks are not verified live quotes.","pse-caption");
+ return true;
+}
+
 export function mountEditorial(page,main,p,legacy,options={}){
  if(!p||main.querySelector("#ps-investment-intelligence"))return;
  loadStyle();const root=node("section",undefined,"pse-terminal");root.id="ps-investment-intelligence";mast(root,page,p);const rows=rowsFor(p);
- if(page==="index"){hero(root,p);manualChartPanel(root,p);regimePanel(root,p,page);sectorPanel(root,p);stockPanel(root,rows,"Priority watchlist",8);}
+ if(page==="index"){if(decisionWatchPanel(root,p)){const watch=add(root,"details",undefined,"pse-archive pse-simple-drawer");add(watch,"summary","Full watchlist & EMA levels");stockPanel(watch,rows,"All tracked names",0);const charts=add(root,"details",undefined,"pse-archive pse-simple-drawer");add(charts,"summary","Chart levels, thesis & invalidation");manualChartPanel(charts,p);const market=add(root,"details",undefined,"pse-archive pse-simple-drawer");add(market,"summary","Macro, regime & sector rotation");hero(market,p);regimePanel(market,p,page);sectorPanel(market,p);}else{hero(root,p);manualChartPanel(root,p);regimePanel(root,p,page);sectorPanel(root,p);stockPanel(root,rows,"Priority watchlist",8);}}
  else if(page==="sectors"){manualChartPanel(root,p);sectorPanel(root,p);regimePanel(root,p,page);stockPanel(root,rows,"Stock opportunities by sector",10);}
  else if(page==="portfolio"){add(root,"p","Research universe, not live broker holdings. Protected holdings and ledger are preserved below.","pse-caption");stockPanel(root,rows,"Holdings research & comparison",8);}
  else if(page==="archive"){hero(root,p);}
- else {if(["research","decisions","ideas"].includes(page)){manualChartPanel(root,p);regimePanel(root,p,page);}stockPanel(root,rows,page==="decisions"?"Conditional investment actions":"Investment watchlist",page==="ideas"?12:8);}
+ else {if(["research","decisions","ideas"].includes(page)){decisionWatchPanel(root,p);manualChartPanel(root,p);regimePanel(root,p,page);}stockPanel(root,rows,page==="decisions"?"Conditional investment actions":"Investment watchlist",page==="ideas"?12:8);}
  const d=add(root,"details",undefined,"pse-archive");add(d,"summary","Full research, divergences, valuation scenarios and previous interface");let rendered=false;d.addEventListener("toggle",()=>{if(!d.open||rendered)return;rendered=true;const slot=add(d,"div");try{legacy(page,slot,p,options);const old=slot.querySelector("#ps-investment-intelligence");if(old)old.id="ps-editorial-legacy";}catch(e){add(slot,"p","Detailed research could not be loaded; original protected records remain available.");console.error(e);}});
  for(const old of main.querySelectorAll("#ps-pareto-quick,#ps-pareto-format-20261130"))old.remove();
  main.prepend(root);return root;

@@ -224,7 +224,7 @@ test("browser module versions invalidate cached pre-12-Nov quote display and ear
  assert(ideas.includes('owner-opportunity-terminal.mjs?v=20261117-agri1'));
  for(const page of ["index","ideas","archive","research","sectors","decisions","portfolio","dossiers"]){
    const html=read(page+".html");
-   assert(html.includes('src="auth-gate.mjs?v=20261202-acc1"'),page);
+   assert(html.includes('src="auth-gate.mjs?v=20261202-simple1"'),page);
  }
  for(const page of ["index","ideas"])assert(read(page+".html").includes('owner-legibility-contrast.css?v=20261113-c1'));
 });
@@ -270,7 +270,7 @@ test("Figtree UI, icons and regional market bridge have font CSP and accessible 
   assert(html.includes("owner-figtree-visuals.css?v=20261113-fg1"),page);
   assert(html.includes("fonts.googleapis.com/css2?family=Figtree"),page);
   assert(html.includes("font-src 'self' https://fonts.gstatic.com"),page);
-  assert(html.includes('src="auth-gate.mjs?v=20261202-acc1"'),page);
+  assert(html.includes('src="auth-gate.mjs?v=20261202-simple1"'),page);
  }
  for(const page of ["index","ideas"])
   assert(read(page+".html").includes("connect-src 'self' https://qdtlrfgxpsnxajiptrno.supabase.co https://bluebelly-desk.vercel.app"));
@@ -286,7 +286,19 @@ test("manual accumulation cards preserve the source and non-quote boundary",()=>
  assert(source.includes('txt(x.trigger)'));
  assert(style.includes('.pse-chart-grid'));
  assert(style.includes('.pse-chart-grid{grid-template-columns:1fr}'));
- assert(gate.includes('editorial-terminal.mjs?v=20261202-acc1'));
- assert(local.includes('owner-investment-intelligence.mjs?v=20261202-acc1'));
+ assert(gate.includes('editorial-terminal.mjs?v=20261202-simple1'));
+ assert(local.includes('owner-investment-intelligence.mjs?v=20261202-simple1'));
  assert(!source.includes('3500.120')&&!source.includes('51.06'));
+});
+
+
+test("decision-first board preserves conditional research and all tracked names",()=>{
+ const source=read("editorial-terminal.mjs"),style=read("editorial-terminal.css");
+ assert(source.includes('What to buy / sell / consider'));
+ assert(source.includes('["BUY","SELL","CONSIDER"]'));
+ assert(source.includes('Sell only if held'));
+ assert(source.includes('Full watchlist & EMA levels'));
+ assert(source.includes('list(p.decisionWatch)'));
+ assert(source.includes('pinned.get(a.r.ticker)'));
+ assert(style.includes('.pse-simple-grid{grid-template-columns:1fr}'));
 });
