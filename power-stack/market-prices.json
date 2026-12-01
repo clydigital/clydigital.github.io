@@ -1,6 +1,6 @@
 {
   "contractVersion": "power-stack-public-prices/1",
-  "generatedAt": "2026-12-01T00:05:47.490Z",
+  "generatedAt": "2026-12-01T11:10:28.511Z",
   "isDelayed": true,
   "description": "Completed sessions, delayed price changes and optional daily technical observations. Independent of Bluebelly and personal positions; not executable quotes.",
   "technicalContract": "power-stack-daily-technicals/1",
@@ -17,55 +17,55 @@
       "providerSymbol": "1164.HK",
       "currency": "HKD",
       "status": "CLOSED",
-      "sessionDate": "2026-11-30",
-      "close": 1.815,
-      "previousClose": 1.79,
-      "changePct": 1.397,
-      "change3dPct": 14.151,
-      "change5dPct": 0.833,
+      "sessionDate": "2026-12-01",
+      "close": 1.855,
+      "previousClose": 1.815,
+      "changePct": 2.204,
+      "change3dPct": 14.861,
+      "change5dPct": 4.802,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 491,
+        "lookbackSessions": 492,
         "emaBands": {
           "20": {
-            "basis": 1.904,
-            "lower": 1.706,
-            "upper": 2.101,
+            "basis": 1.899,
+            "lower": 1.701,
+            "upper": 2.097,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 2.065,
-            "lower": 1.913,
-            "upper": 2.217,
+            "basis": 2.057,
+            "lower": 1.906,
+            "upper": 2.208,
             "sdMultiplier": 1,
             "state": "BELOW_LOWER"
           },
           "100": {
-            "basis": 2.319,
-            "lower": 2.162,
-            "upper": 2.477,
+            "basis": 2.31,
+            "lower": 2.151,
+            "upper": 2.469,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 2.637,
-            "lower": 2.399,
-            "upper": 2.875,
+            "basis": 2.629,
+            "lower": 2.391,
+            "upper": 2.867,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 50.1,
+        "stochRsi14": 75,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 43.3,
-        "volumeToPrior20": 0.72
+        "rsi14": 45.5,
+        "volumeToPrior20": 0.61
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/1164.HK?interval=1d&range=2y&includePrePost=false",
@@ -76,55 +76,55 @@
       "providerSymbol": "1816.HK",
       "currency": "HKD",
       "status": "CLOSED",
-      "sessionDate": "2026-11-30",
-      "close": 3.39,
-      "previousClose": 3.285,
-      "changePct": 3.196,
-      "change3dPct": 3.354,
-      "change5dPct": 0,
+      "sessionDate": "2026-12-01",
+      "close": 3.465,
+      "previousClose": 3.39,
+      "changePct": 2.212,
+      "change3dPct": 3.587,
+      "change5dPct": 3.898,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 491,
+        "lookbackSessions": 492,
         "emaBands": {
           "20": {
-            "basis": 3.368,
-            "lower": 3.313,
-            "upper": 3.423,
+            "basis": 3.377,
+            "lower": 3.321,
+            "upper": 3.433,
             "sdMultiplier": 1,
-            "state": "INSIDE"
+            "state": "ABOVE_UPPER"
           },
           "50": {
-            "basis": 3.284,
-            "lower": 3.114,
-            "upper": 3.454,
+            "basis": 3.291,
+            "lower": 3.124,
+            "upper": 3.458,
             "sdMultiplier": 1,
-            "state": "INSIDE"
+            "state": "ABOVE_UPPER"
           },
           "100": {
-            "basis": 3.192,
-            "lower": 3.076,
-            "upper": 3.307,
+            "basis": 3.197,
+            "lower": 3.082,
+            "upper": 3.313,
             "sdMultiplier": 0.5,
             "state": "ABOVE_UPPER"
           },
           "200": {
-            "basis": 3.126,
-            "lower": 3.062,
-            "upper": 3.189,
+            "basis": 3.129,
+            "lower": 3.065,
+            "upper": 3.193,
             "sdMultiplier": 0.25,
             "state": "ABOVE_UPPER"
           }
         },
-        "band20Event": "RECOVERED_LOWER_BAND",
+        "band20Event": "BROKE_UPPER_BAND",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 46.3,
+        "stochRsi14": 70.8,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 53.3,
-        "volumeToPrior20": 1.77
+        "rsi14": 58.9,
+        "volumeToPrior20": 0.92
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/1816.HK?interval=1d&range=2y&includePrePost=false",
@@ -135,55 +135,55 @@
       "providerSymbol": "3191.HK",
       "currency": "HKD",
       "status": "CLOSED",
-      "sessionDate": "2026-11-27",
-      "close": 66.8,
-      "previousClose": 58.3,
-      "changePct": 14.58,
-      "change3dPct": 6.032,
-      "change5dPct": 8.583,
+      "sessionDate": "2026-12-01",
+      "close": 70.74,
+      "previousClose": 71.4,
+      "changePct": -0.924,
+      "change3dPct": 21.338,
+      "change5dPct": 12.286,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-27",
+        "asOf": "2026-12-01",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 490,
+        "lookbackSessions": 492,
         "emaBands": {
           "20": {
-            "basis": 63.675,
-            "lower": 61.284,
-            "upper": 66.066,
+            "basis": 65.014,
+            "lower": 61.889,
+            "upper": 68.138,
             "sdMultiplier": 1,
             "state": "ABOVE_UPPER"
           },
           "50": {
-            "basis": 69.054,
-            "lower": 60.739,
-            "upper": 77.369,
+            "basis": 69.209,
+            "lower": 61.383,
+            "upper": 77.034,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 74.441,
-            "lower": 67.818,
-            "upper": 81.065,
+            "basis": 74.309,
+            "lower": 68.2,
+            "upper": 80.418,
             "sdMultiplier": 0.5,
-            "state": "BELOW_LOWER"
+            "state": "INSIDE"
           },
           "200": {
-            "basis": 73.902,
-            "lower": 69.766,
-            "upper": 78.037,
+            "basis": 73.846,
+            "lower": 69.74,
+            "upper": 77.951,
             "sdMultiplier": 0.25,
-            "state": "BELOW_LOWER"
+            "state": "INSIDE"
           }
         },
-        "band20Event": "BROKE_UPPER_BAND",
+        "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 100,
+        "stochRsi14": 94.9,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 53.6,
-        "volumeToPrior20": 2.32
+        "rsi14": 59,
+        "volumeToPrior20": 0.85
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/3191.HK?interval=1d&range=2y&includePrePost=false",
@@ -194,16 +194,16 @@
       "providerSymbol": "3308.HK",
       "currency": "HKD",
       "status": "CLOSED",
-      "sessionDate": "2026-11-30",
-      "close": 616.5,
-      "previousClose": 597.5,
-      "changePct": 3.18,
-      "change3dPct": 27.009,
-      "change5dPct": 20.058,
+      "sessionDate": "2026-12-01",
+      "close": 589,
+      "previousClose": 616.5,
+      "changePct": -4.461,
+      "change3dPct": 14.369,
+      "change5dPct": 11.132,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "UNAVAILABLE",
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "timeframe": "1D",
         "reason": "NEED_250_COMPLETED_SESSIONS",
         "indicatorBasis": "Completed daily unadjusted OHLC; not 4H, intraday, broker or split-adjusted"
@@ -234,16 +234,16 @@
       "providerSymbol": "6809.HK",
       "currency": "HKD",
       "status": "CLOSED",
-      "sessionDate": "2026-11-30",
-      "close": 170.6,
-      "previousClose": 153.4,
-      "changePct": 11.213,
-      "change3dPct": 30.428,
-      "change5dPct": 20.736,
+      "sessionDate": "2026-12-01",
+      "close": 173.4,
+      "previousClose": 170.6,
+      "changePct": 1.641,
+      "change3dPct": 29.79,
+      "change5dPct": 18.93,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "UNAVAILABLE",
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "timeframe": "1D",
         "reason": "NEED_250_COMPLETED_SESSIONS",
         "indicatorBasis": "Completed daily unadjusted OHLC; not 4H, intraday, broker or split-adjusted"
@@ -257,16 +257,16 @@
       "providerSymbol": "688825.SS",
       "currency": "CNY",
       "status": "CLOSED",
-      "sessionDate": "2026-11-30",
-      "close": 39.82,
-      "previousClose": 36.93,
-      "changePct": 7.826,
-      "change3dPct": 18.512,
-      "change5dPct": 10.919,
+      "sessionDate": "2026-12-01",
+      "close": 39.27,
+      "previousClose": 39.82,
+      "changePct": -1.381,
+      "change3dPct": 20.128,
+      "change5dPct": 8.301,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "UNAVAILABLE",
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "timeframe": "1D",
         "reason": "NEED_250_COMPLETED_SESSIONS",
         "indicatorBasis": "Completed daily unadjusted OHLC; not 4H, intraday, broker or split-adjusted"
@@ -280,55 +280,55 @@
       "providerSymbol": "9988.HK",
       "currency": "HKD",
       "status": "CLOSED",
-      "sessionDate": "2026-11-30",
-      "close": 89,
-      "previousClose": 88.3,
-      "changePct": 0.793,
-      "change3dPct": 9.606,
-      "change5dPct": 7.164,
+      "sessionDate": "2026-12-01",
+      "close": 87.35,
+      "previousClose": 89,
+      "changePct": -1.854,
+      "change3dPct": 5.879,
+      "change5dPct": 6.265,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 491,
+        "lookbackSessions": 492,
         "emaBands": {
           "20": {
-            "basis": 90.019,
-            "lower": 81.011,
-            "upper": 99.027,
+            "basis": 89.764,
+            "lower": 80.889,
+            "upper": 98.64,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 97.552,
-            "lower": 88.086,
-            "upper": 107.018,
+            "basis": 97.152,
+            "lower": 87.63,
+            "upper": 106.674,
             "sdMultiplier": 1,
-            "state": "INSIDE"
+            "state": "BELOW_LOWER"
           },
           "100": {
-            "basis": 104.934,
-            "lower": 99.266,
-            "upper": 110.602,
+            "basis": 104.586,
+            "lower": 98.831,
+            "upper": 110.341,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 113.901,
-            "lower": 109.712,
-            "upper": 118.09,
+            "basis": 113.637,
+            "lower": 109.469,
+            "upper": 117.804,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 95.8,
+        "stochRsi14": 88.1,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 44.7,
-        "volumeToPrior20": 1.47
+        "rsi14": 42.4,
+        "volumeToPrior20": 0.6
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/9988.HK?interval=1d&range=2y&includePrePost=false",
@@ -387,7 +387,7 @@
         "stochRsi14": 61.7,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 55.2,
-        "volumeToPrior20": 1.21
+        "volumeToPrior20": 1.23
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/AAPL?interval=1d&range=2y&includePrePost=false",
@@ -446,7 +446,7 @@
         "stochRsi14": 53.2,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 41.2,
-        "volumeToPrior20": 1.61
+        "volumeToPrior20": 1.62
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/ADBE?interval=1d&range=2y&includePrePost=false",
@@ -457,55 +457,55 @@
       "providerSymbol": "ADYEN.AS",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-27",
-      "close": 882.6,
-      "previousClose": 868.4,
-      "changePct": 1.635,
-      "change3dPct": 5.423,
-      "change5dPct": 11.229,
+      "sessionDate": "2026-11-30",
+      "close": 859.5,
+      "previousClose": 882.6,
+      "changePct": -2.617,
+      "change3dPct": 3.318,
+      "change5dPct": 4.435,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-27",
+        "asOf": "2026-11-30",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 508,
+        "lookbackSessions": 509,
         "emaBands": {
           "20": {
-            "basis": 855.718,
-            "lower": 827.711,
-            "upper": 883.724,
+            "basis": 856.078,
+            "lower": 828.05,
+            "upper": 884.106,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 879.123,
-            "lower": 838.323,
-            "upper": 919.923,
+            "basis": 878.354,
+            "lower": 837.543,
+            "upper": 919.164,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 903.086,
-            "lower": 863.888,
-            "upper": 942.283,
+            "basis": 902.223,
+            "lower": 863.087,
+            "upper": 941.359,
             "sdMultiplier": 0.5,
-            "state": "INSIDE"
+            "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 969.251,
-            "lower": 952.419,
-            "upper": 986.084,
+            "basis": 968.159,
+            "lower": 951.358,
+            "upper": 984.961,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 100,
-        "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 54.5,
-        "volumeToPrior20": 0.72
+        "stochRsi14": 76.9,
+        "stochRsiZone": "NEUTRAL",
+        "rsi14": 49.5,
+        "volumeToPrior20": 1.33
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/ADYEN.AS?interval=1d&range=2y&includePrePost=false",
@@ -564,7 +564,7 @@
         "stochRsi14": 71.1,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 47.9,
-        "volumeToPrior20": 1.48
+        "volumeToPrior20": 1.49
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/AEM?interval=1d&range=2y&includePrePost=false",
@@ -575,55 +575,55 @@
       "providerSymbol": "AIR.PA",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-27",
-      "close": 195.72,
-      "previousClose": 193.84,
-      "changePct": 0.97,
-      "change3dPct": 1.074,
-      "change5dPct": 3.032,
+      "sessionDate": "2026-11-30",
+      "close": 193.54,
+      "previousClose": 195.72,
+      "changePct": -1.114,
+      "change3dPct": 1.863,
+      "change5dPct": -1.114,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-27",
+        "asOf": "2026-11-30",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 508,
+        "lookbackSessions": 509,
         "emaBands": {
           "20": {
-            "basis": 196.959,
-            "lower": 190.892,
-            "upper": 203.025,
+            "basis": 196.633,
+            "lower": 190.476,
+            "upper": 202.79,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 196.763,
-            "lower": 190.891,
-            "upper": 202.635,
+            "basis": 196.637,
+            "lower": 190.762,
+            "upper": 202.511,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 195.7,
-            "lower": 191.794,
-            "upper": 199.606,
+            "basis": 195.657,
+            "lower": 191.746,
+            "upper": 199.568,
             "sdMultiplier": 0.5,
             "state": "INSIDE"
           },
           "200": {
-            "basis": 192.778,
-            "lower": 189.192,
-            "upper": 196.363,
+            "basis": 192.785,
+            "lower": 189.205,
+            "upper": 196.365,
             "sdMultiplier": 0.25,
             "state": "INSIDE"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 32.5,
+        "stochRsi14": 23.6,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 48.5,
-        "volumeToPrior20": 0.64
+        "rsi14": 46.1,
+        "volumeToPrior20": 1.41
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/AIR.PA?interval=1d&range=2y&includePrePost=false",
@@ -741,7 +741,7 @@
         "stochRsi14": 48.7,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 51.5,
-        "volumeToPrior20": 0.86
+        "volumeToPrior20": 0.87
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/AMZN?interval=1d&range=2y&includePrePost=false",
@@ -800,7 +800,7 @@
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 44,
-        "volumeToPrior20": 0.45
+        "volumeToPrior20": 0.46
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/ARKK?interval=1d&range=2y&includePrePost=false",
@@ -811,55 +811,55 @@
       "providerSymbol": "ASML.AS",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-27",
-      "close": 1198,
-      "previousClose": 1168.2,
-      "changePct": 2.551,
-      "change3dPct": -0.266,
-      "change5dPct": 2.568,
+      "sessionDate": "2026-11-30",
+      "close": 1222,
+      "previousClose": 1198,
+      "changePct": 2.003,
+      "change3dPct": 7.989,
+      "change5dPct": -3.946,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-27",
+        "asOf": "2026-11-30",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 508,
+        "lookbackSessions": 509,
         "emaBands": {
           "20": {
-            "basis": 1281.533,
-            "lower": 1200.055,
-            "upper": 1363.012,
+            "basis": 1275.863,
+            "lower": 1198.321,
+            "upper": 1353.406,
             "sdMultiplier": 1,
-            "state": "BELOW_LOWER"
+            "state": "INSIDE"
           },
           "50": {
-            "basis": 1374.738,
-            "lower": 1234.672,
-            "upper": 1514.804,
+            "basis": 1368.748,
+            "lower": 1225.902,
+            "upper": 1511.594,
             "sdMultiplier": 1,
             "state": "BELOW_LOWER"
           },
           "100": {
-            "basis": 1411.714,
-            "lower": 1354.925,
-            "upper": 1468.503,
+            "basis": 1407.957,
+            "lower": 1350.065,
+            "upper": 1465.849,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 1352.538,
-            "lower": 1313.276,
-            "upper": 1391.801,
+            "basis": 1351.24,
+            "lower": 1311.946,
+            "upper": 1390.533,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
-        "band20Event": "NONE",
+        "band20Event": "RECOVERED_LOWER_BAND",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 57.1,
+        "stochRsi14": 71.5,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 40.8,
-        "volumeToPrior20": 0.65
+        "rsi14": 43,
+        "volumeToPrior20": 1.18
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/ASML.AS?interval=1d&range=2y&includePrePost=false",
@@ -1036,7 +1036,7 @@
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 43.7,
-        "volumeToPrior20": 1.04
+        "volumeToPrior20": 1.05
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/BKR?interval=1d&range=2y&includePrePost=false",
@@ -1178,7 +1178,7 @@
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 42.6,
-        "volumeToPrior20": 0.91
+        "volumeToPrior20": 0.97
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CCJ?interval=1d&range=2y&includePrePost=false",
@@ -1237,7 +1237,7 @@
         "stochRsi14": 19,
         "stochRsiZone": "OVERSOLD",
         "rsi14": 41.3,
-        "volumeToPrior20": 1.02
+        "volumeToPrior20": 1.03
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CEG?interval=1d&range=2y&includePrePost=false",
@@ -1355,7 +1355,7 @@
         "stochRsi14": 11.8,
         "stochRsiZone": "OVERSOLD",
         "rsi14": 36.1,
-        "volumeToPrior20": 1.21
+        "volumeToPrior20": 1.22
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CI?interval=1d&range=2y&includePrePost=false",
@@ -1414,7 +1414,7 @@
         "stochRsi14": 57,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 30.6,
-        "volumeToPrior20": 1.06
+        "volumeToPrior20": 1.07
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/COIN?interval=1d&range=2y&includePrePost=false",
@@ -1473,7 +1473,7 @@
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 44.3,
-        "volumeToPrior20": 1.04
+        "volumeToPrior20": 1.06
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CRDO?interval=1d&range=2y&includePrePost=false",
@@ -1532,7 +1532,7 @@
         "stochRsi14": 84.8,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 36.7,
-        "volumeToPrior20": 1.64
+        "volumeToPrior20": 1.65
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CRM?interval=1d&range=2y&includePrePost=false",
@@ -1591,7 +1591,7 @@
         "stochRsi14": 91.5,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 52.1,
-        "volumeToPrior20": 1.48
+        "volumeToPrior20": 1.49
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CRWD?interval=1d&range=2y&includePrePost=false",
@@ -1650,7 +1650,7 @@
         "stochRsi14": 73.7,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 45.2,
-        "volumeToPrior20": 0.9
+        "volumeToPrior20": 0.91
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CRWV?interval=1d&range=2y&includePrePost=false",
@@ -1709,7 +1709,7 @@
         "stochRsi14": 17.7,
         "stochRsiZone": "OVERSOLD",
         "rsi14": 25.6,
-        "volumeToPrior20": 2.9
+        "volumeToPrior20": 2.93
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CTVA?interval=1d&range=2y&includePrePost=false",
@@ -1768,7 +1768,7 @@
         "stochRsi14": 47.6,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 42.9,
-        "volumeToPrior20": 0.93
+        "volumeToPrior20": 0.94
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CVS?interval=1d&range=2y&includePrePost=false",
@@ -1838,45 +1838,45 @@
       "providerSymbol": "5141.KL",
       "currency": "MYR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-30",
-      "close": 1.1,
-      "previousClose": 1.06,
-      "changePct": 3.774,
-      "change3dPct": 10,
-      "change5dPct": 10,
+      "sessionDate": "2026-12-01",
+      "close": 1.11,
+      "previousClose": 1.1,
+      "changePct": 0.909,
+      "change3dPct": 11,
+      "change5dPct": 11,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 488,
+        "lookbackSessions": 489,
         "emaBands": {
           "20": {
-            "basis": 1.145,
-            "lower": 1.025,
-            "upper": 1.265,
+            "basis": 1.142,
+            "lower": 1.03,
+            "upper": 1.254,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 1.272,
-            "lower": 1.127,
-            "upper": 1.417,
+            "basis": 1.265,
+            "lower": 1.12,
+            "upper": 1.411,
             "sdMultiplier": 1,
             "state": "BELOW_LOWER"
           },
           "100": {
-            "basis": 1.4,
-            "lower": 1.309,
-            "upper": 1.49,
+            "basis": 1.394,
+            "lower": 1.303,
+            "upper": 1.485,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 1.533,
-            "lower": 1.471,
-            "upper": 1.595,
+            "basis": 1.529,
+            "lower": 1.466,
+            "upper": 1.591,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
@@ -1885,8 +1885,8 @@
         "donchian20": "INSIDE_PRIOR_20_RANGE",
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 39.9,
-        "volumeToPrior20": 0.75
+        "rsi14": 41.4,
+        "volumeToPrior20": 0.7
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/5141.KL?interval=1d&range=2y&includePrePost=false",
@@ -1945,7 +1945,7 @@
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 43.2,
-        "volumeToPrior20": 1
+        "volumeToPrior20": 1.01
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/DELL?interval=1d&range=2y&includePrePost=false",
@@ -2122,7 +2122,7 @@
         "stochRsi14": 89.1,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 42.4,
-        "volumeToPrior20": 1.01
+        "volumeToPrior20": 1.02
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/ETN?interval=1d&range=2y&includePrePost=false",
@@ -2240,7 +2240,7 @@
         "stochRsi14": 74.2,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 36.7,
-        "volumeToPrior20": 0.89
+        "volumeToPrior20": 0.91
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/FCX?interval=1d&range=2y&includePrePost=false",
@@ -2417,7 +2417,7 @@
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 46.5,
-        "volumeToPrior20": 0.92
+        "volumeToPrior20": 0.93
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/GEV?interval=1d&range=2y&includePrePost=false",
@@ -2476,7 +2476,7 @@
         "stochRsi14": 57.3,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 36.4,
-        "volumeToPrior20": 0.81
+        "volumeToPrior20": 0.83
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/GLD?interval=1d&range=2y&includePrePost=false",
@@ -2594,7 +2594,7 @@
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 51.1,
-        "volumeToPrior20": 1.74
+        "volumeToPrior20": 1.78
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/GOOGL?interval=1d&range=2y&includePrePost=false",
@@ -2653,7 +2653,7 @@
         "stochRsi14": 26.6,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 41.7,
-        "volumeToPrior20": 1.48
+        "volumeToPrior20": 1.5
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/GRAB?interval=1d&range=2y&includePrePost=false",
@@ -2664,55 +2664,55 @@
       "providerSymbol": "5199.KL",
       "currency": "MYR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-30",
-      "close": 1.82,
-      "previousClose": 1.84,
-      "changePct": -1.087,
-      "change3dPct": 1.676,
-      "change5dPct": 2.247,
+      "sessionDate": "2026-12-01",
+      "close": 1.8,
+      "previousClose": 1.82,
+      "changePct": -1.099,
+      "change3dPct": 0.559,
+      "change5dPct": 1.695,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 488,
+        "lookbackSessions": 489,
         "emaBands": {
           "20": {
-            "basis": 1.91,
-            "lower": 1.787,
-            "upper": 2.034,
+            "basis": 1.9,
+            "lower": 1.81,
+            "upper": 1.99,
             "sdMultiplier": 1,
-            "state": "INSIDE"
+            "state": "BELOW_LOWER"
           },
           "50": {
-            "basis": 2.035,
-            "lower": 1.828,
-            "upper": 2.241,
+            "basis": 2.026,
+            "lower": 1.818,
+            "upper": 2.234,
             "sdMultiplier": 1,
             "state": "BELOW_LOWER"
           },
           "100": {
-            "basis": 2.061,
-            "lower": 1.976,
-            "upper": 2.147,
+            "basis": 2.056,
+            "lower": 1.97,
+            "upper": 2.143,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 2.002,
-            "lower": 1.949,
-            "upper": 2.054,
+            "basis": 2,
+            "lower": 1.948,
+            "upper": 2.051,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
-        "band20Event": "NONE",
+        "band20Event": "BROKE_LOWER_BAND",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 84.9,
-        "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 34.8,
-        "volumeToPrior20": 0.42
+        "stochRsi14": 69.9,
+        "stochRsiZone": "NEUTRAL",
+        "rsi14": 33.3,
+        "volumeToPrior20": 1
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/5199.KL?interval=1d&range=2y&includePrePost=false",
@@ -2771,7 +2771,7 @@
         "stochRsi14": 54.8,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 42.4,
-        "volumeToPrior20": 1.21
+        "volumeToPrior20": 1.22
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/HYG?interval=1d&range=2y&includePrePost=false",
@@ -2830,7 +2830,7 @@
         "stochRsi14": 72.5,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 57.2,
-        "volumeToPrior20": 0.8
+        "volumeToPrior20": 0.81
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/IEF?interval=1d&range=2y&includePrePost=false",
@@ -2841,55 +2841,55 @@
       "providerSymbol": "IFX.DE",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-27",
-      "close": 43.49,
-      "previousClose": 42.355,
-      "changePct": 2.68,
-      "change3dPct": -0.56,
-      "change5dPct": -4.291,
+      "sessionDate": "2026-11-30",
+      "close": 44.42,
+      "previousClose": 43.49,
+      "changePct": 2.138,
+      "change3dPct": 8.62,
+      "change5dPct": -8.261,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-27",
+        "asOf": "2026-11-30",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 504,
+        "lookbackSessions": 505,
         "emaBands": {
           "20": {
-            "basis": 47.537,
-            "lower": 44.21,
-            "upper": 50.863,
+            "basis": 47.24,
+            "lower": 43.965,
+            "upper": 50.514,
             "sdMultiplier": 1,
-            "state": "BELOW_LOWER"
+            "state": "INSIDE"
           },
           "50": {
-            "basis": 51.519,
-            "lower": 45.874,
-            "upper": 57.165,
+            "basis": 51.241,
+            "lower": 45.527,
+            "upper": 56.956,
             "sdMultiplier": 1,
             "state": "BELOW_LOWER"
           },
           "100": {
-            "basis": 54.808,
-            "lower": 51.696,
-            "upper": 57.92,
+            "basis": 54.602,
+            "lower": 51.514,
+            "upper": 57.691,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 54.356,
-            "lower": 51.186,
-            "upper": 57.527,
+            "basis": 54.257,
+            "lower": 51.085,
+            "upper": 57.43,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
-        "band20Event": "NONE",
+        "band20Event": "RECOVERED_LOWER_BAND",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 38.5,
+        "stochRsi14": 52,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 39.1,
-        "volumeToPrior20": 0.66
+        "rsi14": 41.4,
+        "volumeToPrior20": 0.96
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/IFX.DE?interval=1d&range=2y&includePrePost=false",
@@ -3066,7 +3066,7 @@
         "stochRsi14": 82,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 49.9,
-        "volumeToPrior20": 0.76
+        "volumeToPrior20": 0.78
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/IWM?interval=1d&range=2y&includePrePost=false",
@@ -3184,7 +3184,7 @@
         "stochRsi14": 50.5,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 40.1,
-        "volumeToPrior20": 0.89
+        "volumeToPrior20": 0.9
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/LEU?interval=1d&range=2y&includePrePost=false",
@@ -3313,55 +3313,55 @@
       "providerSymbol": "MC.PA",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-27",
-      "close": 400.95,
-      "previousClose": 401.05,
-      "changePct": -0.025,
-      "change3dPct": 1.583,
-      "change5dPct": 4.974,
+      "sessionDate": "2026-11-30",
+      "close": 395.75,
+      "previousClose": 400.95,
+      "changePct": -1.297,
+      "change3dPct": 1.215,
+      "change5dPct": 1.788,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-27",
+        "asOf": "2026-11-30",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 508,
+        "lookbackSessions": 509,
         "emaBands": {
           "20": {
-            "basis": 395.965,
-            "lower": 386.992,
-            "upper": 404.937,
+            "basis": 395.944,
+            "lower": 387.028,
+            "upper": 404.86,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 401.874,
-            "lower": 392.534,
-            "upper": 411.213,
+            "basis": 401.634,
+            "lower": 392.451,
+            "upper": 410.816,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 420.631,
-            "lower": 402.081,
-            "upper": 439.18,
+            "basis": 420.138,
+            "lower": 401.843,
+            "upper": 438.433,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 452.687,
-            "lower": 441.694,
-            "upper": 463.68,
+            "basis": 452.121,
+            "lower": 441.168,
+            "upper": 463.073,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 91.1,
-        "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 53.5,
-        "volumeToPrior20": 0.62
+        "stochRsi14": 67.2,
+        "stochRsiZone": "NEUTRAL",
+        "rsi14": 49.5,
+        "volumeToPrior20": 1.84
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/MC.PA?interval=1d&range=2y&includePrePost=false",
@@ -3420,7 +3420,7 @@
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 51.4,
-        "volumeToPrior20": 1.11
+        "volumeToPrior20": 1.12
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/META?interval=1d&range=2y&includePrePost=false",
@@ -3431,55 +3431,55 @@
       "providerSymbol": "3816.KL",
       "currency": "MYR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-30",
-      "close": 8.43,
-      "previousClose": 8.1,
-      "changePct": 4.074,
-      "change3dPct": 8.774,
-      "change5dPct": 9.766,
+      "sessionDate": "2026-12-01",
+      "close": 8.3,
+      "previousClose": 8.43,
+      "changePct": -1.542,
+      "change3dPct": 4.403,
+      "change5dPct": 8.639,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 488,
+        "lookbackSessions": 489,
         "emaBands": {
           "20": {
-            "basis": 7.941,
-            "lower": 7.645,
-            "upper": 8.237,
+            "basis": 7.975,
+            "lower": 7.698,
+            "upper": 8.252,
             "sdMultiplier": 1,
             "state": "ABOVE_UPPER"
           },
           "50": {
-            "basis": 7.981,
-            "lower": 7.665,
-            "upper": 8.296,
+            "basis": 7.993,
+            "lower": 7.675,
+            "upper": 8.312,
             "sdMultiplier": 1,
-            "state": "ABOVE_UPPER"
+            "state": "INSIDE"
           },
           "100": {
-            "basis": 8.002,
-            "lower": 7.875,
-            "upper": 8.13,
+            "basis": 8.008,
+            "lower": 7.88,
+            "upper": 8.136,
             "sdMultiplier": 0.5,
             "state": "ABOVE_UPPER"
           },
           "200": {
-            "basis": 7.98,
-            "lower": 7.919,
-            "upper": 8.041,
+            "basis": 7.983,
+            "lower": 7.922,
+            "upper": 8.044,
             "sdMultiplier": 0.25,
             "state": "ABOVE_UPPER"
           }
         },
-        "band20Event": "BROKE_UPPER_BAND",
+        "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 100,
+        "stochRsi14": 83.2,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 62.4,
-        "volumeToPrior20": 6.5
+        "rsi14": 58.4,
+        "volumeToPrior20": 1.02
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/3816.KL?interval=1d&range=2y&includePrePost=false",
@@ -3490,55 +3490,55 @@
       "providerSymbol": "0245.KL",
       "currency": "MYR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-30",
-      "close": 2.71,
-      "previousClose": 2.52,
-      "changePct": 7.54,
-      "change3dPct": 0,
-      "change5dPct": -5.245,
+      "sessionDate": "2026-12-01",
+      "close": 2.67,
+      "previousClose": 2.71,
+      "changePct": -1.476,
+      "change3dPct": 23.041,
+      "change5dPct": 0.376,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 488,
+        "lookbackSessions": 489,
         "emaBands": {
           "20": {
-            "basis": 3.074,
-            "lower": 2.52,
-            "upper": 3.628,
+            "basis": 3.035,
+            "lower": 2.486,
+            "upper": 3.584,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 3.378,
-            "lower": 2.896,
-            "upper": 3.859,
+            "basis": 3.35,
+            "lower": 2.851,
+            "upper": 3.849,
             "sdMultiplier": 1,
             "state": "BELOW_LOWER"
           },
           "100": {
-            "basis": 3.302,
-            "lower": 3.071,
-            "upper": 3.533,
+            "basis": 3.29,
+            "lower": 3.057,
+            "upper": 3.522,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 2.923,
-            "lower": 2.722,
-            "upper": 3.123,
+            "basis": 2.92,
+            "lower": 2.721,
+            "upper": 3.119,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
-        "band20Event": "RECOVERED_LOWER_BAND",
+        "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 48.6,
+        "stochRsi14": 62.7,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 39.5,
-        "volumeToPrior20": 1.01
+        "rsi14": 38.8,
+        "volumeToPrior20": 0.79
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/0245.KL?interval=1d&range=2y&includePrePost=false",
@@ -3597,7 +3597,7 @@
         "stochRsi14": 67.6,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 41.7,
-        "volumeToPrior20": 1.35
+        "volumeToPrior20": 1.37
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/MPC?interval=1d&range=2y&includePrePost=false",
@@ -3656,7 +3656,7 @@
         "stochRsi14": 19.9,
         "stochRsiZone": "OVERSOLD",
         "rsi14": 38.3,
-        "volumeToPrior20": 1.36
+        "volumeToPrior20": 1.37
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/MSFT?interval=1d&range=2y&includePrePost=false",
@@ -3715,7 +3715,7 @@
         "stochRsi14": 42.5,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 27.8,
-        "volumeToPrior20": 2.36
+        "volumeToPrior20": 2.37
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/MSTR?interval=1d&range=2y&includePrePost=false",
@@ -3774,7 +3774,7 @@
         "stochRsi14": 95.7,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 44.4,
-        "volumeToPrior20": 1.1
+        "volumeToPrior20": 1.11
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/MU?interval=1d&range=2y&includePrePost=false",
@@ -3785,55 +3785,55 @@
       "providerSymbol": "NOVO-B.CO",
       "currency": "DKK",
       "status": "CLOSED",
-      "sessionDate": "2026-11-27",
-      "close": 280.6,
-      "previousClose": 277.25,
-      "changePct": 1.208,
-      "change3dPct": 2.166,
-      "change5dPct": 6.087,
+      "sessionDate": "2026-11-30",
+      "close": 280.25,
+      "previousClose": 280.6,
+      "changePct": -0.125,
+      "change3dPct": 2.169,
+      "change5dPct": 5.219,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-27",
+        "asOf": "2026-11-30",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 495,
+        "lookbackSessions": 496,
         "emaBands": {
           "20": {
-            "basis": 272.011,
-            "lower": 266.401,
-            "upper": 277.621,
+            "basis": 272.796,
+            "lower": 267.066,
+            "upper": 278.525,
             "sdMultiplier": 1,
             "state": "ABOVE_UPPER"
           },
           "50": {
-            "basis": 271.577,
-            "lower": 261.453,
-            "upper": 281.701,
+            "basis": 271.917,
+            "lower": 261.523,
+            "upper": 282.311,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 277.482,
-            "lower": 265.083,
-            "upper": 289.882,
+            "basis": 277.537,
+            "lower": 265.307,
+            "upper": 289.767,
             "sdMultiplier": 0.5,
             "state": "INSIDE"
           },
           "200": {
-            "basis": 294.786,
-            "lower": 287.868,
-            "upper": 301.703,
+            "basis": 294.641,
+            "lower": 287.741,
+            "upper": 301.541,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 70.1,
+        "stochRsi14": 68,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 59.2,
-        "volumeToPrior20": 0.74
+        "rsi14": 58.8,
+        "volumeToPrior20": 2.47
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/NOVO-B.CO?interval=1d&range=2y&includePrePost=false",
@@ -3892,7 +3892,7 @@
         "stochRsi14": 59.2,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 44.9,
-        "volumeToPrior20": 1.31
+        "volumeToPrior20": 1.35
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/NTR?interval=1d&range=2y&includePrePost=false",
@@ -4021,55 +4021,55 @@
       "providerSymbol": "OR.PA",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-27",
-      "close": 443.8,
-      "previousClose": 445.15,
-      "changePct": -0.303,
-      "change3dPct": 0.658,
-      "change5dPct": 2.023,
+      "sessionDate": "2026-11-30",
+      "close": 446.1,
+      "previousClose": 443.8,
+      "changePct": 0.518,
+      "change3dPct": 0.928,
+      "change5dPct": 1.791,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-27",
+        "asOf": "2026-11-30",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 508,
+        "lookbackSessions": 509,
         "emaBands": {
           "20": {
-            "basis": 438.694,
-            "lower": 432.969,
-            "upper": 444.419,
+            "basis": 439.4,
+            "lower": 433.909,
+            "upper": 444.891,
             "sdMultiplier": 1,
-            "state": "INSIDE"
+            "state": "ABOVE_UPPER"
           },
           "50": {
-            "basis": 422.287,
-            "lower": 393.496,
-            "upper": 451.078,
+            "basis": 423.221,
+            "lower": 394.463,
+            "upper": 451.978,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 406.611,
-            "lower": 393.466,
-            "upper": 419.757,
+            "basis": 407.393,
+            "lower": 394.068,
+            "upper": 420.718,
             "sdMultiplier": 0.5,
             "state": "ABOVE_UPPER"
           },
           "200": {
-            "basis": 392.995,
-            "lower": 386.525,
-            "upper": 399.464,
+            "basis": 393.523,
+            "lower": 386.965,
+            "upper": 400.081,
             "sdMultiplier": 0.25,
             "state": "ABOVE_UPPER"
           }
         },
-        "band20Event": "REJECTED_UPPER_BAND",
+        "band20Event": "BROKE_UPPER_BAND",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 38,
+        "stochRsi14": 49.3,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 59.5,
-        "volumeToPrior20": 0.52
+        "rsi14": 61.4,
+        "volumeToPrior20": 2.1
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/OR.PA?interval=1d&range=2y&includePrePost=false",
@@ -4187,7 +4187,7 @@
         "stochRsi14": 62.8,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 42.7,
-        "volumeToPrior20": 1.09
+        "volumeToPrior20": 1.1
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/PSX?interval=1d&range=2y&includePrePost=false",
@@ -4305,7 +4305,7 @@
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 46.2,
-        "volumeToPrior20": 0.76
+        "volumeToPrior20": 0.79
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/QQQ?interval=1d&range=2y&includePrePost=false",
@@ -4316,55 +4316,55 @@
       "providerSymbol": "RHM.DE",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-27",
-      "close": 791.1,
-      "previousClose": 765.7,
-      "changePct": 3.317,
-      "change3dPct": 7.706,
-      "change5dPct": 14.09,
+      "sessionDate": "2026-11-30",
+      "close": 774.4,
+      "previousClose": 791.1,
+      "changePct": -2.111,
+      "change3dPct": 5.246,
+      "change5dPct": 6.784,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-27",
+        "asOf": "2026-11-30",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 504,
+        "lookbackSessions": 505,
         "emaBands": {
           "20": {
-            "basis": 806.448,
-            "lower": 714.571,
-            "upper": 898.325,
+            "basis": 803.396,
+            "lower": 722.748,
+            "upper": 884.044,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 898.69,
-            "lower": 785.006,
-            "upper": 1012.374,
+            "basis": 893.816,
+            "lower": 779.093,
+            "upper": 1008.538,
             "sdMultiplier": 1,
-            "state": "INSIDE"
+            "state": "BELOW_LOWER"
           },
           "100": {
-            "basis": 994.758,
-            "lower": 930.496,
-            "upper": 1059.02,
+            "basis": 990.394,
+            "lower": 925.137,
+            "upper": 1055.652,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 1136.438,
-            "lower": 1074.384,
-            "upper": 1198.491,
+            "basis": 1132.835,
+            "lower": 1071.052,
+            "upper": 1194.619,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 100,
+        "stochRsi14": 89.1,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 42.8,
-        "volumeToPrior20": 1.12
+        "rsi14": 40.5,
+        "volumeToPrior20": 1.09
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/RHM.DE?interval=1d&range=2y&includePrePost=false",
@@ -4434,55 +4434,55 @@
       "providerSymbol": "SAP.DE",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-27",
-      "close": 195.64,
-      "previousClose": 194.14,
-      "changePct": 0.773,
-      "change3dPct": 2.925,
-      "change5dPct": 6.511,
+      "sessionDate": "2026-11-30",
+      "close": 192.36,
+      "previousClose": 195.64,
+      "changePct": -1.677,
+      "change3dPct": 1.338,
+      "change5dPct": 3.231,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-27",
+        "asOf": "2026-11-30",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 504,
+        "lookbackSessions": 505,
         "emaBands": {
           "20": {
-            "basis": 198.544,
-            "lower": 187.645,
-            "upper": 209.443,
+            "basis": 197.955,
+            "lower": 186.996,
+            "upper": 208.914,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 196.551,
-            "lower": 184.905,
-            "upper": 208.196,
+            "basis": 196.386,
+            "lower": 184.921,
+            "upper": 207.852,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 187.753,
-            "lower": 177.131,
-            "upper": 198.376,
+            "basis": 187.845,
+            "lower": 177.444,
+            "upper": 198.245,
             "sdMultiplier": 0.5,
             "state": "INSIDE"
           },
           "200": {
-            "basis": 183.806,
-            "lower": 177.854,
-            "upper": 189.757,
+            "basis": 183.891,
+            "lower": 177.924,
+            "upper": 189.857,
             "sdMultiplier": 0.25,
             "state": "ABOVE_UPPER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 50.8,
+        "stochRsi14": 40.4,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 45.7,
-        "volumeToPrior20": 0.76
+        "rsi14": 42.4,
+        "volumeToPrior20": 3.54
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SAP.DE?interval=1d&range=2y&includePrePost=false",
@@ -4541,7 +4541,7 @@
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 68.9,
-        "volumeToPrior20": 1.36
+        "volumeToPrior20": 1.37
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SGOV?interval=1d&range=2y&includePrePost=false",
@@ -4552,55 +4552,55 @@
       "providerSymbol": "SIE.DE",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-27",
-      "close": 252.6,
-      "previousClose": 250.3,
-      "changePct": 0.919,
-      "change3dPct": -0.805,
-      "change5dPct": -0.805,
+      "sessionDate": "2026-11-30",
+      "close": 252.9,
+      "previousClose": 252.6,
+      "changePct": 0.119,
+      "change3dPct": 3.014,
+      "change5dPct": -4.62,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-27",
+        "asOf": "2026-11-30",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 504,
+        "lookbackSessions": 505,
         "emaBands": {
           "20": {
-            "basis": 262.91,
-            "lower": 253.053,
-            "upper": 272.768,
+            "basis": 261.957,
+            "lower": 251.708,
+            "upper": 272.206,
             "sdMultiplier": 1,
-            "state": "BELOW_LOWER"
+            "state": "INSIDE"
           },
           "50": {
-            "basis": 267.326,
-            "lower": 259.063,
-            "upper": 275.588,
+            "basis": 266.76,
+            "lower": 258.213,
+            "upper": 275.307,
             "sdMultiplier": 1,
             "state": "BELOW_LOWER"
           },
           "100": {
-            "basis": 267.94,
-            "lower": 263.58,
-            "upper": 272.299,
+            "basis": 267.642,
+            "lower": 263.18,
+            "upper": 272.104,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 262.046,
-            "lower": 256.882,
-            "upper": 267.21,
+            "basis": 261.955,
+            "lower": 256.797,
+            "upper": 267.114,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
-        "band20Event": "NONE",
+        "band20Event": "RECOVERED_LOWER_BAND",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 24.4,
+        "stochRsi14": 25.5,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 41.6,
-        "volumeToPrior20": 0.55
+        "rsi14": 41.8,
+        "volumeToPrior20": 1.61
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SIE.DE?interval=1d&range=2y&includePrePost=false",
@@ -4790,53 +4790,53 @@
       "status": "CLOSED",
       "sessionDate": "2026-11-30",
       "close": 89.83,
-      "previousClose": 94.395,
-      "changePct": -4.836,
-      "change3dPct": -9.859,
-      "change5dPct": -18.799,
+      "previousClose": 85.36,
+      "changePct": 5.237,
+      "change3dPct": 15.241,
+      "change5dPct": 13.364,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
         "asOf": "2026-11-30",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 446,
+        "lookbackSessions": 451,
         "emaBands": {
           "20": {
-            "basis": 121.195,
-            "lower": 95.355,
-            "upper": 147.036,
+            "basis": 105.612,
+            "lower": 87.253,
+            "upper": 123.97,
             "sdMultiplier": 1,
-            "state": "BELOW_LOWER"
+            "state": "INSIDE"
           },
           "50": {
-            "basis": 151.663,
-            "lower": 107.743,
-            "upper": 195.582,
+            "basis": 138.873,
+            "lower": 89.481,
+            "upper": 188.266,
             "sdMultiplier": 1,
-            "state": "BELOW_LOWER"
+            "state": "INSIDE"
           },
           "100": {
-            "basis": 164.766,
-            "lower": 146.135,
-            "upper": 183.397,
+            "basis": 156.789,
+            "lower": 135.881,
+            "upper": 177.697,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 150.009,
-            "lower": 135.769,
-            "upper": 164.25,
+            "basis": 146.637,
+            "lower": 132.459,
+            "upper": 160.814,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
-        "band20Event": "NONE",
-        "donchian20": "CLOSE_BELOW_PRIOR_20_LOW",
-        "stochRsi14": 29.2,
-        "stochRsiZone": "NEUTRAL",
-        "rsi14": 28,
-        "volumeToPrior20": 1.36
+        "band20Event": "RECOVERED_LOWER_BAND",
+        "donchian20": "INSIDE_PRIOR_20_RANGE",
+        "stochRsi14": 99.9,
+        "stochRsiZone": "OVERBOUGHT",
+        "rsi14": 37.4,
+        "volumeToPrior20": 1.22
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SNDK?interval=1d&range=2y&includePrePost=false",
@@ -4895,7 +4895,7 @@
         "stochRsi14": 90.1,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 44.2,
-        "volumeToPrior20": 0.68
+        "volumeToPrior20": 0.7
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SOXX?interval=1d&range=2y&includePrePost=false",
@@ -4977,7 +4977,7 @@
         "stochRsi14": 88.6,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 47,
-        "volumeToPrior20": 0.9
+        "volumeToPrior20": 0.92
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=2y&includePrePost=false",
@@ -5047,55 +5047,55 @@
       "providerSymbol": "SU.PA",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-27",
-      "close": 220.2,
-      "previousClose": 219.05,
-      "changePct": 0.525,
-      "change3dPct": -2.609,
-      "change5dPct": -2.803,
+      "sessionDate": "2026-11-30",
+      "close": 225.35,
+      "previousClose": 220.2,
+      "changePct": 2.339,
+      "change3dPct": 4.016,
+      "change5dPct": -4.452,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-27",
+        "asOf": "2026-11-30",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 508,
+        "lookbackSessions": 509,
         "emaBands": {
           "20": {
-            "basis": 233.297,
-            "lower": 225.131,
-            "upper": 241.462,
+            "basis": 232.54,
+            "lower": 224.379,
+            "upper": 240.701,
             "sdMultiplier": 1,
-            "state": "BELOW_LOWER"
+            "state": "INSIDE"
           },
           "50": {
-            "basis": 248.051,
-            "lower": 224.097,
-            "upper": 272.004,
+            "basis": 247.161,
+            "lower": 223.673,
+            "upper": 270.648,
             "sdMultiplier": 1,
-            "state": "BELOW_LOWER"
+            "state": "INSIDE"
           },
           "100": {
-            "basis": 259.125,
-            "lower": 246.053,
-            "upper": 272.196,
+            "basis": 258.456,
+            "lower": 245.198,
+            "upper": 271.714,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 261.051,
-            "lower": 255.754,
-            "upper": 266.347,
+            "basis": 260.695,
+            "lower": 255.348,
+            "upper": 266.043,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
-        "band20Event": "NONE",
+        "band20Event": "RECOVERED_LOWER_BAND",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 23,
+        "stochRsi14": 56.1,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 36.6,
-        "volumeToPrior20": 0.87
+        "rsi14": 41.3,
+        "volumeToPrior20": 1.68
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SU.PA?interval=1d&range=2y&includePrePost=false",
@@ -5165,55 +5165,55 @@
       "providerSymbol": "5347.KL",
       "currency": "MYR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-30",
-      "close": 12.9,
-      "previousClose": 12.5,
-      "changePct": 3.2,
-      "change3dPct": 3.865,
-      "change5dPct": 3.531,
+      "sessionDate": "2026-12-01",
+      "close": 13.04,
+      "previousClose": 12.9,
+      "changePct": 1.085,
+      "change3dPct": 4.32,
+      "change5dPct": 4.823,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 488,
+        "lookbackSessions": 489,
         "emaBands": {
           "20": {
-            "basis": 12.747,
-            "lower": 12.468,
-            "upper": 13.025,
+            "basis": 12.775,
+            "lower": 12.515,
+            "upper": 13.034,
             "sdMultiplier": 1,
-            "state": "INSIDE"
+            "state": "ABOVE_UPPER"
           },
           "50": {
-            "basis": 13.029,
-            "lower": 12.781,
+            "basis": 13.03,
+            "lower": 12.782,
             "upper": 13.277,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 13.372,
-            "lower": 13.017,
-            "upper": 13.727,
+            "basis": 13.366,
+            "lower": 13.012,
+            "upper": 13.719,
             "sdMultiplier": 0.5,
-            "state": "BELOW_LOWER"
+            "state": "INSIDE"
           },
           "200": {
-            "basis": 13.634,
-            "lower": 13.474,
-            "upper": 13.794,
+            "basis": 13.628,
+            "lower": 13.467,
+            "upper": 13.789,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
-        "band20Event": "NONE",
+        "band20Event": "BROKE_UPPER_BAND",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 53.4,
-        "volumeToPrior20": 3.07
+        "rsi14": 58.1,
+        "volumeToPrior20": 0.89
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/5347.KL?interval=1d&range=2y&includePrePost=false",
@@ -5272,7 +5272,7 @@
         "stochRsi14": 68.9,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 55.3,
-        "volumeToPrior20": 0.87
+        "volumeToPrior20": 0.88
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/TLT?interval=1d&range=2y&includePrePost=false",
@@ -5331,7 +5331,7 @@
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 60,
-        "volumeToPrior20": 1.28
+        "volumeToPrior20": 1.3
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/TSLA?interval=1d&range=2y&includePrePost=false",
@@ -5390,7 +5390,7 @@
         "stochRsi14": 81.2,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 45.6,
-        "volumeToPrior20": 0.89
+        "volumeToPrior20": 0.9
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/TSM?interval=1d&range=2y&includePrePost=false",
@@ -5401,55 +5401,55 @@
       "providerSymbol": "TTE.PA",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-27",
-      "close": 78.56,
-      "previousClose": 78.36,
-      "changePct": 0.255,
-      "change3dPct": 1.133,
-      "change5dPct": 0.473,
+      "sessionDate": "2026-11-30",
+      "close": 79.14,
+      "previousClose": 78.56,
+      "changePct": 0.738,
+      "change3dPct": 2.407,
+      "change5dPct": 2.129,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-27",
+        "asOf": "2026-11-30",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 508,
+        "lookbackSessions": 509,
         "emaBands": {
           "20": {
-            "basis": 79.499,
-            "lower": 77.64,
-            "upper": 81.358,
+            "basis": 79.464,
+            "lower": 77.808,
+            "upper": 81.121,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 79.394,
-            "lower": 76.855,
-            "upper": 81.932,
+            "basis": 79.384,
+            "lower": 76.849,
+            "upper": 81.918,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 77.9,
-            "lower": 76.278,
-            "upper": 79.522,
+            "basis": 77.925,
+            "lower": 76.343,
+            "upper": 79.506,
             "sdMultiplier": 0.5,
             "state": "INSIDE"
           },
           "200": {
-            "basis": 74.286,
-            "lower": 73.184,
-            "upper": 75.387,
+            "basis": 74.334,
+            "lower": 73.247,
+            "upper": 75.421,
             "sdMultiplier": 0.25,
             "state": "ABOVE_UPPER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 36.8,
+        "stochRsi14": 53.1,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 44.8,
-        "volumeToPrior20": 0.49
+        "rsi14": 47.7,
+        "volumeToPrior20": 1.53
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/TTE.PA?interval=1d&range=2y&includePrePost=false",
@@ -5685,7 +5685,7 @@
         "stochRsi14": 57.8,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 40.2,
-        "volumeToPrior20": 1.56
+        "volumeToPrior20": 1.57
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/VLO?interval=1d&range=2y&includePrePost=false",
@@ -5921,7 +5921,7 @@
         "stochRsi14": 89.1,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 52.2,
-        "volumeToPrior20": 0.73
+        "volumeToPrior20": 0.74
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/WPM?interval=1d&range=2y&includePrePost=false",
@@ -6216,7 +6216,7 @@
         "stochRsi14": 55.4,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 51.3,
-        "volumeToPrior20": 0.91
+        "volumeToPrior20": 0.92
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/XLF?interval=1d&range=2y&includePrePost=false",
@@ -6452,7 +6452,7 @@
         "stochRsi14": 51.7,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 52.5,
-        "volumeToPrior20": 1.14
+        "volumeToPrior20": 1.18
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/XLRE?interval=1d&range=2y&includePrePost=false",
@@ -6511,7 +6511,7 @@
         "stochRsi14": 45.2,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 55.3,
-        "volumeToPrior20": 0.61
+        "volumeToPrior20": 0.64
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/XLU?interval=1d&range=2y&includePrePost=false",
@@ -6688,7 +6688,7 @@
         "stochRsi14": 61.6,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 42.4,
-        "volumeToPrior20": 1.7
+        "volumeToPrior20": 1.72
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/XOM?interval=1d&range=2y&includePrePost=false",
@@ -6699,55 +6699,55 @@
       "providerSymbol": "6742.KL",
       "currency": "MYR",
       "status": "CLOSED",
-      "sessionDate": "2026-11-30",
-      "close": 4.09,
-      "previousClose": 3.89,
-      "changePct": 5.141,
-      "change3dPct": 3.544,
-      "change5dPct": 4.604,
+      "sessionDate": "2026-12-01",
+      "close": 4,
+      "previousClose": 4.09,
+      "changePct": -2.2,
+      "change3dPct": 10.803,
+      "change5dPct": -3.846,
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-01",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 488,
+        "lookbackSessions": 489,
         "emaBands": {
           "20": {
-            "basis": 4.33,
-            "lower": 3.814,
-            "upper": 4.845,
+            "basis": 4.298,
+            "lower": 3.805,
+            "upper": 4.792,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 4.762,
-            "lower": 4.091,
-            "upper": 5.432,
+            "basis": 4.732,
+            "lower": 4.055,
+            "upper": 5.408,
             "sdMultiplier": 1,
             "state": "BELOW_LOWER"
           },
           "100": {
-            "basis": 4.789,
-            "lower": 4.456,
-            "upper": 5.122,
+            "basis": 4.774,
+            "lower": 4.439,
+            "upper": 5.108,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 4.517,
-            "lower": 4.286,
-            "upper": 4.748,
+            "basis": 4.512,
+            "lower": 4.281,
+            "upper": 4.742,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsi14": 100,
+        "stochRsi14": 90.1,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 40.6,
-        "volumeToPrior20": 1.11
+        "rsi14": 39,
+        "volumeToPrior20": 0.7
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/6742.KL?interval=1d&range=2y&includePrePost=false",
