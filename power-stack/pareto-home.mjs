@@ -11,17 +11,17 @@ const clean=(x,limit=1800)=>text(x).slice(0,limit);
 const levels=x=>list(x).filter(v=>finite(v)&&v>0).slice(0,12);
 const fmt=x=>finite(x)?x.toLocaleString("en-US",{maximumFractionDigits:3}):"—";
 const localDate=x=>validDate(x)?new Date(x).toLocaleString("en-GB",{timeZone:"Asia/Kuala_Lumpur",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" MYT":"Date unavailable";
-export function projectEdition(p,tracker=[]){
+export function projectEdition(p,tracker=[],snapshot=null){
  if(!p||p.contract!=="ps-investment-intelligence/1"||!validDate(p.asOf))return null;
  const decisions=list(p.decisionWatch).filter(x=>x&&validTicker(x.ticker)&&["BUY","SELL","CONSIDER"].includes(x.group)).map(x=>({ticker:x.ticker,group:x.group,condition:clean(x.condition,220),summary:clean(x.summary,600),watch:clean(x.watch,200),asOf:clean(x.asOf,50)}));
  const charts=list(p.manualChartWatch).filter(x=>x&&validTicker(x.ticker)&&x.status==="RESEARCH_ONLY").map(x=>({ticker:x.ticker,name:clean(x.name,160),stance:clean(x.stance,180),reference:finite(x.reference)?x.reference:null,referenceLabel:clean(x.referenceLabel,120),currency:clean(x.currency,8)||"USD",momentum:finite(x.momentum)&&x.momentum>=0&&x.momentum<=100?x.momentum:null,momentumFrame:clean(x.momentumFrame,12),support:levels(x.support),confirm:levels(x.confirm),upside:levels(x.upside),why:clean(x.why),trigger:clean(x.trigger),risk:clean(x.risk),asOf:clean(x.asOf,50),source:clean(x.source,180),status:"RESEARCH_ONLY"}));
  const byTicker=new Map();
  // Stored minimal snapshots use the same shape as projected current editions.
- for(const x of [...list(p.universe),...list(p.opportunities),...list(p.watchlist),...list(tracker)]){
+ for(const x of [...list(snapshot?.watchlist),...list(p.universe),...list(p.opportunities),...list(p.watchlist),...list(tracker)]){
   if(!x||!validTicker(x.ticker))continue;
   const prev=byTicker.get(x.ticker)||{ticker:x.ticker};
   const q=x.marketObservation||x.quote||{};
-  const quote=q.status==="SOURCE_DATED"&&finite(q.price)&&q.price>0&&validDate(q.asOf)?{status:"SOURCE_DATED",price:q.price,currency:clean(q.currency,8),asOf:q.asOf,changePct:finite(q.changePct)?q.changePct:null,change3dPct:finite(q.change3dPct)?q.change3dPct:null,change5dPct:finite(q.change5dPct)?q.change5dPct:null}:prev.quote;
+  const quote=q.status==="SOURCE_DATED"&&finite(q.price)&&q.price>0&&validDate(q.asOf)&&(!prev.quote||Date.parse(q.asOf)>=Date.parse(prev.quote.asOf))?{status:"SOURCE_DATED",price:q.price,currency:clean(q.currency,8),asOf:q.asOf,changePct:finite(q.changePct)?q.changePct:null,change3dPct:finite(q.change3dPct)?q.change3dPct:null,change5dPct:finite(q.change5dPct)?q.change5dPct:null}:prev.quote;
   byTicker.set(x.ticker,{ticker:x.ticker,name:clean(x.name,150)||prev.name||x.ticker,theme:clean(x.theme,100)||prev.theme||"",sector:clean(x.researchSector||x.sector,100)||prev.sector||"",industry:clean(x.industry,100)||prev.industry||"",region:clean(x.region||x.market,60)||prev.region||"",action:clean(x.action,180)||prev.action||"",why:clean(x.why||x.thesis,700)||prev.why||"",entry:clean(x.entry,600)||prev.entry||"",valuation:clean(x.valuation,700)||prev.valuation||"",risk:clean(x.invalidation||x.risk,500)||prev.risk||"",researchDate:clean(x.asOf||x.researchDate,50)||prev.researchDate||"",quote});
  }
  for(const x of charts){const prev=byTicker.get(x.ticker)||{ticker:x.ticker};byTicker.set(x.ticker,{...prev,name:x.name||prev.name||x.ticker});}
@@ -30,7 +30,7 @@ export function projectEdition(p,tracker=[]){
  const watchlist=[...byTicker.values()].sort((a,b)=>(priority.get(a.ticker)??999)-(priority.get(b.ticker)??999)||a.ticker.localeCompare(b.ticker));
  const evidence=rows=>list(rows).filter(x=>x&&typeof x==="object").slice(0,40).map(x=>({claim:clean(x.claim,500),asOf:clean(x.asOf,50),side:clean(x.side,140),url:clean(x.url,800)}));
  const research=(rows,keys)=>list(rows).filter(x=>x&&typeof x==="object").slice(0,80).map(x=>({...Object.fromEntries(keys.map(k=>[k,clean(x[k],900)])),evidence:evidence(x.evidence)}));
- return {contract:p.contract,asOf:p.asOf,decisionWatch:decisions,manualChartWatch:charts,watchlist,sectors:research(p.sectors,["name","performance","drivers","risks"]),divergences:research(p.divergences,["name","why","countercase","resolution"]),scenarios:research(p.scenarios,["name","mechanism","triggers","response","invalidation"]),portfolio:{brokerStatus:clean(p.portfolio?.brokerStatus,600),overlap:clean(p.portfolio?.overlap,600),capitalRecycling:clean(p.portfolio?.capitalRecycling,600)},sourceResearch:{url:clean(p.sourceResearch?.url,800),status:clean(p.sourceResearch?.status,400)},macro:{verdict:clean(p.macro?.verdict,180),why:clean(p.macro?.why,600),sourceAsOf:clean(p.macro?.sourceAsOf||p.watchlistReview?.asOf,60),credit:clean(p.macro?.credit,700),inflation:clean(p.macro?.inflation,700),opportunityCost:clean(p.macro?.opportunityCost,700),evidence:evidence(p.macro?.evidence)}};
+ return {contract:p.contract,asOf:p.asOf,decisionWatch:decisions,manualChartWatch:charts,watchlist,sectors:research(p.sectors,["name","performance","drivers","risks"]),divergences:research(p.divergences,["name","why","countercase","resolution"]),scenarios:research(p.scenarios,["name","mechanism","triggers","response","invalidation"]),recommendedPortfolio:{asOf:clean(p.recommendedPortfolio?.asOf,50),note:clean(p.recommendedPortfolio?.note,500),currency:clean(p.recommendedPortfolio?.currency,8),allocations:list(p.recommendedPortfolio?.allocations).filter(x=>x&&typeof x.name==="string"&&finite(x.amount)&&x.amount>=0).slice(0,12).map(x=>({name:clean(x.name,100),ticker:clean(x.ticker,20),amount:x.amount,condition:clean(x.condition,400)}))},portfolio:{brokerStatus:clean(p.portfolio?.brokerStatus,600),overlap:clean(p.portfolio?.overlap,600),capitalRecycling:clean(p.portfolio?.capitalRecycling,600)},sourceResearch:{url:clean(p.sourceResearch?.url,800),status:clean(p.sourceResearch?.status,400)},macro:{verdict:clean(p.macro?.verdict,180),why:clean(p.macro?.why,600),sourceAsOf:clean(p.macro?.sourceAsOf||p.watchlistReview?.asOf,60),credit:clean(p.macro?.credit,700),inflation:clean(p.macro?.inflation,700),opportunityCost:clean(p.macro?.opportunityCost,700),evidence:evidence(p.macro?.evidence)}};
 }
 export function readSnapshot(storage){
  try{for(const k of [CACHE,OLD]){const raw=storage.getItem(k);if(!raw)continue;try{const p=projectEdition(JSON.parse(raw));if(p)return p;}catch{}}}catch{}return null;
@@ -102,7 +102,7 @@ function chartDetails(parent,c){
  add(d,"small",[c.asOf,c.source].filter(Boolean).join(" · "));
 }
 export function renderDesk(host,p,mode){
- host.replaceChildren();
+ host.replaceChildren();window.onhashchange=null;
  if(!p){add(host,"h1","Your investment desk");add(host,"p","No saved research edition. Open the latest private research, or view public market data in Bluebelly.");return;}
  const header=add(host,"header",undefined,"pp-heading");add(header,"p","POWER STACK / DECISION DESK","pp-kicker");add(header,"h1","What to do next.");
  add(header,"p",(mode==="owner"?"Latest owner edition":"Saved browser copy · not automatically refreshed")+" · "+localDate(p.asOf),"pp-muted");
@@ -147,7 +147,7 @@ export function renderDesk(host,p,mode){
  for(const x of p.watchlist){const k=category(x);counts.set(k,(counts.get(k)||0)+1);}
  const tools=add(w,"div",undefined,"pp-tools pp-filter-tools"),search=add(tools,"input");search.type="search";search.placeholder="Search ticker or company";search.setAttribute("aria-label","Search watchlist");
  function select(label,opts){const box=add(tools,"label",undefined,"pp-select-label");add(box,"span",label);const control=add(box,"select");for(const [v,t] of opts){const o=add(control,"option",t);o.value=v;}return control;}
- const cf=select("Category",[["","All categories"],...[...counts.keys()].sort().map(x=>[x,x])]),af=select("Action",[["","All actions"],["BUY","Buy candidates"],["SELL","Sell review"],["CONSIDER","Consider"],["OTHER","Other research"]]),sf=select("Sort",[["priority","Priority"],["ticker","Ticker"],["up","1D gainers"],["down","1D decliners"]]);
+ const cf=select("Category",[["","All categories"],...[...counts.keys()].sort().map(x=>[x,x])]),af=select("Action",[["","All actions"],["BUY","Buy candidates"],["SELL","Sell review"],["CONSIDER","Consider"],["OTHER","Other research"]]),sf=select("Sort",[["priority","Priority"],["ticker","Ticker"],["up","Dated 1D gainers"],["down","Dated 1D decliners"]]);
  const count=add(w,"small");count.setAttribute("role","status");const rows=add(w,"div",undefined,"pp-card-grid pp-watch-grid");let limit=12;const more=button(w,"Show more",()=>{limit+=12;paint();});
  const pct=v=>finite(v)?(v>0?"+":"")+v.toFixed(2)+"%":"—";
  function field(parent,label,value){if(!value)return;const box=add(parent,"div",undefined,"pp-detail-field");add(box,"strong",label);add(box,"p",value);}
@@ -166,6 +166,8 @@ export function renderDesk(host,p,mode){
  for(const [name,n] of [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))){const card=add(cg,"article",undefined,"pp-category-card"),svg=svgNode("svg",{viewBox:"0 0 38 64",class:"pp-category-svg",role:"img","aria-label":name+": "+n+" tracked securities"});svg.append(svgNode("rect",{x:8,y:3,width:22,height:58,rx:4,fill:"#e5eae3"}),svgNode("rect",{x:8,y:61-58*n/maxCount,width:22,height:58*n/maxCount,rx:4,fill:"#527c60"}));card.append(svg);const label=add(card,"div");add(label,"strong",String(n),"pp-category-count");add(label,"span",name);button(label,"View stocks",()=>browse("",name));}
  const sd=add(cats,"details",undefined,"pp-detail");add(sd,"summary","Sector performance & drivers (dated)");for(const x of p.sectors||[]){const card=add(sd,"article",undefined,"pp-research-card");add(card,"h3",x.name||"Sector");field(card,"Performance",x.performance);field(card,"Drivers",x.drivers);field(card,"Risk",x.risks);}
  add(pf,"p","Recommended research lanes, not actual holdings or target allocation weights.","pp-muted");
+ const proposal=p.recommendedPortfolio,alloc=proposal?.allocations||[],total=alloc.reduce((a,x)=>a+x.amount,0);
+ if(total>0){const box=add(pf,"article",undefined,"pp-research-card");add(box,"h3","Proposed new-money allocation");add(box,"small",[proposal.asOf,proposal.note].filter(Boolean).join(" · "));const bars=add(box,"div",undefined,"pp-allocation-grid");for(const x of alloc){const cell=add(bars,"div",undefined,"pp-allocation-cell"),share=x.amount/total*100;add(cell,"strong",share.toFixed(1)+"%");const svg=svgNode("svg",{viewBox:"0 0 70 72",class:"pp-allocation-svg",role:"img","aria-label":x.name+" "+share.toFixed(1)+" percent of proposed amount"});svg.append(svgNode("rect",{x:22,y:4,width:26,height:64,rx:4,fill:"#e5eae3"}),svgNode("rect",{x:22,y:68-share*.64,width:26,height:share*.64,rx:4,fill:x.ticker?"#527c60":"#8b9790"}));cell.append(svg);add(cell,"strong",x.name);add(cell,"small",proposal.currency+" "+fmt(x.amount));add(cell,"small",x.condition);if(x.ticker&&validTicker(x.ticker))button(cell,"View stock",()=>browse(x.ticker));}}
  const pg=add(pf,"div",undefined,"pp-card-grid");
  for(const [title,group,note] of [["Conditional new money","BUY","Only when the stated entry conditions hold."],["Reduce / exit review","SELL","Verify holdings and rejection first."],["Hold, wait or investigate","CONSIDER","Read each case before deploying capital."],["Cash reserve","CASH","Keep unallocated cash until conditions and available balance are verified."]]){const card=add(pg,"article",undefined,"pp-stock-card");card.dataset.group=group;add(card,"h3",title);const chips=add(card,"div",undefined,"pp-ticker-chips");for(const x of p.decisionWatch.filter(x=>x.group===group))button(chips,x.ticker,()=>browse(x.ticker));add(card,"p",note);}
  const risk=add(pf,"details",undefined,"pp-detail");add(risk,"summary","Portfolio risk & capital recycling");field(risk,"Broker status",p.portfolio?.brokerStatus);field(risk,"Historical overlap",p.portfolio?.overlap);field(risk,"Prior capital recycling view",p.portfolio?.capitalRecycling);link(pf,"Open actual holdings & private ledger","portfolio.html");
@@ -183,7 +185,7 @@ export async function mountParetoHome({url,key,explicitUnlock=false}){
  document.body.classList.add("ps-pareto-home");document.body.classList.remove("ps-open-mode","ps-auth-pending","ps-fin-pulse");
  for(const id of ["ps-open-overview","gate-panel","site-header","private-main"]){const n=document.getElementById(id);if(n)n.hidden=true;}
  const root=el("main",undefined,"pp-home");root.id="pp-home";document.body.prepend(root);
- const nav=add(root,"nav",undefined,"pp-nav");link(nav,"POWER STACK","index.html");const navlinks=add(nav,"div",undefined,"pp-navlinks");link(nav,"Decisions","#pp-decisions");link(nav,"Watchlist","#pp-watchlist");link(nav,"Categories","#pp-categories");link(nav,"Portfolio","#pp-portfolio");link(nav,"Research","#pp-research");
+ const nav=add(root,"nav",undefined,"pp-nav");link(nav,"POWER STACK","index.html");const navlinks=add(nav,"div",undefined,"pp-navlinks");link(navlinks,"Bluebelly","https://bluebelly-desk.vercel.app/");link(navlinks,"Actual holdings","portfolio.html");
  const controls=add(root,"div",undefined,"pp-controls");const actions=add(controls,"div");const status=add(controls,"p",undefined,"pp-muted");status.setAttribute("role","status");
  const host=add(root,"div");const footer=add(root,"footer",undefined,"pp-footer");link(footer,"Bluebelly market data","https://bluebelly-desk.vercel.app/");link(footer,"Research archive","index.html?legacy=1&owner=1");link(footer,"Portfolio","portfolio.html");
  let db=null,owner=null,current=null,epoch=0,busy=false;
@@ -197,15 +199,15 @@ export async function mountParetoHome({url,key,explicitUnlock=false}){
    const {data:{session}={},error}=await db.auth.getSession();if(error)throw error;
    if(!session?.access_token||!session.user?.id){if(interactive){sessionStorage.setItem("power-stack-target","index");const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:"https://clydigital.github.io/power-stack/portfolio.html"}});if(error)throw error;status.textContent="Opening Google sign-in…";}else publicView();return;}
    const id=session.user.id;
-   const [identity,access]=await Promise.all([db.auth.getUser(session.access_token),db.from("power_stack_owner_snapshots").select("owner_user_id,legacy_source_retired").eq("owner_user_id",id).limit(1).maybeSingle()]);
+   const [identity,access]=await Promise.all([db.auth.getUser(session.access_token),db.from("power_stack_owner_snapshots").select("owner_user_id,legacy_source_retired,snapshot").eq("owner_user_id",id).order("snapshot_as_of",{ascending:false}).limit(1).maybeSingle()]);
    if(attempt!==epoch)return;
    if(identity.error||identity.data?.user?.id!==id||identity.data?.user?.app_metadata?.provider!=="google"||access.error||access.data?.owner_user_id!==id||access.data?.legacy_source_retired!==true){publicView("Owner access could not be verified. Protected research remains locked.");return;}
    owner=id;
    const [edition,tracker]=await Promise.all([db.from("power_stack_intelligence_editions").select("edition_as_of,payload").eq("owner_user_id",id).order("edition_as_of",{ascending:false}).limit(1).maybeSingle(),db.from("power_stack_idea_tracker").select("ticker,name").eq("owner_user_id",id)]);
    if(attempt!==epoch||owner!==id)return;
-   const p=edition.error?null:projectEdition(edition.data?.payload,tracker.error?[]:tracker.data);
+   const p=edition.error?null:projectEdition(edition.data?.payload,tracker.error?[]:tracker.data,access.data.snapshot);
    if(!p){publicView("Latest private edition unavailable. Any displayed saved copy is dated and separate.");return;}
-   ownerView(p,Boolean(tracker.error));if(/^#pp-(decisions|watchlist|research)$/.test(location.hash))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+   ownerView(p,Boolean(tracker.error));if(/^#pp-(decisions|watchlist|categories|portfolio|research)$/.test(location.hash))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }catch(e){if(attempt===epoch)publicView("Session or research unavailable. Retry Open latest research; saved copies remain dated.");}
   finally{busy=false;}
  }
