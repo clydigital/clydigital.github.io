@@ -337,9 +337,9 @@ async function openDesk(){
   try{const {mountPublicEditorial}=await import("./editorial-terminal.mjs?v=20261202-simple1");await mountPublicEditorial(slot);}catch(e){slot.textContent="Current public terminal unavailable. Open historical archive or unlock protected research.";archive.open=true;console.error(e);}
  }
 }
-const isParetoHash=!location.hash||/^#pp-(decisions|watchlist|research)$/.test(location.hash);
+const isParetoHash=!location.hash||/^#pp-(decisions|watchlist|categories|portfolio|research)$/.test(location.hash);
 if(PAGE==="index"&&publicOverview&&isParetoHash&&!new URLSearchParams(location.search).has("legacy")){
- try{const {mountParetoHome}=await import("./pareto-home.mjs?v=20261203-vertical2");
+ try{const {mountParetoHome}=await import("./pareto-home.mjs?v=20261203-areas3");
  await mountParetoHome({url:SUPABASE_URL,key:SUPABASE_PUBLISHABLE_KEY,explicitUnlock});}catch(error){$("pp-loading")?.remove();await openDesk();console.error("Minimal desk unavailable",error);}
 }else if(PAGE==="index"&&publicOverview&&!explicitUnlock){
  if(wantsOwner){await init();}else await openDesk();
