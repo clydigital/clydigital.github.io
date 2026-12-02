@@ -8,4 +8,15 @@ test("minimal default homepage isolates private research and deduplicates watchl
  const gate=read("auth-gate.mjs"),home=read("pareto-home.mjs");assert.match(gate,/mountParetoHome/);assert.match(home,/db.auth.getUser\(session.access_token\)/);assert.match(home,/power_stack_owner_snapshots/);assert.match(home,/power_stack_idea_tracker/);assert.match(home,/Save offline copy/);assert.doesNotMatch(home,/mountInvestmentIntelligence|mountEditorial|initDecisionDesk/);
 });
 
-test("new homepage anchors do not route back to the legacy dashboard",()=>{const gate=read("auth-gate.mjs"),html=read("index.html");assert.match(gate,/isParetoHash/);assert.match(gate,/#pp-\(decisions\|watchlist\|research\)/);assert.match(html,/id="pp-loading"/);assert.match(html,/<section hidden id="ps-open-overview"/);});
+test("new homepage anchors do not route back to the legacy dashboard",()=>{const gate=read("auth-gate.mjs"),html=read("index.html");assert.match(gate,/isParetoHash/);assert.match(gate,/#pp-\(decisions\|watchlist\|categories\|portfolio\|research\)/);assert.match(html,/id="pp-loading"/);assert.match(html,/<section hidden id="ps-open-overview"/);});
+
+
+test("expanded tabs retain source-dated returns, conditional allocations and safe research-only portfolio projection",()=>{
+ const raw={contract:"ps-investment-intelligence/1",asOf:"2026-12-03",universe:[{ticker:"ABC",sector:"Technology",marketObservation:{status:"SOURCE_DATED",price:10,asOf:"2026-12-02",changePct:1,change3dPct:-2,change5dPct:3}}],opportunities:[{ticker:"ABC",marketObservation:{status:"SOURCE_DATED",price:8,asOf:"2026-11-28"}}],portfolio:{brokerStatus:"Unverified",cash:123,holdings:[{quantity:3}]},recommendedPortfolio:{allocations:[{name:"Cash reserve",amount:54},{name:"Research candidate",ticker:"ABC",amount:40}]},divergences:[{name:"Hypothesis",why:"Test"}]};
+ const p=projectEdition(raw,[],{watchlist:[{ticker:"XYZ"}]});
+ assert.equal(p.watchlist.length,2);assert.equal(p.watchlist[0].quote.price,10);assert.equal(p.watchlist[0].quote.change3dPct,-2);
+ assert.deepEqual(Object.keys(p.portfolio).sort(),["brokerStatus","capitalRecycling","overlap"]);assert.equal(p.recommendedPortfolio.allocations.length,2);
+ assert.equal(projectEdition(p).divergences.length,1);
+ const home=read("pareto-home.mjs"),css=read("pareto-home.css");for(const id of ["pp-categories","pp-portfolio","pp-research","pp-watchlist"])assert.ok(home.includes(id));
+ assert.ok(home.includes("JSON.stringify(researchOnly)"));assert.ok(css.includes(".pp-allocation-svg"));assert.ok(css.includes(".pp-return-svg"));assert.ok(css.includes("align-self:start;height:auto"));
+});
