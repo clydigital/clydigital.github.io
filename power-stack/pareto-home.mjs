@@ -83,7 +83,7 @@ export function chartMap(parent,c){
  body.append(svg);
  if(finite(c.momentum)){
    const m=add(body,"div",undefined,"pp-vertical-momentum");
-   add(m,"small",(c.momentumFrame||"")+" RSI D");
+   add(m,"small",(c.momentumFrame||"")+" Stoch RSI D");
    const gauge=svgNode("svg",{viewBox:"0 0 46 110",class:"pp-momentum-svg",role:"img","aria-label":"Stochastic RSI D "+fmt(c.momentum)+" out of 100"});
    gauge.append(svgNode("rect",{x:18,y:5,width:10,height:100,rx:4,fill:"#e2e6e1"}),svgNode("rect",{x:18,y:5,width:10,height:20,rx:3,fill:"#e4bd8b"}),svgNode("rect",{x:18,y:85,width:10,height:20,rx:3,fill:"#a6c6d9"}));
    const yy=105-c.momentum;
