@@ -46,35 +46,51 @@ export function levelScale(c){
 const cash=(c,v)=>(c.currency==="MYR"?"RM ":c.currency==="USD"?"$":(c.currency||"")+" ")+fmt(v);
 const delta=(r,v)=>finite(r)&&r>0?(v>=r?"+":"")+((v/r-1)*100).toFixed(1)+"%":"";
 function svgNode(tag,attrs={}){const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n}
+// A compact vertical price ladder; all source levels remain in the expandable detail.
+export function compactLevels(c){
+ const r=c.reference, supports=levels(c.support).sort((a,b)=>a-b), confirms=levels(c.confirm).sort((a,b)=>a-b), targets=levels(c.upside).sort((a,b)=>a-b);
+ const below=supports.filter(v=>!finite(r)||v<r), upper=[...new Set([...confirms,...targets])].filter(v=>!finite(r)||v>r).sort((a,b)=>a-b);
+ const picked=[];
+ if(below.length) picked.push({value:below.at(-1),type:"support",label:"Support"});
+ if(below.length>1&&below[0]!==below.at(-1))picked.push({value:below[0],type:"support",label:"Deeper support"});
+ if(finite(r)&&r>0)picked.push({value:r,type:"reference",label:"Chart mark"});
+ if(upper.length)picked.push({value:upper[0],type:targets.includes(upper[0])?"upside":"confirm",label:targets.includes(upper[0])?"Further level":"Next upper level"});
+ const further=upper.at(-1);
+ if(upper.length>1&&further!==upper[0])picked.push({value:further,type:targets.includes(further)?"upside":"confirm",label:"Further level"});
+ return picked.sort((a,b)=>b.value-a.value);
+}
 export function chartMap(parent,c){
- const domain=levelScale(c);if(!domain)return;
- const panel=add(parent,"div",undefined,"pp-level-map");
- const head=add(panel,"div",undefined,"pp-map-head");
- add(head,"small","PRICE MAP · "+(c.asOf||"undated"));if(finite(c.reference))add(head,"strong",cash(c,c.reference));
- const x=v=>12+276*(v-domain.low)/(domain.high-domain.low);
- const svg=svgNode("svg",{viewBox:"0 0 300 56",role:"img","aria-label":"Price map: chart reference, support, confirmation and further levels",class:"pp-level-svg"});
- const title=svgNode("title");title.textContent="Dated chart reference; lower and upper levels shown on a linear price scale, not a live quote.";svg.append(title);
- svg.append(svgNode("rect",{x:12,y:24,width:276,height:8,rx:4,fill:"#e4e7e0"}));
- for(const [key,color,y] of [["support","#367b51",32],["confirm","#b17a2a",18],["upside","#4e71b5",10]]){
-   const marks=levels(c[key]).sort((a,b)=>a-b);
-   for(const v of marks)svg.append(svgNode("line",{x1:x(v),x2:x(v),y1:y,y2:45,stroke:color,"stroke-width":2.6,"stroke-linecap":"round"}));
- }
- if(finite(c.reference)){svg.append(svgNode("line",{x1:x(c.reference),x2:x(c.reference),y1:4,y2:49,stroke:"#232821","stroke-width":2,"stroke-dasharray":"3 2"}),svgNode("circle",{cx:x(c.reference),cy:28,r:5.5,fill:"#232821",stroke:"#fff","stroke-width":1.5}));}
- panel.append(svg);
- const legend=add(panel,"div",undefined,"pp-level-key");
- for(const [key,label] of [["support","Support"],["confirm","Confirm / EMA"],["upside","Further levels"]]){
-  const v=levels(c[key]).sort((a,b)=>a-b);if(!v.length)continue;
-  const row=add(legend,"div");add(row,"b",label,"pp-level-"+key);add(row,"span",v.map(n=>cash(c,n)).join(" / "));
- }
- const nearest=levels(c.support).filter(v=>finite(c.reference)&&v<c.reference).sort((a,b)=>b-a)[0];
- const above=[...levels(c.confirm),...levels(c.upside)].filter(v=>finite(c.reference)&&v>c.reference).sort((a,b)=>a-b)[0];
- if(nearest||above)add(panel,"small",[nearest?"To nearby support "+delta(c.reference,nearest):"",above?"To next upper level "+delta(c.reference,above):""].filter(Boolean).join(" · "),"pp-map-note");
+ const marks=compactLevels(c);if(!marks.length)return;
+ const domain=levelScale({reference:c.reference,support:marks.filter(x=>x.type==="support").map(x=>x.value),confirm:marks.filter(x=>x.type==="confirm").map(x=>x.value),upside:marks.filter(x=>x.type==="upside").map(x=>x.value)});if(!domain)return;
+ const panel=add(parent,"div",undefined,"pp-level-map pp-vertical-map");
+ const body=add(panel,"div",undefined,"pp-visual-pair");
+ const svg=svgNode("svg",{viewBox:"0 0 220 132",role:"img","aria-label":"Vertical price ladder, higher prices at top. Dated chart mark, not live.",class:"pp-vertical-svg"});
+ const title=svgNode("title");title.textContent="Higher prices are above lower prices. Labels are spaced for legibility; ticks use a linear price scale.";svg.append(title);
+ const y=v=>10+112*(domain.high-v)/(domain.high-domain.low);
+ const palette={support:"#32724c",reference:"#202b38",confirm:"#9a651e",upside:"#3b639e"};
+ svg.append(svgNode("rect",{x:9,y:8,width:8,height:116,rx:4,fill:"#e2e6e1"}));
+ const positions=marks.map(m=>y(m.value));
+ for(let i=1;i<positions.length;i++)positions[i]=Math.max(positions[i],positions[i-1]+23);
+ if(positions.at(-1)>120){const shift=positions.at(-1)-120;for(let i=0;i<positions.length;i++)positions[i]-=shift;}
+ if(positions[0]<10){const shift=10-positions[0];for(let i=0;i<positions.length;i++)positions[i]+=shift;}
+ marks.forEach((m,i)=>{
+  const yy=y(m.value),ly=positions[i],color=palette[m.type];
+  svg.append(svgNode("rect",{x:7,y:yy-2,width:12,height:4,rx:2,fill:color}));
+  svg.append(svgNode("path",{d:"M 19 "+yy+" H 25 L 32 "+ly+" H 37",stroke:color,"stroke-width":1,fill:"none",opacity:.75}));
+  const value=svgNode("text",{x:42,y:ly+4,fill:color,"font-size":13,"font-weight":m.type==="reference"?800:650});value.textContent=cash(c,m.value);svg.append(value);
+  const label=svgNode("text",{x:120,y:ly+4,fill:color,"font-size":10.5});label.textContent=m.label;svg.append(label);
+ });
+ body.append(svg);
  if(finite(c.momentum)){
-   const m=add(panel,"div",undefined,"pp-momentum"),label=add(m,"div",undefined,"pp-momentum-label");
-   add(label,"span",(c.momentumFrame||"")+" Stoch RSI D");add(label,"strong",fmt(c.momentum)+(c.momentum>=80?" · Overbought":c.momentum<=20?" · Oversold":" · Neutral"));
-   const meter=add(m,"meter");meter.min=0;meter.max=100;meter.low=20;meter.high=80;meter.optimum=50;meter.value=c.momentum;meter.setAttribute("aria-label","Stochastic RSI D "+fmt(c.momentum)+" out of 100; momentum, not probability");
+   const m=add(body,"div",undefined,"pp-vertical-momentum");
+   add(m,"small",(c.momentumFrame||"")+" RSI D");
+   const gauge=svgNode("svg",{viewBox:"0 0 46 110",class:"pp-momentum-svg",role:"img","aria-label":"Stochastic RSI D "+fmt(c.momentum)+" out of 100"});
+   gauge.append(svgNode("rect",{x:18,y:5,width:10,height:100,rx:4,fill:"#e2e6e1"}),svgNode("rect",{x:18,y:5,width:10,height:20,rx:3,fill:"#e4bd8b"}),svgNode("rect",{x:18,y:85,width:10,height:20,rx:3,fill:"#a6c6d9"}));
+   const yy=105-c.momentum;
+   gauge.append(svgNode("line",{x1:11,x2:35,y1:yy,y2:yy,stroke:"#202b38","stroke-width":2.5}),svgNode("circle",{cx:23,cy:yy,r:4,fill:"#202b38"}));
+   for(const [v,yy] of [[80,25],[20,85]]){const t=svgNode("text",{x:0,y:yy+3,"font-size":9,fill:"#657067"});t.textContent=String(v);gauge.append(t);}
+   m.append(gauge);add(m,"strong",fmt(c.momentum));add(m,"small",c.momentum>=80?"Overbought":c.momentum<=20?"Oversold":"Neutral");
  }
- add(panel,"small","Dated chart mark, not a live quote or probability.","pp-map-note");
 }
 function chartDetails(parent,c){
  const d=add(parent,"details",undefined,"pp-detail");add(d,"summary","Levels & reasoning");
@@ -90,20 +106,37 @@ export function renderDesk(host,p,mode){
  add(header,"p",(mode==="owner"?"Latest owner edition":"Saved browser copy · not automatically refreshed")+" · "+localDate(p.asOf),"pp-muted");
  const d=add(host,"section",undefined,"pp-panel");d.id="pp-decisions";add(d,"h2","Buy / Sell / Consider");
  const charts=new Map(p.manualChartWatch.map(x=>[x.ticker,x]));
- const grid=add(d,"div",undefined,"pp-board");
- for(const [group,title,sub] of [["BUY","Buy","Conditional candidates"],["SELL","Sell","If held; conditional"],["CONSIDER","Consider","Wait or investigate"]]){
-  const col=add(grid,"section",undefined,"pp-col");col.dataset.group=group;
-  add(col,"h3",title);add(col,"small",sub);
-  const rows=p.decisionWatch.filter(x=>x.group===group);
-  if(!rows.length)add(col,"p","None recorded.","pp-muted");
-  for(const x of rows){const item=add(col,"article",undefined,"pp-item");add(item,"h4",x.ticker);if(x.condition)add(item,"p",x.condition,"pp-condition");if(x.summary)add(item,"p",x.summary);const c=charts.get(x.ticker);if(c){chartMap(item,c);if(c.trigger){const gate=add(item,"div",undefined,"pp-gate");add(gate,"strong","ENTRY / REVIEW CONDITION");add(gate,"span",c.trigger);}chartDetails(item,c);}}
+ const filters=add(d,"div",undefined,"pp-board-filters");
+ const grid=add(d,"div",undefined,"pp-board pp-card-grid");
+ const groups=[["ALL","All"],["BUY","Buy"],["SELL","Sell"],["CONSIDER","Consider"]];
+ let active="ALL";
+ const filterButtons=new Map();
+ for(const [group,label] of groups){const count=group==="ALL"?p.decisionWatch.length:p.decisionWatch.filter(x=>x.group===group).length;
+  const b=button(filters,label+" · "+count,()=>{active=group;paintBoard();});filterButtons.set(group,b);}
+ function paintBoard(){
+  for(const [g,b] of filterButtons)b.setAttribute("aria-pressed",String(g===active));
+  grid.replaceChildren();
+  const rows=p.decisionWatch.filter(x=>active==="ALL"||x.group===active).slice().sort((a,b)=>groups.findIndex(g=>g[0]===a.group)-groups.findIndex(g=>g[0]===b.group));
+  if(!rows.length)add(grid,"p","None recorded.","pp-muted");
+  for(const x of rows){
+   const item=add(grid,"article",undefined,"pp-item pp-stock-card");item.dataset.group=x.group;
+   const c=charts.get(x.ticker),head=add(item,"div",undefined,"pp-stock-head");
+   add(head,"h4",x.ticker);add(head,"span",x.group==="BUY"?"Buy candidate":x.group==="SELL"?"Sell review":"Consider","pp-stock-state");
+   if(x.condition)add(item,"p",x.condition,"pp-condition");
+   if(c)chartMap(item,c);
+   if(x.watch)add(item,"p",x.watch,"pp-quick-levels");
+   const det=add(item,"details",undefined,"pp-detail pp-stock-details");add(det,"summary","Conditions & reasoning");
+   if(x.summary)add(det,"p",x.summary);
+   if(c)chartDetails(det,c);
+  }
  }
- add(d,"small","Research views, not orders. Dated chart marks are not live prices.");
+ paintBoard();
+ add(d,"small","Chart marks are dated, not live. Buy and sell are conditional research views, not orders.");
  const w=add(host,"section",undefined,"pp-panel");w.id="pp-watchlist";add(w,"h2","Watchlist");const tools=add(w,"div",undefined,"pp-tools");const search=add(tools,"input");search.type="search";search.placeholder="Search ticker or company";search.setAttribute("aria-label","Search watchlist");const count=add(tools,"small");count.setAttribute("role","status");const rows=add(w,"div",undefined,"pp-watch-rows");let expanded=false;
  const more=button(w,"Show all tracked names",()=>{expanded=!expanded;paint();});
  const decisionMap=new Map(p.decisionWatch.map(x=>[x.ticker,x]));
  function paint(){const term=search.value.trim().toLowerCase();const found=p.watchlist.filter(x=>[x.ticker,x.name,x.theme].join(" ").toLowerCase().includes(term));const shown=expanded||term?found:found.slice(0,12);rows.replaceChildren();
-  for(const x of shown){const row=add(rows,"article",undefined,"pp-watch-row");const name=add(row,"div");add(name,"strong",x.ticker);add(name,"small",x.name||x.ticker);const decision=decisionMap.get(x.ticker);const c=charts.get(x.ticker);const right=add(row,"div");add(right,"span",decision?decision.group+" · "+(decision.watch||decision.condition):"Monitor","pp-watch-state");if(x.quote)add(right,"small",x.quote.currency+" "+fmt(x.quote.price)+" · "+x.quote.asOf);else add(right,"small","Dated quote unavailable");if(c){if(!decision||term||expanded)chartMap(right,c);chartDetails(right,c);}}
+  for(const x of shown){const row=add(rows,"article",undefined,"pp-watch-row");const name=add(row,"div");add(name,"strong",x.ticker);add(name,"small",x.name||x.ticker);const decision=decisionMap.get(x.ticker);const c=charts.get(x.ticker);const right=add(row,"div");add(right,"span",decision?decision.group+" · "+(decision.watch||decision.condition):"Monitor","pp-watch-state");if(x.quote)add(right,"small",x.quote.currency+" "+fmt(x.quote.price)+" · "+x.quote.asOf);else add(right,"small","Dated quote unavailable");if(c){const more=add(right,"details",undefined,"pp-detail");add(more,"summary","Chart & conditions");chartMap(more,c);chartDetails(more,c);}}
   count.textContent=shown.length+" / "+found.length+" matching";more.hidden=Boolean(term)||found.length<=12;more.textContent=expanded?"Show priority names":"Show all tracked names";
  }
  search.addEventListener("input",paint);paint();
@@ -112,7 +145,7 @@ export function renderDesk(host,p,mode){
 }
 export async function mountParetoHome({url,key,explicitUnlock=false}){
  if(location.protocol!=="https:"||location.hostname!=="clydigital.github.io"||!location.pathname.startsWith("/power-stack/"))return;
- if(!document.querySelector("[data-pp-style]")){const style=el("link");style.rel="stylesheet";style.href="./pareto-home.css?v=20261203-levels1";style.setAttribute("data-pp-style","");document.head.append(style);}
+ if(!document.querySelector("[data-pp-style]")){const style=el("link");style.rel="stylesheet";style.href="./pareto-home.css?v=20261203-vertical2";style.setAttribute("data-pp-style","");document.head.append(style);}
  document.getElementById("pp-loading")?.remove();
  document.body.classList.add("ps-pareto-home");document.body.classList.remove("ps-open-mode","ps-auth-pending","ps-fin-pulse");
  for(const id of ["ps-open-overview","gate-panel","site-header","private-main"]){const n=document.getElementById(id);if(n)n.hidden=true;}
