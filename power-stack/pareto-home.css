@@ -107,3 +107,40 @@ html[data-private-page] body.ps-fin-pulse main :is(td,th){padding:10px 12px!impo
 @media(min-width:1100px){.pp-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1450px){.pp-card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){.pp-card-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}.pp-stock-card{padding:12px}.pp-board-filters button{font-size:15px}.pp-vertical-svg{height:132px}}
+
+/* Expand the desk without increasing its first-screen height. */
+.pp-area-nav{display:flex;flex-wrap:wrap;gap:7px;border-bottom:1px solid #daddd5;padding-bottom:12px;margin:0 0 16px}
+.pp-area-nav button{padding:8px 15px;min-height:40px;border-radius:7px;background:#fff;color:#46564b}
+.pp-area-nav button[aria-pressed=true]{background:#253c30;color:#fff;border-color:#253c30}
+.pp-filter-tools{justify-content:flex-start;align-items:flex-end;gap:10px;margin-bottom:12px}
+.pp-filter-tools input{flex:1 1 210px;min-width:0;width:auto;max-width:320px;min-height:42px}
+.pp-select-label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#536256;font-weight:650;min-width:110px;max-width:100%}
+.pp-select-label select{font:inherit;font-size:15px;color:#25342b;background:white;border:1px solid #c7cdc0;border-radius:6px;padding:8px;min-height:42px;max-width:100%}
+.pp-watch-grid{margin-top:12px}
+.pp-stock-name{font-size:16px!important;font-weight:550;line-height:1.35!important;margin:4px 0!important}
+.pp-watch-card>small,.pp-quote-value{display:block}
+.pp-quote-value{font-size:23px;font-variant-numeric:tabular-nums;line-height:1.3;margin-top:8px}
+.pp-return-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#f5f7f4;border-radius:6px;padding:5px;margin:7px 0}
+.pp-return-cell{display:flex;flex-direction:column;align-items:center;min-width:0}
+.pp-return-cell small{font-size:12px!important}.pp-return-cell strong{font-size:14px;font-variant-numeric:tabular-nums}
+.pp-return-svg{width:42px;height:42px;display:block}
+.pp-category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;align-items:start;margin:12px 0}
+.pp-category-card{display:flex;align-items:center;gap:10px;border:1px solid #d8ddd6;border-radius:8px;padding:10px;min-width:0}
+.pp-category-svg{width:40px;height:64px;flex:none}
+.pp-category-card>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:3px;line-height:1.35}
+.pp-category-count{font-size:23px;font-variant-numeric:tabular-nums}
+.pp-category-card button,.pp-ticker-chips button,.pp-allocation-cell button{font-size:14px;padding:4px 8px}
+.pp-stock-card h3,.pp-research-card h3{font-size:19px;line-height:1.3;margin:0 0 7px}
+.pp-stock-card>p{line-height:1.4!important;font-size:16px!important}
+.pp-ticker-chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
+.pp-ticker-chips button{font-weight:750}
+.pp-research-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start}
+.pp-research-card{border:1px solid #d8ddd6;border-radius:8px;padding:14px;min-width:0;margin:10px 0;align-self:start}
+.pp-research-card>p{line-height:1.45;font-size:16px}
+.pp-research-card details+details{border-top:1px solid #e4e8e1;padding-top:6px}
+.pp-detail-field{margin:8px 0}.pp-detail-field>strong{font-size:14px;color:#526354}.pp-detail-field p{font-size:16px;line-height:1.45;margin:2px 0!important}
+.pp-allocation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;align-items:start;margin:10px 0}
+.pp-allocation-cell{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;line-height:1.35}
+.pp-allocation-cell>strong{font-size:18px;font-variant-numeric:tabular-nums}.pp-allocation-svg{width:70px;height:72px}
+.pp-allocation-cell>small{font-size:14px}
+@media(max-width:760px){.pp-area-nav{gap:5px}.pp-area-nav button{font-size:15px;padding:6px 10px}.pp-filter-tools{gap:7px}.pp-filter-tools input{flex-basis:100%;max-width:none}.pp-select-label{flex:1 1 100px;min-width:0}.pp-research-card{padding:12px}.pp-category-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}}
