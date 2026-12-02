@@ -14,7 +14,7 @@ const localDate=x=>validDate(x)?new Date(x).toLocaleString("en-GB",{timeZone:"As
 export function projectEdition(p,tracker=[]){
  if(!p||p.contract!=="ps-investment-intelligence/1"||!validDate(p.asOf))return null;
  const decisions=list(p.decisionWatch).filter(x=>x&&validTicker(x.ticker)&&["BUY","SELL","CONSIDER"].includes(x.group)).map(x=>({ticker:x.ticker,group:x.group,condition:clean(x.condition,220),summary:clean(x.summary,600),watch:clean(x.watch,200),asOf:clean(x.asOf,50)}));
- const charts=list(p.manualChartWatch).filter(x=>x&&validTicker(x.ticker)&&x.status==="RESEARCH_ONLY").map(x=>({ticker:x.ticker,name:clean(x.name,160),stance:clean(x.stance,180),reference:finite(x.reference)?x.reference:null,referenceLabel:clean(x.referenceLabel,120),support:levels(x.support),confirm:levels(x.confirm),upside:levels(x.upside),why:clean(x.why),trigger:clean(x.trigger),risk:clean(x.risk),asOf:clean(x.asOf,50),source:clean(x.source,180),status:"RESEARCH_ONLY"}));
+ const charts=list(p.manualChartWatch).filter(x=>x&&validTicker(x.ticker)&&x.status==="RESEARCH_ONLY").map(x=>({ticker:x.ticker,name:clean(x.name,160),stance:clean(x.stance,180),reference:finite(x.reference)?x.reference:null,referenceLabel:clean(x.referenceLabel,120),currency:clean(x.currency,8)||"USD",momentum:finite(x.momentum)&&x.momentum>=0&&x.momentum<=100?x.momentum:null,momentumFrame:clean(x.momentumFrame,12),support:levels(x.support),confirm:levels(x.confirm),upside:levels(x.upside),why:clean(x.why),trigger:clean(x.trigger),risk:clean(x.risk),asOf:clean(x.asOf,50),source:clean(x.source,180),status:"RESEARCH_ONLY"}));
  const byTicker=new Map();
  // Stored minimal snapshots use the same shape as projected current editions.
  for(const x of [...list(p.universe),...list(p.opportunities),...list(p.watchlist),...list(tracker)]){
@@ -37,10 +37,49 @@ const el=(tag,value,cls)=>{const n=document.createElement(tag);if(cls)n.classNam
 const add=(host,tag,value,cls)=>{const n=el(tag,value,cls);host.append(n);return n;};
 const button=(host,label,fn)=>{const b=add(host,"button",label);b.type="button";b.addEventListener("click",fn);return b;};
 const link=(host,label,href)=>{const a=add(host,"a",label);a.href=href;return a;};
+export function levelScale(c){
+ const refs=[c.reference,...levels(c.support),...levels(c.confirm),...levels(c.upside)].filter(v=>finite(v)&&v>0);
+ if(!refs.length)return null;
+ const min=Math.min(...refs),max=Math.max(...refs),pad=Math.max((max-min)*.06,min*.012);
+ return {low:Math.max(0,min-pad),high:max+pad};
+}
+const cash=(c,v)=>(c.currency==="MYR"?"RM ":c.currency==="USD"?"$":(c.currency||"")+" ")+fmt(v);
+const delta=(r,v)=>finite(r)&&r>0?(v>=r?"+":"")+((v/r-1)*100).toFixed(1)+"%":"";
+function svgNode(tag,attrs={}){const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n}
+export function chartMap(parent,c){
+ const domain=levelScale(c);if(!domain)return;
+ const panel=add(parent,"div",undefined,"pp-level-map");
+ const head=add(panel,"div",undefined,"pp-map-head");
+ add(head,"small","PRICE MAP · "+(c.asOf||"undated"));if(finite(c.reference))add(head,"strong",cash(c,c.reference));
+ const x=v=>12+276*(v-domain.low)/(domain.high-domain.low);
+ const svg=svgNode("svg",{viewBox:"0 0 300 56",role:"img","aria-label":"Price map: chart reference, support, confirmation and further levels",class:"pp-level-svg"});
+ const title=svgNode("title");title.textContent="Dated chart reference; lower and upper levels shown on a linear price scale, not a live quote.";svg.append(title);
+ svg.append(svgNode("rect",{x:12,y:24,width:276,height:8,rx:4,fill:"#e4e7e0"}));
+ for(const [key,color,y] of [["support","#367b51",32],["confirm","#b17a2a",18],["upside","#4e71b5",10]]){
+   const marks=levels(c[key]).sort((a,b)=>a-b);
+   for(const v of marks)svg.append(svgNode("line",{x1:x(v),x2:x(v),y1:y,y2:45,stroke:color,"stroke-width":2.6,"stroke-linecap":"round"}));
+ }
+ if(finite(c.reference)){svg.append(svgNode("line",{x1:x(c.reference),x2:x(c.reference),y1:4,y2:49,stroke:"#232821","stroke-width":2,"stroke-dasharray":"3 2"}),svgNode("circle",{cx:x(c.reference),cy:28,r:5.5,fill:"#232821",stroke:"#fff","stroke-width":1.5}));}
+ panel.append(svg);
+ const legend=add(panel,"div",undefined,"pp-level-key");
+ for(const [key,label] of [["support","Support"],["confirm","Confirm / EMA"],["upside","Further levels"]]){
+  const v=levels(c[key]).sort((a,b)=>a-b);if(!v.length)continue;
+  const row=add(legend,"div");add(row,"b",label,"pp-level-"+key);add(row,"span",v.map(n=>cash(c,n)).join(" / "));
+ }
+ const nearest=levels(c.support).filter(v=>finite(c.reference)&&v<c.reference).sort((a,b)=>b-a)[0];
+ const above=[...levels(c.confirm),...levels(c.upside)].filter(v=>finite(c.reference)&&v>c.reference).sort((a,b)=>a-b)[0];
+ if(nearest||above)add(panel,"small",[nearest?"To nearby support "+delta(c.reference,nearest):"",above?"To next upper level "+delta(c.reference,above):""].filter(Boolean).join(" · "),"pp-map-note");
+ if(finite(c.momentum)){
+   const m=add(panel,"div",undefined,"pp-momentum"),label=add(m,"div",undefined,"pp-momentum-label");
+   add(label,"span",(c.momentumFrame||"")+" Stoch RSI D");add(label,"strong",fmt(c.momentum)+(c.momentum>=80?" · Overbought":c.momentum<=20?" · Oversold":" · Neutral"));
+   const meter=add(m,"meter");meter.min=0;meter.max=100;meter.low=20;meter.high=80;meter.optimum=50;meter.value=c.momentum;meter.setAttribute("aria-label","Stochastic RSI D "+fmt(c.momentum)+" out of 100; momentum, not probability");
+ }
+ add(panel,"small","Dated chart mark, not a live quote or probability.","pp-map-note");
+}
 function chartDetails(parent,c){
  const d=add(parent,"details",undefined,"pp-detail");add(d,"summary","Levels & reasoning");
- if(finite(c.reference))add(d,"p",(c.referenceLabel||"Chart reference")+": $"+fmt(c.reference)+" · not a verified close");
- for(const [label,k] of [["Support","support"],["Confirmation / EMA","confirm"],["Further levels","upside"]])if(c[k]?.length)add(d,"p",label+": "+c[k].map(v=>"$"+fmt(v)).join(" / "));
+ if(finite(c.reference))add(d,"p",(c.referenceLabel||"Chart reference")+": "+cash(c,c.reference)+" · not a verified close");
+ for(const [label,k] of [["Support","support"],["Confirmation / EMA","confirm"],["Further levels","upside"]])if(c[k]?.length)add(d,"p",label+": "+c[k].map(v=>cash(c,v)).join(" / "));
  for(const [label,k] of [["Why","why"],["Confirm","trigger"],["Risk","risk"]])if(c[k]){const p=add(d,"p");add(p,"strong",label+" · ");p.append(document.createTextNode(c[k]));}
  add(d,"small",[c.asOf,c.source].filter(Boolean).join(" · "));
 }
@@ -57,14 +96,14 @@ export function renderDesk(host,p,mode){
   add(col,"h3",title);add(col,"small",sub);
   const rows=p.decisionWatch.filter(x=>x.group===group);
   if(!rows.length)add(col,"p","None recorded.","pp-muted");
-  for(const x of rows){const item=add(col,"article",undefined,"pp-item");add(item,"h4",x.ticker);if(x.condition)add(item,"p",x.condition,"pp-condition");if(x.summary)add(item,"p",x.summary);const c=charts.get(x.ticker);if(c)chartDetails(item,c);}
+  for(const x of rows){const item=add(col,"article",undefined,"pp-item");add(item,"h4",x.ticker);if(x.condition)add(item,"p",x.condition,"pp-condition");if(x.summary)add(item,"p",x.summary);const c=charts.get(x.ticker);if(c){chartMap(item,c);if(c.trigger){const gate=add(item,"div",undefined,"pp-gate");add(gate,"strong","ENTRY / REVIEW CONDITION");add(gate,"span",c.trigger);}chartDetails(item,c);}}
  }
  add(d,"small","Research views, not orders. Dated chart marks are not live prices.");
  const w=add(host,"section",undefined,"pp-panel");w.id="pp-watchlist";add(w,"h2","Watchlist");const tools=add(w,"div",undefined,"pp-tools");const search=add(tools,"input");search.type="search";search.placeholder="Search ticker or company";search.setAttribute("aria-label","Search watchlist");const count=add(tools,"small");count.setAttribute("role","status");const rows=add(w,"div",undefined,"pp-watch-rows");let expanded=false;
  const more=button(w,"Show all tracked names",()=>{expanded=!expanded;paint();});
  const decisionMap=new Map(p.decisionWatch.map(x=>[x.ticker,x]));
  function paint(){const term=search.value.trim().toLowerCase();const found=p.watchlist.filter(x=>[x.ticker,x.name,x.theme].join(" ").toLowerCase().includes(term));const shown=expanded||term?found:found.slice(0,12);rows.replaceChildren();
-  for(const x of shown){const row=add(rows,"article",undefined,"pp-watch-row");const name=add(row,"div");add(name,"strong",x.ticker);add(name,"small",x.name||x.ticker);const decision=decisionMap.get(x.ticker);const c=charts.get(x.ticker);const right=add(row,"div");add(right,"span",decision?decision.group+" · "+(decision.watch||decision.condition):"Monitor","pp-watch-state");if(x.quote)add(right,"small",x.quote.currency+" "+fmt(x.quote.price)+" · "+x.quote.asOf);else add(right,"small","Dated quote unavailable");if(c)chartDetails(right,c);}
+  for(const x of shown){const row=add(rows,"article",undefined,"pp-watch-row");const name=add(row,"div");add(name,"strong",x.ticker);add(name,"small",x.name||x.ticker);const decision=decisionMap.get(x.ticker);const c=charts.get(x.ticker);const right=add(row,"div");add(right,"span",decision?decision.group+" · "+(decision.watch||decision.condition):"Monitor","pp-watch-state");if(x.quote)add(right,"small",x.quote.currency+" "+fmt(x.quote.price)+" · "+x.quote.asOf);else add(right,"small","Dated quote unavailable");if(c){if(!decision||term||expanded)chartMap(right,c);chartDetails(right,c);}}
   count.textContent=shown.length+" / "+found.length+" matching";more.hidden=Boolean(term)||found.length<=12;more.textContent=expanded?"Show priority names":"Show all tracked names";
  }
  search.addEventListener("input",paint);paint();
@@ -73,7 +112,7 @@ export function renderDesk(host,p,mode){
 }
 export async function mountParetoHome({url,key,explicitUnlock=false}){
  if(location.protocol!=="https:"||location.hostname!=="clydigital.github.io"||!location.pathname.startsWith("/power-stack/"))return;
- if(!document.querySelector("[data-pp-style]")){const style=el("link");style.rel="stylesheet";style.href="./pareto-home.css?v=20261202-pareto3";style.setAttribute("data-pp-style","");document.head.append(style);}
+ if(!document.querySelector("[data-pp-style]")){const style=el("link");style.rel="stylesheet";style.href="./pareto-home.css?v=20261203-levels1";style.setAttribute("data-pp-style","");document.head.append(style);}
  document.getElementById("pp-loading")?.remove();
  document.body.classList.add("ps-pareto-home");document.body.classList.remove("ps-open-mode","ps-auth-pending","ps-fin-pulse");
  for(const id of ["ps-open-overview","gate-panel","site-header","private-main"]){const n=document.getElementById(id);if(n)n.hidden=true;}
