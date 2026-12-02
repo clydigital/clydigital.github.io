@@ -255,6 +255,9 @@ async function load(styleReady){
  }
  await styleReady;
  if(!authorised)return;
+ if(!document.querySelector("[data-ps-readable]")){
+  const link=document.createElement("link");link.rel="stylesheet";link.href="./pareto-home.css?v=20261203-levels1";link.setAttribute("data-ps-readable","");document.head.append(link);
+ }
  // Remove the overlay BEFORE enabling the desk theme in the same JS task.
  $("gate-panel").hidden=true;
  // Reveal everything together; no intermediate old-theme page is shown.
@@ -338,7 +341,7 @@ async function openDesk(){
 }
 const isParetoHash=!location.hash||/^#pp-(decisions|watchlist|research)$/.test(location.hash);
 if(PAGE==="index"&&publicOverview&&isParetoHash&&!new URLSearchParams(location.search).has("legacy")){
- try{const {mountParetoHome}=await import("./pareto-home.mjs?v=20261202-pareto3");
+ try{const {mountParetoHome}=await import("./pareto-home.mjs?v=20261203-levels1");
  await mountParetoHome({url:SUPABASE_URL,key:SUPABASE_PUBLISHABLE_KEY,explicitUnlock});}catch(error){$("pp-loading")?.remove();await openDesk();console.error("Minimal desk unavailable",error);}
 }else if(PAGE==="index"&&publicOverview&&!explicitUnlock){
  if(wantsOwner){await init();}else await openDesk();
