@@ -34,6 +34,17 @@ export function rsiSeries(closes,period=14){
  }
  return out;
 }
+// TradingView-style Stoch RSI (RSI 14, stochastic 14, SMA K 3, SMA D 3).
+// Keep the raw legacy oscillator distinct; a flat RSI range has no defined stochastic reading.
+export function stochRsiD(closes){
+ if(!Array.isArray(closes)||closes.length<32||!closes.every(v=>finite(v)&&v>0))return null;
+ const r=rsiSeries(closes),raw=r.map((v,i)=>{
+  const w=r.slice(Math.max(0,i-13),i+1);if(w.length!==14||!w.every(finite))return null;
+  const hi=Math.max(...w),lo=Math.min(...w);return hi===lo?null:100*(v-lo)/(hi-lo);
+ });
+ const smooth=a=>a.map((v,i)=>{const w=a.slice(Math.max(0,i-2),i+1);return w.length===3&&w.every(finite)?w.reduce((s,n)=>s+n,0)/3:null;});
+ return round(smooth(smooth(raw)).at(-1),2);
+}
 function bandAt(closes,ema,i,n,m){
  if(i<n-1)return null;
  const sd=std(closes.slice(i-n+1,i+1));
@@ -101,7 +112,7 @@ export function calculateDailyTechnical(input,{sessionDate=null}={}){
   indicatorBasis:"Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
   lookbackSessions:bars.length,
   emaBands:bands,band20Event:event,donchian20:donchian,
-  stochRsi14:roundedStoch,stochRsiZone:roundedStoch===null?"UNAVAILABLE":
+  stochRsiD:stochRsiD(closes),stochRsiDMethod:"14,14,3,3 SMA D",stochRsi14:roundedStoch,stochRsiZone:roundedStoch===null?"UNAVAILABLE":
    roundedStoch>=80?"OVERBOUGHT":roundedStoch<=20?"OVERSOLD":"NEUTRAL",
   rsi14:round(rsis.at(-1),1),volumeToPrior20:volumeRatio};
 }
