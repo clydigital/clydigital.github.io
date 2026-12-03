@@ -62,7 +62,7 @@ function noTechnical(sessionDate,reason){
 export function calculateDailyTechnical(input,{sessionDate=null}={}){
  // The price collector already filters current/incomplete sessions and sorts by date.
  const bars=Array.isArray(input)?input:[];
- if(bars.length<250)return noTechnical(sessionDate,"NEED_250_COMPLETED_SESSIONS");
+ if(bars.length<100)return noTechnical(sessionDate,"NEED_250_COMPLETED_SESSIONS");
  if(!bars.every((b,i)=>validDay(b.sessionDate)&&finite(b.close)&&b.close>0&&
   (i===0||bars[i-1].sessionDate<b.sessionDate)))
   return noTechnical(sessionDate,"BAD_OR_UNSORTED_COMPLETED_BARS");
@@ -75,6 +75,7 @@ export function calculateDailyTechnical(input,{sessionDate=null}={}){
   const ratio=closes[j]/closes[j-1];
   if(ratio>1.8||ratio<.55)return noTechnical(sessionDate,"UNADJUSTED_PRICE_DISCONTINUITY_REVIEW");
  }
+ if(bars.length<250)return {...noTechnical(sessionDate,"NEED_250_COMPLETED_SESSIONS"),stochRsiD:stochRsiD(closes),stochRsiDMethod:"14,14,3,3 SMA D",lookbackSessions:bars.length};
  const bands={};let last20=null,prior20=null;
  for(const {n,m} of periods){
   const e=emaSeries(closes,n),current=bandAt(closes,e,i,n,m);
