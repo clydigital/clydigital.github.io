@@ -11,10 +11,16 @@ const clean=(x,limit=1800)=>text(x).slice(0,limit);
 const levels=x=>list(x).filter(v=>finite(v)&&v>0).slice(0,12);
 const fmt=x=>finite(x)?x.toLocaleString("en-US",{maximumFractionDigits:3}):"—";
 const localDate=x=>validDate(x)?new Date(x).toLocaleString("en-GB",{timeZone:"Asia/Kuala_Lumpur",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" MYT":"Date unavailable";
-export function projectEdition(p,tracker=[],snapshot=null){
+export function stochBarColor(value){return !finite(value)?"#e2e6e1":value>=80?"#f4c7c9":value<=20?"#c6e8ce":"#e2e6e1";}
+export function projectEdition(p,tracker=[],snapshot=null,tape=null){
  if(!p||p.contract!=="ps-investment-intelligence/1"||!validDate(p.asOf))return null;
  const decisions=list(p.decisionWatch).filter(x=>x&&validTicker(x.ticker)&&["BUY","SELL","CONSIDER"].includes(x.group)).map(x=>({ticker:x.ticker,group:x.group,condition:clean(x.condition,220),summary:clean(x.summary,600),watch:clean(x.watch,200),asOf:clean(x.asOf,50)}));
  const charts=list(p.manualChartWatch).filter(x=>x&&validTicker(x.ticker)&&x.status==="RESEARCH_ONLY").map(x=>({ticker:x.ticker,name:clean(x.name,160),stance:clean(x.stance,180),reference:finite(x.reference)?x.reference:null,referenceLabel:clean(x.referenceLabel,120),currency:clean(x.currency,8)||"USD",momentum:finite(x.momentum)&&x.momentum>=0&&x.momentum<=100?x.momentum:null,momentumFrame:clean(x.momentumFrame,12),support:levels(x.support),confirm:levels(x.confirm),upside:levels(x.upside),why:clean(x.why),trigger:clean(x.trigger),risk:clean(x.risk),asOf:clean(x.asOf,50),source:clean(x.source,180),status:"RESEARCH_ONLY"}));
+ const oscByTicker=new Map();
+ function accept(o){if(!o||!validTicker(o.ticker)||!finite(o.value)||o.value<0||o.value>100||!validDate(o.asOf)||o.frame!=="1D")return;
+  const old=oscByTicker.get(o.ticker);if(!old||Date.parse(o.asOf)>=Date.parse(old.asOf))oscByTicker.set(o.ticker,{ticker:o.ticker,value:o.value,asOf:clean(o.asOf,50),frame:"1D",source:clean(o.source,200)});}
+ for(const x of list(tape?.rows)){const t=x.technicals;if(x.status==="CLOSED"&&x.sessionDate===t?.asOf&&t.stochRsiDMethod==="14,14,3,3 SMA D")accept({ticker:x.ticker,value:t.stochRsiD,asOf:t.asOf,frame:"1D",source:x.sourceName||"Scheduled daily price feed"});}
+ for(const x of [...list(p.stochRsiReview?.rows),...list(p.oscillators)])accept(x);
  const byTicker=new Map();
  // Stored minimal snapshots use the same shape as projected current editions.
  for(const x of [...list(snapshot?.watchlist),...list(p.universe),...list(p.opportunities),...list(p.watchlist),...list(tracker)]){
@@ -30,7 +36,7 @@ export function projectEdition(p,tracker=[],snapshot=null){
  const watchlist=[...byTicker.values()].sort((a,b)=>(priority.get(a.ticker)??999)-(priority.get(b.ticker)??999)||a.ticker.localeCompare(b.ticker));
  const evidence=rows=>list(rows).filter(x=>x&&typeof x==="object").slice(0,40).map(x=>({claim:clean(x.claim,500),asOf:clean(x.asOf,50),side:clean(x.side,140),url:clean(x.url,800)}));
  const research=(rows,keys)=>list(rows).filter(x=>x&&typeof x==="object").slice(0,80).map(x=>({...Object.fromEntries(keys.map(k=>[k,clean(x[k],900)])),evidence:evidence(x.evidence)}));
- return {contract:p.contract,asOf:p.asOf,decisionWatch:decisions,manualChartWatch:charts,watchlist,sectors:research(p.sectors,["name","performance","drivers","risks"]),divergences:research(p.divergences,["name","why","countercase","resolution"]),scenarios:research(p.scenarios,["name","mechanism","triggers","response","invalidation"]),recommendedPortfolio:{asOf:clean(p.recommendedPortfolio?.asOf,50),note:clean(p.recommendedPortfolio?.note,500),currency:clean(p.recommendedPortfolio?.currency,8),allocations:list(p.recommendedPortfolio?.allocations).filter(x=>x&&typeof x.name==="string"&&finite(x.amount)&&x.amount>=0).slice(0,12).map(x=>({name:clean(x.name,100),ticker:clean(x.ticker,20),amount:x.amount,condition:clean(x.condition,400)}))},...(p.portfolio&&[p.portfolio.brokerStatus,p.portfolio.overlap,p.portfolio.capitalRecycling].some(v=>clean(v))?{portfolio:{brokerStatus:clean(p.portfolio.brokerStatus,600),overlap:clean(p.portfolio.overlap,600),capitalRecycling:clean(p.portfolio.capitalRecycling,600)}}:{}),sourceResearch:{url:clean(p.sourceResearch?.url,800),status:clean(p.sourceResearch?.status,400),latestSweep:{asOf:clean(p.sourceResearch?.latestSweep?.asOf,50),status:clean(p.sourceResearch?.latestSweep?.status,700),url:clean(p.sourceResearch?.latestSweep?.url,800),implications:list(p.sourceResearch?.latestSweep?.implications).map(x=>clean(x,1000)).filter(Boolean).slice(0,12)},rotation:{verdict:clean(p.rotation?.verdict||p.sourceResearch?.rotation?.verdict,220),why:clean(p.rotation?.why||p.sourceResearch?.rotation?.why,800)},monitoringNotes:list(p.watchlistReview?.monitoringInstructions?.decisionRules||p.sourceResearch?.monitoringNotes).filter(x=>typeof x==="string"&&/3 Dec manual review|Monitor RSP\/SPY|Manual stock review/.test(x)).map(x=>clean(x,1200)).slice(-6)},macro:{verdict:clean(p.macro?.verdict,180),why:clean(p.macro?.why,600),sourceAsOf:clean(p.macro?.sourceAsOf||p.watchlistReview?.asOf,60),credit:clean(p.macro?.credit,700),inflation:clean(p.macro?.inflation,700),opportunityCost:clean(p.macro?.opportunityCost,700),evidence:evidence(p.macro?.evidence)}};
+ return {contract:p.contract,asOf:p.asOf,decisionWatch:decisions,manualChartWatch:charts,watchlist,oscillators:[...oscByTicker.values()],sectors:research(p.sectors,["name","performance","drivers","risks"]),divergences:research(p.divergences,["name","why","countercase","resolution"]),scenarios:research(p.scenarios,["name","mechanism","triggers","response","invalidation"]),recommendedPortfolio:{asOf:clean(p.recommendedPortfolio?.asOf,50),note:clean(p.recommendedPortfolio?.note,500),currency:clean(p.recommendedPortfolio?.currency,8),allocations:list(p.recommendedPortfolio?.allocations).filter(x=>x&&typeof x.name==="string"&&finite(x.amount)&&x.amount>=0).slice(0,12).map(x=>({name:clean(x.name,100),ticker:clean(x.ticker,20),amount:x.amount,condition:clean(x.condition,400)}))},...(p.portfolio&&[p.portfolio.brokerStatus,p.portfolio.overlap,p.portfolio.capitalRecycling].some(v=>clean(v))?{portfolio:{brokerStatus:clean(p.portfolio.brokerStatus,600),overlap:clean(p.portfolio.overlap,600),capitalRecycling:clean(p.portfolio.capitalRecycling,600)}}:{}),sourceResearch:{url:clean(p.sourceResearch?.url,800),status:clean(p.sourceResearch?.status,400),latestSweep:{asOf:clean(p.sourceResearch?.latestSweep?.asOf,50),status:clean(p.sourceResearch?.latestSweep?.status,700),url:clean(p.sourceResearch?.latestSweep?.url,800),implications:list(p.sourceResearch?.latestSweep?.implications).map(x=>clean(x,1000)).filter(Boolean).slice(0,12)},rotation:{verdict:clean(p.rotation?.verdict||p.sourceResearch?.rotation?.verdict,220),why:clean(p.rotation?.why||p.sourceResearch?.rotation?.why,800)},monitoringNotes:list(p.watchlistReview?.monitoringInstructions?.decisionRules||p.sourceResearch?.monitoringNotes).filter(x=>typeof x==="string"&&/3 Dec manual review|Monitor RSP\/SPY|Manual stock review/.test(x)).map(x=>clean(x,1200)).slice(-6)},macro:{verdict:clean(p.macro?.verdict,180),why:clean(p.macro?.why,600),sourceAsOf:clean(p.macro?.sourceAsOf||p.watchlistReview?.asOf,60),credit:clean(p.macro?.credit,700),inflation:clean(p.macro?.inflation,700),opportunityCost:clean(p.macro?.opportunityCost,700),evidence:evidence(p.macro?.evidence)}};
 }
 export function readSnapshot(storage){
  try{for(const k of [CACHE,OLD]){const raw=storage.getItem(k);if(!raw)continue;try{const p=projectEdition(JSON.parse(raw));if(p)return p;}catch{}}}catch{}return null;
@@ -61,7 +67,20 @@ export function compactLevels(c){
  if(upper.length>1&&further!==upper[0])picked.push({value:further,type:targets.includes(further)?"upside":"confirm",label:"Further level"});
  return picked.sort((a,b)=>b.value-a.value);
 }
-export function chartMap(parent,c){
+function stochGauge(parent,o){
+ const m=add(parent,"div",undefined,"pp-vertical-momentum");
+ add(m,"small",(o?.frame||"1D")+" Stoch RSI D");
+ if(!finite(o?.value)){add(m,"small","Unavailable");return;}
+ const gauge=svgNode("svg",{viewBox:"0 0 46 110",class:"pp-momentum-svg",role:"img","aria-label":"Stochastic RSI D "+fmt(o.value)+" out of 100"});
+ gauge.append(svgNode("rect",{x:18,y:5,width:10,height:100,rx:4,fill:stochBarColor(o.value)}));
+ const yy=105-o.value;
+ gauge.append(svgNode("line",{x1:11,x2:35,y1:yy,y2:yy,stroke:"#202b38","stroke-width":2.5}),svgNode("circle",{cx:23,cy:yy,r:4,fill:"#202b38"}));
+ for(const [v,y] of [[80,25],[20,85]]){gauge.append(svgNode("line",{x1:18,x2:28,y1:y,y2:y,stroke:"#8b9690","stroke-width":.65}));const t=svgNode("text",{x:0,y:y+3,"font-size":9,fill:"#657067"});t.textContent=String(v);gauge.append(t);}
+ m.append(gauge);add(m,"strong",fmt(o.value));add(m,"small",o.value>=80?"Overbought":o.value<=20?"Oversold":"Neutral");
+ if(o.asOf)add(m,"small",o.asOf);
+ if(o.source)m.title=o.source;
+}
+export function chartMap(parent,c,osc=null){
  const marks=compactLevels(c);if(!marks.length)return;
  const domain=levelScale({reference:c.reference,support:marks.filter(x=>x.type==="support").map(x=>x.value),confirm:marks.filter(x=>x.type==="confirm").map(x=>x.value),upside:marks.filter(x=>x.type==="upside").map(x=>x.value)});if(!domain)return;
  const panel=add(parent,"div",undefined,"pp-level-map pp-vertical-map");
@@ -83,16 +102,10 @@ export function chartMap(parent,c){
   const label=svgNode("text",{x:120,y:ly+4,fill:color,"font-size":10.5});label.textContent=m.label;svg.append(label);
  });
  body.append(svg);
- if(finite(c.momentum)){
-   const m=add(body,"div",undefined,"pp-vertical-momentum");
-   add(m,"small",(c.momentumFrame||"")+" Stoch RSI D");
-   const gauge=svgNode("svg",{viewBox:"0 0 46 110",class:"pp-momentum-svg",role:"img","aria-label":"Stochastic RSI D "+fmt(c.momentum)+" out of 100"});
-   gauge.append(svgNode("rect",{x:18,y:5,width:10,height:100,rx:4,fill:"#e2e6e1"}),svgNode("rect",{x:18,y:5,width:10,height:20,rx:3,fill:"#e4bd8b"}),svgNode("rect",{x:18,y:85,width:10,height:20,rx:3,fill:"#a6c6d9"}));
-   const yy=105-c.momentum;
-   gauge.append(svgNode("line",{x1:11,x2:35,y1:yy,y2:yy,stroke:"#202b38","stroke-width":2.5}),svgNode("circle",{cx:23,cy:yy,r:4,fill:"#202b38"}));
-   for(const [v,yy] of [[80,25],[20,85]]){const t=svgNode("text",{x:0,y:yy+3,"font-size":9,fill:"#657067"});t.textContent=String(v);gauge.append(t);}
-   m.append(gauge);add(m,"strong",fmt(c.momentum));add(m,"small",c.momentum>=80?"Overbought":c.momentum<=20?"Oversold":"Neutral");
- }
+ const manual=finite(c.momentum)?{value:c.momentum,frame:c.momentumFrame||"1D",asOf:c.asOf,source:c.source}:null;
+ const reading=osc&&(!manual||manual.frame==="1D"&&Date.parse(osc.asOf)>=Date.parse(manual.asOf))?osc:manual;
+ stochGauge(body,reading);
+
 }
 function chartDetails(parent,c){
  const d=add(parent,"details",undefined,"pp-detail");add(d,"summary","Levels & reasoning");
@@ -107,7 +120,7 @@ export function renderDesk(host,p,mode){
  const header=add(host,"header",undefined,"pp-heading");add(header,"p","POWER STACK / DECISION DESK","pp-kicker");add(header,"h1","What to do next.");
  add(header,"p",(mode==="owner"?"Latest owner edition":"Saved browser copy · not automatically refreshed")+" · "+localDate(p.asOf),"pp-muted");
  const d=add(host,"section",undefined,"pp-panel");d.id="pp-decisions";add(d,"h2","Buy / Sell / Consider");
- const charts=new Map(p.manualChartWatch.map(x=>[x.ticker,x]));
+ const charts=new Map(p.manualChartWatch.map(x=>[x.ticker,x]));const osc=new Map(list(p.oscillators).map(x=>[x.ticker,x]));
  const filters=add(d,"div",undefined,"pp-board-filters");
  const grid=add(d,"div",undefined,"pp-board pp-card-grid");
  const groups=[["ALL","All"],["BUY","Buy"],["SELL","Sell"],["CONSIDER","Consider"]];
@@ -125,7 +138,7 @@ export function renderDesk(host,p,mode){
    const c=charts.get(x.ticker),head=add(item,"div",undefined,"pp-stock-head");
    add(head,"h4",x.ticker);add(head,"span",x.group==="BUY"?"Buy candidate":x.group==="SELL"?"Sell review":"Consider","pp-stock-state");
    if(x.condition)add(item,"p",x.condition,"pp-condition");
-   if(c)chartMap(item,c);
+   if(c&&compactLevels(c).length)chartMap(item,c,osc.get(x.ticker));else stochGauge(item,osc.get(x.ticker));
    if(x.watch)add(item,"p",x.watch,"pp-quick-levels");
    const det=add(item,"details",undefined,"pp-detail pp-stock-details");add(det,"summary","Conditions & reasoning");
    if(x.summary)add(det,"p",x.summary);
@@ -161,7 +174,7 @@ export function renderDesk(host,p,mode){
   const shown=found.slice(0,limit);rows.replaceChildren();
   for(const x of shown){const decision=decisions.get(x.ticker),c=charts.get(x.ticker),card=add(rows,"article",undefined,"pp-stock-card pp-watch-card");card.dataset.group=decision?.group||"OTHER";const head=add(card,"div",undefined,"pp-stock-head");add(head,"h4",x.ticker);add(head,"span",decision?.group||"Research","pp-stock-state");add(card,"p",x.name,"pp-stock-name");add(card,"small",[category(x),x.region].filter(Boolean).join(" · "));
    if(x.quote){add(card,"strong",x.quote.currency+" "+fmt(x.quote.price),"pp-quote-value");add(card,"small","Dated quote · "+x.quote.asOf);returnBars(card,x.quote);}else if(c&&finite(c.reference)){add(card,"strong",cash(c,c.reference),"pp-quote-value");add(card,"small","Chart mark · "+c.asOf);}else add(card,"small","No dated quote");
-   if(decision?.watch||x.action)add(card,"p",decision?.watch||x.action,"pp-quick-levels");const detail=add(card,"details",undefined,"pp-detail pp-stock-details");add(detail,"summary","Research & levels");if(c){chartMap(detail,c);chartDetails(detail,c);}field(detail,"Thesis",x.why);field(detail,"Entry",x.entry);field(detail,"Valuation",x.valuation);field(detail,"Risk",x.risk);if(x.researchDate)add(detail,"small","Research date: "+x.researchDate);}
+   if(decision?.watch||x.action)add(card,"p",decision?.watch||x.action,"pp-quick-levels");const detail=add(card,"details",undefined,"pp-detail pp-stock-details");add(detail,"summary","Research & levels");if(c&&compactLevels(c).length){chartMap(detail,c,osc.get(x.ticker));chartDetails(detail,c);}else stochGauge(detail,osc.get(x.ticker));field(detail,"Thesis",x.why);field(detail,"Entry",x.entry);field(detail,"Valuation",x.valuation);field(detail,"Risk",x.risk);if(x.researchDate)add(detail,"small","Research date: "+x.researchDate);}
   if(!shown.length)add(rows,"p","No matching securities.","pp-muted");count.textContent=shown.length+" / "+found.length+" matching";more.hidden=found.length<=limit;}
  for(const control of [search,cf,af,sf])control.addEventListener(control===search?"input":"change",()=>{limit=12;paint();});paint();
  function browse(t="",cat=""){search.value=t;cf.value=cat;af.value="";limit=12;paint();go("pp-watchlist");}
@@ -209,7 +222,9 @@ export async function mountParetoHome({url,key,explicitUnlock=false}){
    owner=id;
    const [edition,tracker]=await Promise.all([db.from("power_stack_intelligence_editions").select("edition_as_of,payload").eq("owner_user_id",id).order("edition_as_of",{ascending:false}).limit(1).maybeSingle(),db.from("power_stack_idea_tracker").select("ticker,name").eq("owner_user_id",id)]);
    if(attempt!==epoch||owner!==id)return;
-   const p=edition.error?null:projectEdition(edition.data?.payload,tracker.error?[]:tracker.data,access.data.snapshot);
+   let tape=null;try{const response=await fetch("./market-prices.json",{cache:"no-store",signal:AbortSignal.timeout(4000)});if(response.ok)tape=await response.json();}catch{}
+   if(attempt!==epoch||owner!==id)return;
+   const p=edition.error?null:projectEdition(edition.data?.payload,tracker.error?[]:tracker.data,access.data.snapshot,tape);
    if(!p){publicView("Latest private edition unavailable. Any displayed saved copy is dated and separate.");return;}
    ownerView(p,Boolean(tracker.error));if(/^#pp-(decisions|watchlist|categories|portfolio|research)$/.test(location.hash))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }catch(e){if(attempt===epoch)publicView("Session or research unavailable. Retry Open latest research; saved copies remain dated.");}
