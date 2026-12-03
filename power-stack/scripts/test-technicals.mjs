@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {calculateDailyTechnical,rsiSeries,TECHNICAL_CONTRACT} from "./price-technicals.mjs";
+import {calculateDailyTechnical,rsiSeries,stochRsiD,TECHNICAL_CONTRACT} from "./price-technicals.mjs";
 import {validatedDailyTechnical,quotes} from "../owner-portfolio-table.mjs";
 import {opportunityState,OPPORTUNITIES,scanMarketOpportunities,scanOscillatorExtremes} from "../owner-opportunity-terminal.mjs";
 function dailyBars(count=300){
@@ -113,4 +113,13 @@ test("oscillator extremes appear in a neutral screen, never create shorts by the
  assert.equal(scanOscillatorExtremes(map,now).length,2);
  assert.equal(opportunityState(OPPORTUNITIES.find(x=>x.id==="cf-long"),map.get("CF"),now).status,
   "EXTENDED — WAIT FOR RETEST");
+});
+
+test("Stoch RSI D remains available independently of EMA warmup and is not raw RSI",()=>{
+ const bars=dailyBars(180).map((b,i)=>({...b,close:100+Math.sin(i*.28)*3+Math.cos(i*.13)}));
+ const v=stochRsiD(bars.map(b=>b.close));
+ assert(Number.isFinite(v)&&v>=0&&v<=100);
+ const t=calculateDailyTechnical(bars,{sessionDate:bars.at(-1).sessionDate});
+ assert.equal(t.status,"UNAVAILABLE");assert.equal(t.stochRsiD,v);assert.equal(t.stochRsiDMethod,"14,14,3,3 SMA D");
+ assert.equal(stochRsiD(Array(180).fill(100)),null);assert.equal(stochRsiD([1,2,3]),null);
 });
