@@ -14,17 +14,21 @@ export function projectParetoMarket(row,now=new Date()){
  if(!Number.isSafeInteger(row?.revision)||row.revision<1||s?.version!==1||s.hostedScope!=="MARKET_AND_OFFICIAL"||!validClock(row.committed_at,now)||!validClock(s.generatedAt,now)||!day(session)||session>now.toISOString().slice(0,10)||+now-Date.parse(session+"T00:00:00Z")>8*86400000||!Array.isArray(s.rows)||s.rows.length>100)return null;
  const keys=new Set(),rows=[];
  for(const x of s.rows){if(!symbol(x?.symbol)||keys.has(x.symbol))return null;keys.add(x.symbol);}
- const b=s.bulkMarket,bulk=new Map();
- if(b?.sourceUrl===source&&b.session===session&&Array.isArray(b.rows)&&b.rows.length<=100)for(const x of b.rows){
-  if(!keys.has(x?.symbol)||bulk.has(x.symbol))return null;
-  if(x.status==="COMPLETED_CLOSE"&&x.session===session&&price(x.close))bulk.set(x.symbol,x);
+ const b=s.bulkMarket,bulkSeen=new Set();
+ if(b?.sourceUrl===source&&b.session===session&&Array.isArray(b.rows)&&b.rows.length<=250)for(const x of b.rows){
+  if(!symbol(x?.symbol)||bulkSeen.has(x.symbol))return null;
+  bulkSeen.add(x.symbol);keys.add(x.symbol);
+  if(x.status==="COMPLETED_CLOSE"&&x.session===session&&price(x.close)){
+   const sessions=list(b.sessions).slice(0,4).reverse(),points=list(x.closeHistory);
+   const validPath=sessions.length===4&&sessions.every((d,i)=>day(d)&&(!i||d>sessions[i-1]))&&sessions[3]===session&&points.length===4&&points.every((p,i)=>p?.date===sessions[i]&&price(p.close))&&points[3].close===x.close&&finite(x.returns?.["3"])&&Math.abs(100*(x.close/points[0].close-1)-x.returns["3"])<1e-7;
+   rows.push({ticker:x.symbol,currency:"USD",status:"CLOSED",close:x.close,sessionDate:session,changePct:move(x.returns?.["1"]),change3dPct:move(x.returns?.["3"]),change5dPct:move(x.returns?.["5"]),sourceUrl:source,sourceName:"Pareto · Massive completed close (unadjusted)",quoteAuthority:"PARETO",technicals:null,closeHistory:validPath?points.map(p=>({date:p.date,close:p.close})):[]});
+  }
  }
  const technicalRows=[];
  for(const x of s.rows){
-  const raw=bulk.get(x.symbol),validHistory=x.status==="INDICATIVE"&&x.session===session&&price(x.price)&&x.sourceUrl===technicalSource&&x.scan?.asOf===session&&x.scan?.method==="FIRST_CLOSE_EMA_ROLLING_CLOSE_POPULATION_SD"&&x.scan?.recentSessionQuality?.status==="VERIFIED"&&x.scan.recentSessionQuality.expectedSession===session&&!list(x.scan.recentSessionQuality.missingSessions).length&&!list(x.scan.recentSessionQuality.unexpectedSessions).length;
+  const validHistory=x.status==="INDICATIVE"&&x.session===session&&price(x.price)&&x.sourceUrl===technicalSource&&x.scan?.asOf===session&&x.scan?.method==="FIRST_CLOSE_EMA_ROLLING_CLOSE_POPULATION_SD"&&x.scan?.recentSessionQuality?.status==="VERIFIED"&&x.scan.recentSessionQuality.expectedSession===session&&!list(x.scan.recentSessionQuality.missingSessions).length&&!list(x.scan.recentSessionQuality.unexpectedSessions).length;
   // Mark portfolios with the unadjusted completed close; technical bands
   // stay in their own provider series and never inherit the bulk price.
-  if(raw)rows.push({ticker:x.symbol,currency:"USD",status:"CLOSED",close:raw.close,sessionDate:session,changePct:move(raw.returns?.["1"]),change3dPct:move(raw.returns?.["3"]),change5dPct:move(raw.returns?.["5"]),sourceUrl:source,sourceName:"Pareto · Massive completed close (unadjusted)",quoteAuthority:"PARETO",technicals:null});
   if(validHistory){
    const m=list(x.momentum).find(y=>y.frame==="D"&&y.status==="INDICATIVE"&&y.asOf===session&&finite(y.d)&&y.d>=0&&y.d<=100);
    technicalRows.push({ticker:x.symbol,company:x.symbol,region:"US",currency:"USD",timeZone:"America/New_York",status:"SOURCE_DATED",asOf:session,price:x.price,changePct:move(x.returns?.["1"]),change3dPct:move(x.returns?.["3"]),change5dPct:move(x.returns?.["5"]),sourceUrl:technicalSource,sourceName:"Pareto · Twelve Data completed history (indicative)",emaScan:x.scan,sessionFreshness:"SNAPSHOT_SESSION_ONLY",oscillator:m?{ticker:x.symbol,value:m.d,frame:"1D",asOf:session,source:"Pareto · Twelve Data"}:null});
