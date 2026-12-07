@@ -66,13 +66,14 @@ const cash=(c,v)=>(c.currency==="MYR"?"RM ":c.currency==="USD"?"$":(c.currency||
 const delta=(r,v)=>finite(r)&&r>0?(v>=r?"+":"")+((v/r-1)*100).toFixed(1)+"%":"";
 function svgNode(tag,attrs={}){const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n}
 // A compact vertical price ladder; all source levels remain in the expandable detail.
+export function closeAnchoredChart(c,q){if(!c)return null;return {...c,reference:q&&q.currency===c.currency&&finite(q.price)&&q.price>0?q.price:null,referenceKind:"close"};}
 export function compactLevels(c){
- const r=c.reference, supports=levels(c.support).sort((a,b)=>a-b), confirms=levels(c.confirm).sort((a,b)=>a-b), targets=levels(c.upside).sort((a,b)=>a-b);
+ const r=c.referenceKind==="close"?c.reference:null, supports=levels(c.support).sort((a,b)=>a-b), confirms=levels(c.confirm).sort((a,b)=>a-b), targets=levels(c.upside).sort((a,b)=>a-b);
  const below=supports.filter(v=>!finite(r)||v<r), upper=[...new Set([...confirms,...targets])].filter(v=>!finite(r)||v>r).sort((a,b)=>a-b);
  const picked=[];
  if(below.length) picked.push({value:below.at(-1),type:"support",label:"Support"});
  if(below.length>1&&below[0]!==below.at(-1))picked.push({value:below[0],type:"support",label:"Deeper support"});
- if(finite(r)&&r>0)picked.push({value:r,type:"reference",label:c.referenceKind==="close"?"Latest close":"Chart mark"});
+ if(finite(r)&&r>0)picked.push({value:r,type:"reference",label:"Latest close"});
  if(upper.length)picked.push({value:upper[0],type:targets.includes(upper[0])?"upside":"confirm",label:targets.includes(upper[0])?"Further level":"Next upper level"});
  const further=upper.at(-1);
  if(upper.length>1&&further!==upper[0])picked.push({value:further,type:targets.includes(further)?"upside":"confirm",label:"Further level"});
@@ -96,7 +97,7 @@ export function chartMap(parent,c,osc=null){
  const domain=levelScale({reference:c.reference,support:marks.filter(x=>x.type==="support").map(x=>x.value),confirm:marks.filter(x=>x.type==="confirm").map(x=>x.value),upside:marks.filter(x=>x.type==="upside").map(x=>x.value)});if(!domain)return;
  const panel=add(parent,"div",undefined,"pp-level-map pp-vertical-map");
  const body=add(panel,"div",undefined,"pp-visual-pair");
- const svg=svgNode("svg",{viewBox:"0 0 220 132",role:"img","aria-label":"Vertical price ladder, higher prices at top. "+(c.referenceKind==="close"?"Source-dated close, historical technical levels.":"Dated chart mark, not live."),class:"pp-vertical-svg"});
+ const svg=svgNode("svg",{viewBox:"0 0 220 132",role:"img","aria-label":"Vertical price ladder, higher prices at top. "+"Source-dated close when available, historical technical levels.",class:"pp-vertical-svg"});
  const title=svgNode("title");title.textContent="Higher prices are above lower prices. Labels are spaced for legibility; ticks use a linear price scale. Technical levels retain their original analysis date.";svg.append(title);
  const y=v=>10+112*(domain.high-v)/(domain.high-domain.low);
  const palette={support:"#32724c",reference:"#202b38",confirm:"#9a651e",upside:"#3b639e"};
@@ -120,7 +121,7 @@ export function chartMap(parent,c,osc=null){
 }
 function chartDetails(parent,c){
  const d=add(parent,"details",undefined,"pp-detail");add(d,"summary","Levels & reasoning");
- if(finite(c.reference))add(d,"p",(c.referenceLabel||"Chart reference")+": "+cash(c,c.reference)+" · not a verified close");
+ // Historical chart marks are never displayed as prices. Original evidence is retained in storage.
  for(const [label,k] of [["Support","support"],["Confirmation / EMA","confirm"],["Further levels","upside"]])if(c[k]?.length)add(d,"p",label+": "+c[k].map(v=>cash(c,v)).join(" / "));
  for(const [label,k] of [["Why","why"],["Confirm","trigger"],["Risk","risk"]])if(c[k]){const p=add(d,"p");add(p,"strong",label+" · ");p.append(document.createTextNode(c[k]));}
  add(d,"small",[c.asOf,c.source].filter(Boolean).join(" · "));
@@ -148,9 +149,9 @@ export function renderDesk(host,p,mode){
    const item=add(grid,"article",undefined,"pp-item pp-stock-card");item.dataset.group=x.group;
    const c=charts.get(x.ticker),q=quotes.get(x.ticker),head=add(item,"div",undefined,"pp-stock-head");
    add(head,"h4",x.ticker);add(head,"span",x.group==="BUY"?"Buy candidate":x.group==="SELL"?"Sell review":"Consider","pp-stock-state");
-   if(q){add(item,"strong",cash(q,q.price),"pp-quote-value");add(item,"small","Source-dated price · "+q.asOf+(q.source?" · "+q.source:""),"pp-muted");}else add(item,"small","Current quote unavailable · historical chart only","pp-muted");
+   if(q){add(item,"strong",cash(q,q.price),"pp-quote-value");add(item,"small","Last close · "+q.asOf+(q.source?" · "+q.source:""),"pp-muted");}else add(item,"small","Last close unavailable","pp-muted");
    if(x.condition)add(item,"p",x.condition,"pp-condition");
-   const plotted=c&&q&&q.currency===c.currency?{...c,reference:q.price,referenceKind:"close"}:c;
+   const plotted=closeAnchoredChart(c,q);
    if(plotted&&compactLevels(plotted).length)chartMap(item,plotted,osc.get(x.ticker));else stochGauge(item,osc.get(x.ticker));
    if(x.watch)add(item,"p",x.watch,"pp-quick-levels");
    const det=add(item,"details",undefined,"pp-detail pp-stock-details");add(det,"summary","Conditions & reasoning");
@@ -186,8 +187,8 @@ export function renderDesk(host,p,mode){
   if(sf.value==="ticker")found=found.slice().sort((a,b)=>a.ticker.localeCompare(b.ticker));else if(["up","down"].includes(sf.value)){const sign=sf.value==="up"?-1:1;found=found.slice().sort((a,b)=>{const av=a.quote?.changePct,bv=b.quote?.changePct;return finite(av)&&finite(bv)?sign*(av-bv):finite(av)?-1:finite(bv)?1:0;});}
   const shown=found.slice(0,limit);rows.replaceChildren();
   for(const x of shown){const decision=decisions.get(x.ticker),c=charts.get(x.ticker),card=add(rows,"article",undefined,"pp-stock-card pp-watch-card");card.dataset.group=decision?.group||"OTHER";const head=add(card,"div",undefined,"pp-stock-head");add(head,"h4",x.ticker);add(head,"span",decision?.group||"Research","pp-stock-state");add(card,"p",x.name,"pp-stock-name");add(card,"small",[category(x),x.region].filter(Boolean).join(" · "));
-   if(x.quote){add(card,"strong",x.quote.currency+" "+fmt(x.quote.price),"pp-quote-value");add(card,"small","Dated quote · "+x.quote.asOf+(x.quote.source?" · "+x.quote.source:""));returnBars(card,x.quote);}else if(c&&finite(c.reference)){add(card,"strong",cash(c,c.reference),"pp-quote-value");add(card,"small","Chart mark · "+c.asOf);}else add(card,"small","No dated quote");
-   if(decision?.watch||x.action)add(card,"p",decision?.watch||x.action,"pp-quick-levels");const detail=add(card,"details",undefined,"pp-detail pp-stock-details");add(detail,"summary","Research & levels");if(c&&compactLevels(c).length){chartMap(detail,c,osc.get(x.ticker));chartDetails(detail,c);}else stochGauge(detail,osc.get(x.ticker));field(detail,"Thesis",x.why);field(detail,"Entry",x.entry);field(detail,"Valuation",x.valuation);field(detail,"Risk",x.risk);if(x.researchDate)add(detail,"small","Research date: "+x.researchDate);}
+   if(x.quote){add(card,"strong",x.quote.currency+" "+fmt(x.quote.price),"pp-quote-value");add(card,"small","Last close · "+x.quote.asOf+(x.quote.source?" · "+x.quote.source:""));returnBars(card,x.quote);}else add(card,"small","Last close unavailable");
+   if(decision?.watch||x.action)add(card,"p",decision?.watch||x.action,"pp-quick-levels");const detail=add(card,"details",undefined,"pp-detail pp-stock-details");add(detail,"summary","Research & levels");const plotted=closeAnchoredChart(c,x.quote);if(plotted&&compactLevels(plotted).length){chartMap(detail,plotted,osc.get(x.ticker));chartDetails(detail,c);}else stochGauge(detail,osc.get(x.ticker));field(detail,"Thesis",x.why);field(detail,"Entry",x.entry);field(detail,"Valuation",x.valuation);field(detail,"Risk",x.risk);if(x.researchDate)add(detail,"small","Research date: "+x.researchDate);}
   if(!shown.length)add(rows,"p","No matching securities.","pp-muted");count.textContent=shown.length+" / "+found.length+" matching";more.hidden=found.length<=limit;}
  for(const control of [search,cf,af,sf])control.addEventListener(control===search?"input":"change",()=>{limit=12;paint();});paint();
  function browse(t="",cat=""){search.value=t;cf.value=cat;af.value="";limit=12;paint();go("pp-watchlist");}
