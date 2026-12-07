@@ -61,6 +61,7 @@ export function projectEdition(p,tracker=[],snapshot=null,tape=null,observations
  for(const x of list(p.watchlist))for(const y of list(x.closeHistory?.points))push(x.ticker,y);
  for(const x of list(tape?.rows))if(x.status==="CLOSED")for(const y of list(x.closeHistory))push(x.ticker,{...y,currency:x.currency});
  for(const x of list(observations))if(x.timestamp_basis==="source_observation")push(x.ticker,{date:x.observed_on,close:Number(x.price),currency:x.currency});
+ for(const r of list(pareto?.rows))if(canonical.has(r.ticker))histories.set(r.ticker,list(r.closeHistory).map(x=>({...x,currency:r.currency})));
  for(const [ticker,x] of byTicker)byTicker.set(ticker,{...x,closeHistory:threeDayHistory(x.quote,histories.get(ticker))});
  const priority=new Map(decisions.map((d,i)=>[d.ticker,i]));
  const watchlist=[...byTicker.values()].sort((a,b)=>(priority.get(a.ticker)??999)-(priority.get(b.ticker)??999)||a.ticker.localeCompare(b.ticker));
