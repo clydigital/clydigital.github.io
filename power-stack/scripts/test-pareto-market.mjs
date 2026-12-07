@@ -17,3 +17,19 @@ test("expanded grouped symbols are not required to have native technical rows",(
  expanded.snapshot.bulkMarket.rows.at(-1).closeHistory[1].date="2026-11-29";assert.equal(projectParetoMarket(expanded,now).rows.at(-1).closeHistory.length,0);
  expanded.snapshot.bulkMarket.rows.push(expanded.snapshot.bulkMarket.rows.at(-1));assert.equal(projectParetoMarket(expanded,now),null);
 });
+
+test("priority compact technical evidence feeds PowerStack without inventing full trade scans",()=>{
+ const expanded=structuredClone(row);
+ expanded.snapshot.bulkMarket.rows.push({symbol:"AMZN",status:"COMPLETED_CLOSE",close:200,session,returns:{1:1,3:3,5:5}});
+ const measurement={frame:"D",period:20,asOf:session,ema:190,lower:180,upper:200,multiplier:1,warmup:"READY",sampleCount:1000};
+ const compact={symbol:"AMZN",price:200.01,session,sourceUrl:history,scan:{asOf:session,recentSessionQuality:{status:"VERIFIED",expectedSession:session,missingSessions:[],unexpectedSessions:[]},observations:[measurement,{...measurement,period:200,sampleCount:50}]},momentum:[{frame:"D",status:"INDICATIVE",asOf:session,d:63.27}]};
+ expanded.snapshot.sharedHistoryRows=[compact];
+ const p=projectParetoMarket(expanded,now),t=p.technicalRows.find(x=>x.ticker==="AMZN");
+ assert.equal(t.emaScan,null);assert.equal(t.emaMeasurements.length,1);assert.equal(t.oscillator.value,63.27);
+ assert.equal(p.rows.find(x=>x.ticker==="AMZN").close,200);
+ const d=projectEdition({contract:"ps-investment-intelligence/1",asOf:at,universe:[{ticker:"AMZN"}]},[],null,null,[],p);
+ assert.equal(d.oscillators.find(x=>x.ticker==="AMZN").value,63.27);
+ for(const invalid of [{...compact,session:"2026-12-03"},{...compact,sourceUrl:"https://example.com"},{...compact,scan:{...compact.scan,recentSessionQuality:{...compact.scan.recentSessionQuality,missingSessions:[session]}}}]){
+ expanded.snapshot.sharedHistoryRows=[invalid];assert.equal(projectParetoMarket(expanded,now).technicalRows.some(x=>x.ticker==="AMZN"),false);
+ }
+});

@@ -24,15 +24,22 @@ export function projectParetoMarket(row,now=new Date()){
    rows.push({ticker:x.symbol,currency:"USD",status:"CLOSED",close:x.close,sessionDate:session,changePct:move(x.returns?.["1"]),change3dPct:move(x.returns?.["3"]),change5dPct:move(x.returns?.["5"]),sourceUrl:source,sourceName:"Pareto · Massive completed close (unadjusted)",quoteAuthority:"PARETO",technicals:null,closeHistory:validPath?points.map(p=>({date:p.date,close:p.close})):[]});
   }
  }
- const technicalRows=[];
- for(const x of s.rows){
-  const validHistory=x.status==="INDICATIVE"&&x.session===session&&price(x.price)&&x.sourceUrl===technicalSource&&x.scan?.asOf===session&&x.scan?.method==="FIRST_CLOSE_EMA_ROLLING_CLOSE_POPULATION_SD"&&x.scan?.recentSessionQuality?.status==="VERIFIED"&&x.scan.recentSessionQuality.expectedSession===session&&!list(x.scan.recentSessionQuality.missingSessions).length&&!list(x.scan.recentSessionQuality.unexpectedSessions).length;
-  // Mark portfolios with the unadjusted completed close; technical bands
-  // stay in their own provider series and never inherit the bulk price.
-  if(validHistory){
-   const m=list(x.momentum).find(y=>y.frame==="D"&&y.status==="INDICATIVE"&&y.asOf===session&&finite(y.d)&&y.d>=0&&y.d<=100);
-   technicalRows.push({ticker:x.symbol,company:x.symbol,region:"US",currency:"USD",timeZone:"America/New_York",status:"SOURCE_DATED",asOf:session,price:x.price,changePct:move(x.returns?.["1"]),change3dPct:move(x.returns?.["3"]),change5dPct:move(x.returns?.["5"]),sourceUrl:technicalSource,sourceName:"Pareto · Twelve Data completed history (indicative)",emaScan:x.scan,sessionFreshness:"SNAPSHOT_SESSION_ONLY",oscillator:m?{ticker:x.symbol,value:m.d,frame:"1D",asOf:session,source:"Pareto · Twelve Data"}:null});
-  }
+ const technicalRows=[],technicalSeen=new Set();
+ const priority=new Set(["MWA","PNR","AMZN","GOOGL","CI","MAA","PANW","FTNT","CRWD"]);
+ // Compact priority rows are emitted by Pareto's existing analyzeHistory
+ // pipeline. They have no retest/cross-event contract; expose measurements
+ // only, never manufacture a complete scan or an execution signal.
+ const compact=list(s.sharedHistoryRows);
+ const candidates=[...s.rows.map(x=>({x,compact:false})),...(compact.length<=priority.size?compact.filter(x=>priority.has(x?.symbol)&&keys.has(x.symbol)).map(x=>({x,compact:true})):[])];
+ for(const {x,compact} of candidates){
+  if(technicalSeen.has(x.symbol))continue;
+  const quality=x.scan?.recentSessionQuality,validHistory=(compact||x.status==="INDICATIVE")&&x.session===session&&price(x.price)&&x.sourceUrl===technicalSource&&x.scan?.asOf===session&&(compact?(x.scan.method===undefined||x.scan.method==="FIRST_CLOSE_EMA_ROLLING_CLOSE_POPULATION_SD"):x.scan.method==="FIRST_CLOSE_EMA_ROLLING_CLOSE_POPULATION_SD")&&quality?.status==="VERIFIED"&&quality.expectedSession===session&&Array.isArray(quality.missingSessions)&&!quality.missingSessions.length&&Array.isArray(quality.unexpectedSessions)&&!quality.unexpectedSessions.length;
+  if(!validHistory)continue;
+  const m=list(x.momentum).find(y=>y.frame==="D"&&y.status==="INDICATIVE"&&y.asOf===session&&finite(y.d)&&y.d>=0&&y.d<=100);
+  const measurements=compact?list(x.scan.observations).filter(o=>["D","W","M"].includes(o?.frame)&&[20,50,100,200].includes(o.period)&&o.asOf===session&&["READY","SHORT_WARMUP"].includes(o.warmup)&&Number.isSafeInteger(o.sampleCount)&&o.sampleCount>=o.period&&(o.warmup!=="READY"||o.sampleCount>=5*o.period)&&price(o.ema)&&finite(o.lower)&&finite(o.upper)&&o.lower<=o.ema&&o.ema<=o.upper&&o.multiplier===(o.period<=50?1:o.period===100?.5:.25)).map(o=>({frame:o.frame,period:o.period,asOf:o.asOf,ema:o.ema,lower:o.lower,upper:o.upper,multiplier:o.multiplier,warmup:o.warmup,sampleCount:o.sampleCount})):null;
+  if(compact&&!m&&!measurements.length)continue;
+  technicalSeen.add(x.symbol);
+  technicalRows.push({ticker:x.symbol,company:x.symbol,region:"US",currency:"USD",timeZone:"America/New_York",status:"SOURCE_DATED",asOf:session,price:x.price,changePct:move(x.returns?.["1"]),change3dPct:move(x.returns?.["3"]),change5dPct:move(x.returns?.["5"]),sourceUrl:technicalSource,sourceName:"Pareto · Twelve Data completed history (indicative)",emaScan:compact?null:x.scan,emaMeasurements:measurements,sessionFreshness:"SNAPSHOT_SESSION_ONLY",oscillator:m?{ticker:x.symbol,value:m.d,frame:"1D",asOf:session,source:"Pareto · Twelve Data"}:null});
  }
  return {revision:row.revision,session,generatedAt:s.generatedAt,rows,technicalRows,tracked:[...keys],coverage:{prices:rows.length,technicals:technicalRows.length,total:keys.size}};
 }
