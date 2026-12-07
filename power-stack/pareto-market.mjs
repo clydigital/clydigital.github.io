@@ -50,3 +50,10 @@ export function mergeParetoPrices(feed,market){
  return {...feed,contractVersion:"power-stack-public-prices/1",generatedAt,rows,coverage:{tracked:rows.length,fresh:rows.filter(r=>r.status==="CLOSED").length},sourceMode:"PARETO_FIRST_OWNER",paretoRevision:market.revision,paretoSession:market.session};
 }
 export const isParetoCloseSource=value=>value===source;
+
+export function paretoTechnicalCoverage(market){
+ if(!market)return null;
+ const known=new Map(market.technicalRows.map(r=>[r.ticker,r]));
+ const rows=market.tracked.map(t=>known.get(t)??{ticker:t,company:t,region:"US",currency:"USD",status:"MONITORED_UNAVAILABLE",price:null,emaScan:null});
+ return {source:"Pareto",generatedAt:market.generatedAt,rows,coverage:{tracked:rows.length,sourceDated:known.size,unavailable:rows.length-known.size}};
+}
