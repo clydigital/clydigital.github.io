@@ -45,7 +45,7 @@ function fromBars(spec,bars,source,now){
  return {ticker:spec.ticker,providerSymbol:spec.providerSymbol,currency:spec.currency,
   status:recentBusinessSession(last.sessionDate,now)?"CLOSED":"STALE",
   sessionDate:last.sessionDate,close:round(last.close),previousClose:round(sessions.at(-2).close),
-  changePct:diff(1),change3dPct:diff(3),change5dPct:diff(5),
+  changePct:diff(1),change3dPct:diff(3),change5dPct:diff(5),closeHistory:sessions.slice(-4).map(x=>({date:x.sessionDate,close:round(x.close)})),
   technicals:calculateDailyTechnical(sessions,{sessionDate:last.sessionDate}),
   sourceName:source.name,sourceUrl:source.url,refreshStatus:"OK"};
 }
