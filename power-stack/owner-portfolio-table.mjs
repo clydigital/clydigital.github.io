@@ -1,3 +1,4 @@
+import {loadParetoMarket,mergeParetoPrices,isParetoCloseSource} from "./pareto-market.mjs";
 import {expandMarketRows} from "./owner-market-views.mjs";
 // Static owner-only portfolio + independent public delayed quote tape.
 // Holdings/watchlist membership remains RLS-protected; quotes are company-level only.
@@ -101,12 +102,12 @@ export function quotes(feed,now=new Date()){
   if(!["USD","HKD","MYR","CNY","EUR","DKK","KRW","TWD","GBP","JPY","SGD","CHF","CAD","AUD","NOK","SEK","INR"].includes(raw.currency))continue;
   if(id==="BTC"&&(raw.currency!=="USD"||typeof raw.marketBasis!=="string"
     ||!raw.marketBasis.startsWith("BTC/USD daily UTC sample")))continue;
-  if(typeof raw.sourceUrl!=="string"||!(raw.quoteAuthority==="BLUEBELLY"?approvedBBSource(raw.sourceUrl):approvedQuoteSource(raw.sourceUrl,id)))continue;
+  if(typeof raw.sourceUrl!=="string"||!(raw.quoteAuthority==="PARETO"?isParetoCloseSource(raw.sourceUrl):raw.quoteAuthority==="BLUEBELLY"?approvedBBSource(raw.sourceUrl):approvedQuoteSource(raw.sourceUrl,id)))continue;
   result.set(id,{
    close:price,day:num(raw.changePct),threeDay:num(raw.change3dPct),
    fiveDay:num(raw.change5dPct),session:raw.sessionDate,currency:raw.currency,
    technical:validatedDailyTechnical(raw.technicals,raw.sessionDate,price),
-   basis:raw.quoteAuthority==="BLUEBELLY"?"Bluebelly source-dated close":id==="BTC"?"BTC UTC daily sample":"Legacy exchange close (uncovered instrument)",
+   basis:raw.quoteAuthority==="PARETO"?"Pareto completed close (unadjusted)":raw.quoteAuthority==="BLUEBELLY"?"Archived research source-dated close":id==="BTC"?"BTC UTC daily sample":"Legacy exchange close (uncovered instrument)",
   });
  }
  return {asOf:typeof feed?.generatedAt==="string"?feed.generatedAt:null,holding:result,watch:result,
@@ -247,19 +248,21 @@ export async function initPortfolioTable(db,host,user,{edition=null}={}){
   .select("snapshot_as_of,legacy_source_retired,snapshot").eq("owner_user_id",user.id)
   .order("snapshot_as_of",{ascending:false}).limit(1).maybeSingle();
  if(error||!data?.legacy_source_retired||!data.snapshot){host.textContent="No verified owner snapshot available.";return;}
- const [priceFeed,ideaResult,privateQuotes]=await Promise.all([
+ const [fallbackFeed,ideaResult,privateQuotes,pareto]=await Promise.all([
   loadPriceFeed(fetch,edition),
   db.from("power_stack_idea_tracker")
    .select("ticker,name,idea_type,currency,macro_state,macro_reason")
    .eq("owner_user_id",user.id).limit(150),
-  db.from("power_stack_quote_observations").select("ticker,observed_on,price,currency,source_name,source_url,timestamp_basis,source_recorded_at,ingested_at").eq("owner_user_id",user.id).gte("observed_on",new Date(Date.now()-14*86400000).toISOString().slice(0,10)).order("observed_on",{ascending:false}).limit(1000)
+  db.from("power_stack_quote_observations").select("ticker,observed_on,price,currency,source_name,source_url,timestamp_basis,source_recorded_at,ingested_at").eq("owner_user_id",user.id).gte("observed_on",new Date(Date.now()-14*86400000).toISOString().slice(0,10)).order("observed_on",{ascending:false}).limit(1000),
+  loadParetoMarket(db,user.id)
  ]);
+ const priceFeed=mergeParetoPrices(fallbackFeed,pareto);
  const feedAt=Date.parse(priceFeed?.generatedAt||"");
  const validFeed=Number.isFinite(feedAt)&&feedAt<=Date.now()
   &&Date.now()-feedAt<=72*3600000?priceFeed:null;
  const {lines:recorded,asOf}=project(data.snapshot,validFeed);
  const trackedIdeas=ideaResult.error?[]:(ideaResult.data||[]);
- const canonicalTickers=new Set((priceFeed?.rows??[]).filter(row=>row.quoteAuthority==="BLUEBELLY").map(row=>ticker(row.ticker)).filter(Boolean));
+ const canonicalTickers=new Set((priceFeed?.rows??[]).filter(row=>row.quoteAuthority==="BLUEBELLY"||row.quoteAuthority==="PARETO").map(row=>ticker(row.ticker)).filter(Boolean));
  const merged=applyOwnerCloseObservations(expandMarketRows(recorded,trackedIdeas,validFeed,quotes(validFeed).holding),privateQuotes.error?[]:privateQuotes.data,new Date(),canonicalTickers);
  const lines=merged.lines;const weights=sleeveWeights(lines);
  const scopeFromHash=hash=>({"#holdings":"holdings","#watchlist":"watchlist",
@@ -283,7 +286,7 @@ export async function initPortfolioTable(db,host,user,{edition=null}={}){
  heading.append(title,el("span","Delayed closes · "+
   (validFeed?asOf:"feed unavailable or overdue")+
   (validFeed?" · "+eligibleNow+" source-qualified quotes":""),"ps-table-note"));
- heading.append(el("p",privateQuotes.error?"Private quote refresh unavailable; showing verified public observations only.":merged.count+" non-canonical instruments updated from newer private closes; Bluebelly-covered gaps remain visible; unavailable same-session returns show —.","ps-table-note"));
+ heading.append(el("p",privateQuotes.error?"Private quote refresh unavailable; showing verified public observations only.":merged.count+" non-canonical instruments updated from newer private closes; Canonical and archived research gaps remain visible; unavailable same-session returns show —.","ps-table-note"));
  const opportunities=el("a","Review investment ideas →","ps-table-opportunities");
  opportunities.href="ideas.html";heading.append(opportunities);host.append(heading);
  const controls=el("div",null,"ps-table-controls"),input=el("input"),chips=el("div",null,"ps-table-chips");

@@ -1,6 +1,6 @@
-// Power Stack: decision-ready explanation of canonical Bluebelly observations.
+// Power Stack: decision-ready explanation of canonical Pareto observations.
 // No recalculation of market signals, owner data, broker access or execution.
-import {loadBluebellyStockCoverage} from "./owner-bluebelly-stocks.mjs?v=20261127-ema1";
+
 const widths={20:1,50:1,100:.5,200:.25};
 const finite=Number.isFinite;
 const list=x=>Array.isArray(x)?x:[];
@@ -32,7 +32,7 @@ export function tradeObservation(row,now=new Date()){
  const levels=list(scan.observations).filter(o=>o?.warmup==="READY"&&o.asOf===q.asOf&&["D","W","M"].includes(o.frame)&&widths[o.period]===o.multiplier&&[o.lower,o.ema,o.upper,o.distancePct].every(finite)&&o.lower>0&&o.lower<o.upper&&o.lower<=o.ema&&o.ema<=o.upper);
  if(!levels.length)return null;
  const quality=scan.recentSessionQuality;
- const verified=age<=4*86400000&&quality?.status==="VERIFIED"&&quality.expectedSession===q.asOf&&list(quality.missingSessions).length===0&&list(quality.unexpectedSessions).length===0&&row.sessionFreshness!=="BEHIND_US_SESSION"&&q.sessionFreshness!=="BEHIND_US_SESSION";
+ const verified=age<=4*86400000&&quality?.status==="VERIFIED"&&quality.expectedSession===q.asOf&&list(quality.missingSessions).length===0&&list(quality.unexpectedSessions).length===0&&row.sessionFreshness!=="SNAPSHOT_SESSION_ONLY"&&row.sessionFreshness!=="BEHIND_US_SESSION"&&q.sessionFreshness!=="BEHIND_US_SESSION";
  const daily=levels.filter(o=>o.frame==="D");
  const retests=daily.filter(o=>{const r=o.bandRespect?.lastRetest;return r&&day(r.session)&&days(q.asOf,r.session)>=0&&days(q.asOf,r.session)<=7&&finite(r.level)&&r.level>0&&((r.boundary==="lower"&&r.direction==="support")||(r.boundary==="upper"&&r.direction==="resistance"))}).sort((a,b)=>b.bandRespect.lastRetest.session.localeCompare(a.bandRespect.lastRetest.session)||a.period-b.period);
  const last=retests[0];let chosen=null,side=null,stage="LEVEL WATCH",eventDate=null,reason="No verified recent retest or hold against D/W/M bands. Proximity is not a signal.";
@@ -83,7 +83,7 @@ export function renderTradeCard(t){
   fact(c,"Invalidation / stop","Failure of the retest or sustained break against the thesis. Actual stop beyond the retest swing with ATR buffer; no numeric stop without a verified swing and ATR.");
   fact(c,"Target / risk", (finite(t.next)?"Next observed EMA/SD reference "+price(t.next)+"; check whether it offers sufficient room. ":"No verified next level. ")+"Only consider a partial at 2R after actual entry and stop are known; no R:R claim yet.");
  }else{fact(c,"Next action","Wait for a verified directional retest or break-and-hold; recheck daily, weekly and monthly levels. No entry, stop or target established.")}
- const link=node("a","Check this instrument in Bluebelly technical terminal ↗");link.href="https://bluebelly-desk.vercel.app/market-tools?technical="+encodeURIComponent(t.ticker);link.target="_blank";link.rel="noopener noreferrer";c.append(link);
+ const link=node("a","Check this instrument in Pareto technical terminal ↗");link.href="https://clydigital.github.io/pareto/#ema";link.target="_blank";link.rel="noopener noreferrer";c.append(link);
 
  const d=node("details");d.append(node("summary","Daily / weekly / monthly levels & evidence"));for(const v of t.levels){let note=v.frame+" "+v.period+" EMA "+price(v.ema)+" · "+price(v.lower)+" – "+price(v.upper)+" · "+v.side+" EMA";if(v.anchorDay)note+=" · anchor "+v.anchorDay;if(v.bandRespect?.status)note+=" · "+v.bandRespect.status;const h=list(v.closeHolds).filter(x=>x.status==="HOLD_CONFIRMED");if(h.length)note+=" · "+h.map(x=>x.boundary+" "+x.direction+" "+x.consecutiveCloses+" daily closes").join(", ");d.append(node("p",note));}source(d,t.sourceUrl);c.append(d);return c;
 }
@@ -114,7 +114,7 @@ export function mountTradeBrief(host,rows,now=new Date()){
 export const OPEN_FEED_TIMEOUT_MS=90000;
 
 /** Independent scheduled tape: retain its own listing identity, dates and basis.
- * Never merge these close values with a Bluebelly band or private valuation. */
+ * Never merge these close values with a Pareto band or private valuation. */
 export function independentTapeRows(packet,now=new Date()){
  if(packet?.contractVersion!=="power-stack-public-prices/1"||!Array.isArray(packet.rows)||packet.rows.length>200)return [];
  const seen=new Set(),out=[];
@@ -132,7 +132,7 @@ export function independentTapeRows(packet,now=new Date()){
  return out;
 }
 export function mountIndependentTape(host,packet,now=new Date()){
- const rows=independentTapeRows(packet,now);host.replaceChildren();const d=node("details");d.append(node("summary","Independent PowerStack scheduled closes · "+rows.length+" listed"),node("p","Separate public delayed price tape. Dates and returns belong to this source only. No substitution into Bluebelly EMA bands, valuations or portfolio accounting."));
+ const rows=independentTapeRows(packet,now);host.replaceChildren();const d=node("details");d.append(node("summary","Independent PowerStack scheduled closes · "+rows.length+" listed"),node("p","Separate public delayed price tape. Dates and returns belong to this source only. No substitution into Pareto EMA bands, valuations or portfolio accounting."));
  if(!rows.length){d.append(node("p","Independent scheduled tape unavailable."));host.append(d);return;}
  const counts={};for(const r of rows)if(r.session)counts[r.session]=(counts[r.session]||0)+1;
  host.append(node("p",Object.entries(counts).sort((a,b)=>b[0].localeCompare(a[0])).map(([date,n])=>date+" · "+n).join(" / ")+" · "+rows.filter(r=>r.status==="STALE").length+" stale · "+rows.filter(r=>r.status==="UNAVAILABLE").length+" unavailable"));
@@ -144,16 +144,16 @@ export async function loadIndependentTape(fetcher=fetch){
  try{const r=await fetcher("./market-prices.json",{cache:"no-store",signal:AbortSignal.timeout(10000)});return r.ok?await r.json():null}catch{return null}
 }
 
-export async function initOpenTradeBrief(host,loader=()=>loadBluebellyStockCoverage((url,opts)=>fetch(url,{...opts,signal:AbortSignal.timeout(OPEN_FEED_TIMEOUT_MS)})),independentLoader=loadIndependentTape){
+export async function initOpenTradeBrief(host,loader=async()=>null,independentLoader=loadIndependentTape){
  host.replaceChildren();const independent=node("div"),shared=node("div");host.append(independent,shared);
  independent.append(node("p","Reading scheduled independent price tape…"));
- const status=node("p","Reading Bluebelly D/W/M observations. A cold market cache can take longer.");status.setAttribute("role","status");shared.append(status);
+ const status=node("p","Reading owner-authorized Pareto observations…");status.setAttribute("role","status");shared.append(status);
  const independentWork=Promise.resolve().then(()=>independentLoader()).then(p=>mountIndependentTape(independent,p),()=>mountIndependentTape(independent,null));
  let p=null;try{p=await loader()}catch{}
  shared.replaceChildren();
- if(!p){shared.append(node("p","Bluebelly EMA feed unavailable or failed validation. Independent dated closes remain separate; no inferred EMA signals."));const retry=node("button","Retry Bluebelly data");retry.type="button";retry.addEventListener("click",()=>{retry.disabled=true;void initOpenTradeBrief(host,loader,independentLoader);},{once:true});shared.append(retry);await independentWork;return;}
+ if(!p){shared.append(node("p","Pareto EMA observations require the owner session. Independent dated closes remain separate; no inferred EMA signals."));const retry=node("button","Retry Pareto data");retry.type="button";retry.addEventListener("click",()=>{retry.disabled=true;void initOpenTradeBrief(host,loader,independentLoader);},{once:true});shared.append(retry);await independentWork;return;}
  const us=p.rows.filter(r=>r.region==="US"),latest=us.filter(r=>r.sessionFreshness==="LATEST_COMPLETED_US_SESSION").length,behind=us.filter(r=>r.sessionFreshness==="BEHIND_US_SESSION").length;
- shared.append(node("p","Bluebelly US freshness: "+latest+"/"+us.length+" latest completed session · "+behind+" behind · "+(us.length-latest-behind)+" unavailable or unverified. Dated coverage is not current-session coverage."));
+ shared.append(node("p","Pareto US freshness: "+latest+"/"+us.length+" latest completed session · "+behind+" behind · "+(us.length-latest-behind)+" unavailable or unverified. Dated coverage is not current-session coverage."));
  mountCurrentConditions(shared,p.rows);
  const optional=node("details");optional.append(node("summary","Optional analyst-style technical interpretation"));mountTradeBrief(optional,p.rows);shared.append(optional);await independentWork;
 }

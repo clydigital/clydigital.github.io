@@ -32,6 +32,6 @@ export function validateBluebellyStockCoverage(data,now=new Date()){
  const dated=rows.filter(r=>r.status==="SOURCE_DATED").length;
  return {source:"Bluebelly",rows,...regions,coverage:{tracked:rows.length,sourceDated:dated,unavailable:rows.length-dated},generatedAt:data.generatedAt};
 }
-export async function loadBluebellyStockCoverage(fetcher=fetch,now=new Date()){
- try{const r=await fetcher(BB_STOCK_COVERAGE_URL,{cache:"no-store",mode:"cors"});if(!r.ok)return null;return validateBluebellyStockCoverage(await r.json(),now)}catch{return null}
-}
+// Legacy compatibility for archived callers only. Do not contact the retired host.
+export async function loadBluebellyStockCoverage(){return null;}
+

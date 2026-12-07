@@ -1,0 +1,59 @@
+// Pareto is the canonical owner-only market intelligence store.
+// No writes, provider requests, legacy hosting or public raw-data export.
+const finite=Number.isFinite;
+const list=x=>Array.isArray(x)?x:[];
+const day=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&finite(Date.parse(x+"T00:00:00Z"))&&new Date(x+"T00:00:00Z").toISOString().slice(0,10)===x;
+const symbol=x=>typeof x==="string"&&/^[A-Z][A-Z0-9.-]{0,14}$/.test(x);
+const source="https://massive.com/docs/rest/stocks/aggregates/daily-market-summary";
+const technicalSource="https://twelvedata.com/docs#time-series";
+const validClock=(x,now)=>typeof x==="string"&&finite(Date.parse(x))&&Date.parse(x)<=+now;
+const price=x=>finite(x)&&x>0;
+const move=x=>finite(x)?x:null;
+export function projectParetoMarket(row,now=new Date()){
+ const s=row?.snapshot,session=s?.expectedSession;
+ if(!Number.isSafeInteger(row?.revision)||row.revision<1||s?.version!==1||s.hostedScope!=="MARKET_AND_OFFICIAL"||!validClock(row.committed_at,now)||!validClock(s.generatedAt,now)||!day(session)||session>now.toISOString().slice(0,10)||+now-Date.parse(session+"T00:00:00Z")>8*86400000||!Array.isArray(s.rows)||s.rows.length>100)return null;
+ const keys=new Set(),rows=[];
+ for(const x of s.rows){if(!symbol(x?.symbol)||keys.has(x.symbol))return null;keys.add(x.symbol);}
+ const b=s.bulkMarket,bulk=new Map();
+ if(b?.sourceUrl===source&&b.session===session&&Array.isArray(b.rows)&&b.rows.length<=100)for(const x of b.rows){
+  if(!keys.has(x?.symbol)||bulk.has(x.symbol))return null;
+  if(x.status==="COMPLETED_CLOSE"&&x.session===session&&price(x.close))bulk.set(x.symbol,x);
+ }
+ const technicalRows=[];
+ for(const x of s.rows){
+  const raw=bulk.get(x.symbol),validHistory=x.status==="INDICATIVE"&&x.session===session&&price(x.price)&&x.sourceUrl===technicalSource&&x.scan?.asOf===session&&x.scan?.method==="FIRST_CLOSE_EMA_ROLLING_CLOSE_POPULATION_SD"&&x.scan?.recentSessionQuality?.status==="VERIFIED"&&x.scan.recentSessionQuality.expectedSession===session&&!list(x.scan.recentSessionQuality.missingSessions).length&&!list(x.scan.recentSessionQuality.unexpectedSessions).length;
+  // Mark portfolios with the unadjusted completed close; technical bands
+  // stay in their own provider series and never inherit the bulk price.
+  if(raw)rows.push({ticker:x.symbol,currency:"USD",status:"CLOSED",close:raw.close,sessionDate:session,changePct:move(raw.returns?.["1"]),change3dPct:move(raw.returns?.["3"]),change5dPct:move(raw.returns?.["5"]),sourceUrl:source,sourceName:"Pareto · Massive completed close (unadjusted)",quoteAuthority:"PARETO",technicals:null});
+  if(validHistory){
+   const m=list(x.momentum).find(y=>y.frame==="D"&&y.status==="INDICATIVE"&&y.asOf===session&&finite(y.d)&&y.d>=0&&y.d<=100);
+   technicalRows.push({ticker:x.symbol,company:x.symbol,region:"US",currency:"USD",timeZone:"America/New_York",status:"SOURCE_DATED",asOf:session,price:x.price,changePct:move(x.returns?.["1"]),change3dPct:move(x.returns?.["3"]),change5dPct:move(x.returns?.["5"]),sourceUrl:technicalSource,sourceName:"Pareto · Twelve Data completed history (indicative)",emaScan:x.scan,sessionFreshness:"SNAPSHOT_SESSION_ONLY",oscillator:m?{ticker:x.symbol,value:m.d,frame:"1D",asOf:session,source:"Pareto · Twelve Data"}:null});
+  }
+ }
+ return {revision:row.revision,session,generatedAt:s.generatedAt,rows,technicalRows,tracked:[...keys],coverage:{prices:rows.length,technicals:technicalRows.length,total:keys.size}};
+}
+export async function loadParetoMarket(db,ownerId,now=new Date()){
+ if(!db||typeof ownerId!=="string"||!ownerId)return null;
+ try{const {data,error}=await db.from("pareto_dashboard_snapshot").select("revision,snapshot,committed_at").eq("singleton",true).eq("owner_id",ownerId).maybeSingle();return error?null:projectParetoMarket(data,now);}catch{return null;}
+}
+export function mergeParetoPrices(feed,market){
+ if(!market)return feed;
+ const map=new Map(list(feed?.rows).map(r=>[r.ticker,r]));
+ for(const r of market.rows){
+  const old=map.get(r.ticker);
+  // Exact ticker and currency only; preserve independently dated newer
+  // fallback prices rather than presenting a stale canonical mark as current.
+  if(old?.currency&&old.currency!==r.currency||old?.status==="CLOSED"&&day(old.sessionDate)&&old.sessionDate>r.sessionDate)continue;
+  map.set(r.ticker,{...r,name:old?.name||r.ticker});
+ }
+ const rows=[...map.values()],generatedAt=Date.parse(feed?.generatedAt)>Date.parse(market.generatedAt)?feed.generatedAt:market.generatedAt;
+ return {...feed,contractVersion:"power-stack-public-prices/1",generatedAt,rows,coverage:{tracked:rows.length,fresh:rows.filter(r=>r.status==="CLOSED").length},sourceMode:"PARETO_FIRST_OWNER",paretoRevision:market.revision,paretoSession:market.session};
+}
+export const isParetoCloseSource=value=>value===source;
+
+export function paretoTechnicalCoverage(market){
+ if(!market)return null;
+ const known=new Map(market.technicalRows.map(r=>[r.ticker,r]));
+ const rows=market.tracked.map(t=>known.get(t)??{ticker:t,company:t,region:"US",currency:"USD",status:"MONITORED_UNAVAILABLE",price:null,emaScan:null});
+ return {source:"Pareto",generatedAt:market.generatedAt,rows,coverage:{tracked:rows.length,sourceDated:known.size,unavailable:rows.length-known.size}};
+}

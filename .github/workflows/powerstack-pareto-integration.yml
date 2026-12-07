@@ -1,0 +1,21 @@
+name: PowerStack Pareto integration
+on:
+  pull_request:
+    paths: ['power-stack/pareto-market.mjs','power-stack/pareto-home.mjs','power-stack/owner-portfolio-table.mjs','power-stack/auth-gate.mjs','power-stack/owner-decision-desk.mjs','power-stack/owner-investment-intelligence.mjs','power-stack/owner-bluebelly-stocks.mjs','power-stack/ema-trade-brief.mjs','power-stack/scripts/test-pareto-market.mjs','.github/workflows/powerstack-pareto-integration.yml']
+  push:
+    branches: [main]
+    paths: ['power-stack/pareto-market.mjs','power-stack/pareto-home.mjs','power-stack/owner-portfolio-table.mjs','power-stack/auth-gate.mjs','power-stack/owner-decision-desk.mjs','power-stack/owner-investment-intelligence.mjs','power-stack/owner-bluebelly-stocks.mjs','power-stack/ema-trade-brief.mjs','power-stack/scripts/test-pareto-market.mjs','.github/workflows/powerstack-pareto-integration.yml']
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test power-stack/scripts/test-pareto-market.mjs power-stack/scripts/test-pareto-overview.mjs power-stack/scripts/test-market-views.mjs power-stack/scripts/test-ema-trade-brief.mjs power-stack/scripts/test-investment-intelligence.mjs power-stack/scripts/test-radar-workspace.mjs

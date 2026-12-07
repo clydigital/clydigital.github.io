@@ -90,7 +90,7 @@ function observedConditions(root,p,options={}){
  if(!entries.length)return;
  const n=section(root,"Current conditions · dated research","Observations first; prior analyst views are optional. No mandatory EMA or framework pass. This edition is not a live quote; shared market feeds update independently.");
  n.id="ps-conditions-first";
- if(typeof window!=="undefined"&&!options.localCopy){const live=el("div");n.append(live);void initOpenTradeBrief(live).catch(()=>{live.textContent="Shared market conditions unavailable; dated research remains below."});}
+ if(typeof window!=="undefined"&&!options.localCopy){const live=el("div");n.append(live);void initOpenTradeBrief(live,options.marketLoader||(()=>Promise.resolve(null))).catch(()=>{live.textContent="Shared market conditions unavailable; dated research remains below."});}
  const number=(v,d=2)=>Number.isFinite(v)?v.toLocaleString("en-GB",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
  const pct=(v,suffix="%")=>Number.isFinite(v)?(v>0?"+":"")+number(v)+suffix:"—";
  const money=(v,c)=>Number.isFinite(v)?(str(c)||"")+" "+number(v,Math.abs(v)<10?3:2):"—";

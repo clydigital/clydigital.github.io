@@ -1,3 +1,4 @@
+import {loadParetoMarket,mergeParetoPrices} from "./pareto-market.mjs";
 import {renderFrameworkAppendix,renderEntryComparison} from "./owner-framework-view.mjs";
 import {CONTRACT,validateTicket,compareDecision,latestByCase,lane,caseKey,fingerprint,localDate} from "./owner-decision-core.mjs";
 import {decisionReviewStats,portfolioReconciliationStatus} from "./owner-decision-performance.mjs";
@@ -430,7 +431,7 @@ export async function initDecisionDesk(db,main,user,{deferInitial=false,edition=
    db.from("power_stack_portfolio_entries").select("entry_id",{count:"exact",head:true}).eq("owner_user_id",user.id),
    db.from("power_stack_idea_tracker").select("ticker,name,idea_type,peg,peg_as_of,peg_basis,peg_source_url,macro_state,macro_as_of,macro_reason,macro_source_url,watch_low,watch_high,currency,note,updated_at")
     .eq("owner_user_id",user.id).order("updated_at",{ascending:false}).limit(100),
-   loadPriceFeed(fetch,edition),
+   Promise.all([loadPriceFeed(fetch,edition),loadParetoMarket(db,user.id)]).then(([fallback,market])=>mergeParetoPrices(fallback,market)),
    db.from("power_stack_private_pages").select("page_key,updated_at")
     .eq("owner_user_id",user.id).in("page_key",["index","research","sectors","portfolio","decisions"])
   ]);
