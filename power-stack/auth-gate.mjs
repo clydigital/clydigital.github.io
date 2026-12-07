@@ -230,7 +230,7 @@ async function load(styleReady){
   try{
    const edition=await editionPromise;
    const {mountInvestmentIntelligence}=await import("./owner-investment-intelligence.mjs?v=20261202-simple1");
-   if(authorised&&ownerId===user.id){mountInvestmentIntelligence(PAGE,content,edition);if(PAGE==="index"&&edition){const {offerLocalCopy}=await import("./local-research-desk.mjs?v=20261202-simple1");offerLocalCopy(content,edition);}}
+   if(authorised&&ownerId===user.id){mountInvestmentIntelligence(PAGE,content,edition,{marketLoader:async()=>{if(!authorised||ownerId!==user.id)return null;const {loadParetoMarket,paretoTechnicalCoverage}=await import("./pareto-market.mjs");const market=await loadParetoMarket(db,user.id);return authorised&&ownerId===user.id?paretoTechnicalCoverage(market):null;}});if(PAGE==="index"&&edition){const {offerLocalCopy}=await import("./local-research-desk.mjs?v=20261202-simple1");offerLocalCopy(content,edition);}}
   }catch(error){console.error("Investment intelligence edition unavailable",error);}
  }
  if(["sectors","research","decisions","ideas","portfolio","archive"].includes(PAGE)){
@@ -339,7 +339,7 @@ async function openDesk(){
 }
 const isParetoHash=!location.hash||/^#pp-(decisions|watchlist|categories|portfolio|research)$/.test(location.hash);
 if(PAGE==="index"&&publicOverview&&isParetoHash&&!new URLSearchParams(location.search).has("legacy")){
- try{const {mountParetoHome}=await import("./pareto-home.mjs?v=20261207-close3d1");
+ try{const {mountParetoHome}=await import("./pareto-home.mjs?v=20261207-pareto1");
  await mountParetoHome({url:SUPABASE_URL,key:SUPABASE_PUBLISHABLE_KEY,explicitUnlock});}catch(error){$("pp-loading")?.remove();await openDesk();console.error("Minimal desk unavailable",error);}
 }else if(PAGE==="index"&&publicOverview&&!explicitUnlock){
  if(wantsOwner){await init();}else await openDesk();
