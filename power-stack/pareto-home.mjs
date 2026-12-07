@@ -12,6 +12,17 @@ const levels=x=>list(x).filter(v=>finite(v)&&v>0).slice(0,12);
 const fmt=x=>finite(x)?x.toLocaleString("en-US",{maximumFractionDigits:3}):"—";
 const localDate=x=>validDate(x)?new Date(x).toLocaleString("en-GB",{timeZone:"Asia/Kuala_Lumpur",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" MYT":"Date unavailable";
 export function stochBarColor(value){return !finite(value)?"#e2e6e1":value>=80?"#f4c7c9":value<=20?"#c6e8ce":"#e2e6e1";}
+export function threeDayHistory(quote,points){
+ if(!quote||!finite(quote.price)||!quote.asOf)return null;
+ const map=new Map();for(const x of list(points))if(x&&x.currency===quote.currency&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&validDate(x.date)&&x.date<=quote.asOf&&finite(x.close)&&x.close>0)map.set(x.date,x.close);
+ map.set(quote.asOf,quote.price);
+ const a=[...map].sort((x,y)=>x[0].localeCompare(y[0])).slice(-4).map(([date,close])=>({date,close,currency:quote.currency}));
+ // Do not present a multi-week gap as three sessions. Weekend gaps are allowed.
+ if(a.length!==4||Date.parse(a[3].date)-Date.parse(a[0].date)>7*86400000||a.slice(1).some((x,i)=>Date.parse(x.date)-Date.parse(a[i].date)>4*86400000))return null;
+ const expected=quote.change3dPct,change=100*(a[3].close/a[0].close-1);
+ if(finite(expected)&&Math.abs(change-expected)>0.1)return null;
+ return {points:a,change,low:Math.min(...a.map(x=>x.close)),high:Math.max(...a.map(x=>x.close))};
+}
 export function projectEdition(p,tracker=[],snapshot=null,tape=null,observations=[]){
  if(!p||p.contract!=="ps-investment-intelligence/1"||!validDate(p.asOf))return null;
  const decisions=list(p.decisionWatch).filter(x=>x&&validTicker(x.ticker)&&["BUY","SELL","CONSIDER"].includes(x.group)).map(x=>({ticker:x.ticker,group:x.group,condition:clean(x.condition,220),summary:clean(x.summary,600),watch:clean(x.watch,200),asOf:clean(x.asOf,50)}));
@@ -43,6 +54,11 @@ export function projectEdition(p,tracker=[],snapshot=null,tape=null,observations
  for(const x of list(p.latestQuoteReview?.rows)){const q=x?.regular;if(q?.status==="SOURCE_DATED")applyQuote(x.ticker,{...q,currency:x.currency});}
  for(const x of list(tape?.rows))if(x?.status==="CLOSED")applyQuote(x.ticker,{status:"SOURCE_DATED",price:x.close,currency:x.currency,asOf:x.sessionDate,source:x.sourceName,changePct:x.changePct,change3dPct:x.change3dPct,change5dPct:x.change5dPct});
  for(const x of list(observations))if(x?.timestamp_basis==="source_observation")applyQuote(x.ticker,{status:"SOURCE_DATED",price:Number(x.price),currency:x.currency,asOf:x.observed_on,source:x.source_name});
+ const histories=new Map();function push(t,x){if(!byTicker.has(t))return;const a=histories.get(t)||[];a.push(x);histories.set(t,a);}
+ for(const x of list(p.watchlist))for(const y of list(x.closeHistory?.points))push(x.ticker,y);
+ for(const x of list(tape?.rows))if(x.status==="CLOSED")for(const y of list(x.closeHistory))push(x.ticker,{...y,currency:x.currency});
+ for(const x of list(observations))if(x.timestamp_basis==="source_observation")push(x.ticker,{date:x.observed_on,close:Number(x.price),currency:x.currency});
+ for(const [ticker,x] of byTicker)byTicker.set(ticker,{...x,closeHistory:threeDayHistory(x.quote,histories.get(ticker))});
  const priority=new Map(decisions.map((d,i)=>[d.ticker,i]));
  const watchlist=[...byTicker.values()].sort((a,b)=>(priority.get(a.ticker)??999)-(priority.get(b.ticker)??999)||a.ticker.localeCompare(b.ticker));
  const evidence=rows=>list(rows).filter(x=>x&&typeof x==="object").slice(0,40).map(x=>({claim:clean(x.claim,500),asOf:clean(x.asOf,50),side:clean(x.side,140),url:clean(x.url,800)}));
@@ -126,13 +142,25 @@ function chartDetails(parent,c){
  for(const [label,k] of [["Why","why"],["Confirm","trigger"],["Risk","risk"]])if(c[k]){const p=add(d,"p");add(p,"strong",label+" · ");p.append(document.createTextNode(c[k]));}
  add(d,"small",[c.asOf,c.source].filter(Boolean).join(" · "));
 }
+function closeStrip(parent,x){
+ const h=x?.closeHistory, q=x?.quote;if(!q)return;
+ const box=add(parent,"div",undefined,"pp-detail");add(box,"small","3-session price change · ending "+q.asOf);
+ if(!h){if(finite(q.change3dPct))add(box,"strong",(q.change3dPct>=0?"+":"")+q.change3dPct.toFixed(2)+"% · full close history unavailable");else add(box,"small","3-session history unavailable");return;}
+ const color=h.change>=0?"#36754f":"#a85750",svg=svgNode("svg",{viewBox:"0 0 230 76",width:"100%",height:"76",role:"img","aria-label":h.points.map(p=>p.date+" "+cash(q,p.close)).join(", ")});
+ const span=h.high-h.low||Math.max(h.high*.01,.0001),y=v=>12+36*(h.high-v)/span;
+ const pts=h.points.map((p,i)=>[14+67*i,y(p.close)]);
+ svg.append(svgNode("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:color,"stroke-width":2}));
+ h.points.forEach((p,i)=>{const [xx,yy]=pts[i];svg.append(svgNode("circle",{cx:xx,cy:yy,r:i===3?4:2.7,fill:color}));const t=svgNode("text",{x:xx,y:64,"text-anchor":"middle","font-size":10,fill:"currentColor"});t.textContent=p.date.slice(5);svg.append(t);});box.append(svg);
+ add(box,"strong",(h.change>=0?"+":"")+h.change.toFixed(2)+"% · "+cash(q,h.points[0].close)+" → "+cash(q,q.price));
+ add(box,"small","Closing range "+cash(q,h.low)+" – "+cash(q,h.high));
+}
 export function renderDesk(host,p,mode){
  host.replaceChildren();window.onhashchange=null;
  if(!p){add(host,"h1","Your investment desk");add(host,"p","No saved research edition. Open the latest private research, or view public market data in Bluebelly.");return;}
  const header=add(host,"header",undefined,"pp-heading");add(header,"p","POWER STACK / DECISION DESK","pp-kicker");add(header,"h1","What to do next.");
  add(header,"p",(mode==="owner"?"Latest owner edition":"Saved browser copy · not automatically refreshed")+" · "+localDate(p.asOf),"pp-muted");
  const d=add(host,"section",undefined,"pp-panel");d.id="pp-decisions";add(d,"h2","Buy / Sell / Consider");
- const charts=new Map(p.manualChartWatch.map(x=>[x.ticker,x]));const quotes=new Map(p.watchlist.filter(x=>x.quote).map(x=>[x.ticker,x.quote]));const osc=new Map(list(p.oscillators).map(x=>[x.ticker,x]));
+ const charts=new Map(p.manualChartWatch.map(x=>[x.ticker,x]));const quotes=new Map(p.watchlist.filter(x=>x.quote).map(x=>[x.ticker,x.quote]));const historyRows=new Map(p.watchlist.map(x=>[x.ticker,x]));const osc=new Map(list(p.oscillators).map(x=>[x.ticker,x]));
  const filters=add(d,"div",undefined,"pp-board-filters");
  const grid=add(d,"div",undefined,"pp-board pp-card-grid");
  const groups=[["ALL","All"],["BUY","Buy"],["SELL","Sell"],["CONSIDER","Consider"]];
@@ -150,6 +178,7 @@ export function renderDesk(host,p,mode){
    const c=charts.get(x.ticker),q=quotes.get(x.ticker),head=add(item,"div",undefined,"pp-stock-head");
    add(head,"h4",x.ticker);add(head,"span",x.group==="BUY"?"Buy candidate":x.group==="SELL"?"Sell review":"Consider","pp-stock-state");
    if(q){add(item,"strong",cash(q,q.price),"pp-quote-value");add(item,"small","Last close · "+q.asOf+(q.source?" · "+q.source:""),"pp-muted");}else add(item,"small","Last close unavailable","pp-muted");
+   closeStrip(item,historyRows.get(x.ticker));
    if(x.condition)add(item,"p",x.condition,"pp-condition");
    const plotted=closeAnchoredChart(c,q);
    if(plotted&&compactLevels(plotted).length)chartMap(item,plotted,osc.get(x.ticker));else stochGauge(item,osc.get(x.ticker));
@@ -187,7 +216,7 @@ export function renderDesk(host,p,mode){
   if(sf.value==="ticker")found=found.slice().sort((a,b)=>a.ticker.localeCompare(b.ticker));else if(["up","down"].includes(sf.value)){const sign=sf.value==="up"?-1:1;found=found.slice().sort((a,b)=>{const av=a.quote?.changePct,bv=b.quote?.changePct;return finite(av)&&finite(bv)?sign*(av-bv):finite(av)?-1:finite(bv)?1:0;});}
   const shown=found.slice(0,limit);rows.replaceChildren();
   for(const x of shown){const decision=decisions.get(x.ticker),c=charts.get(x.ticker),card=add(rows,"article",undefined,"pp-stock-card pp-watch-card");card.dataset.group=decision?.group||"OTHER";const head=add(card,"div",undefined,"pp-stock-head");add(head,"h4",x.ticker);add(head,"span",decision?.group||"Research","pp-stock-state");add(card,"p",x.name,"pp-stock-name");add(card,"small",[category(x),x.region].filter(Boolean).join(" · "));
-   if(x.quote){add(card,"strong",x.quote.currency+" "+fmt(x.quote.price),"pp-quote-value");add(card,"small","Last close · "+x.quote.asOf+(x.quote.source?" · "+x.quote.source:""));returnBars(card,x.quote);}else add(card,"small","Last close unavailable");
+   if(x.quote){add(card,"strong",x.quote.currency+" "+fmt(x.quote.price),"pp-quote-value");add(card,"small","Last close · "+x.quote.asOf+(x.quote.source?" · "+x.quote.source:""));returnBars(card,x.quote);closeStrip(card,x);}else add(card,"small","Last close unavailable");
    if(decision?.watch||x.action)add(card,"p",decision?.watch||x.action,"pp-quick-levels");const detail=add(card,"details",undefined,"pp-detail pp-stock-details");add(detail,"summary","Research & levels");const plotted=closeAnchoredChart(c,x.quote);if(plotted&&compactLevels(plotted).length){chartMap(detail,plotted,osc.get(x.ticker));chartDetails(detail,c);}else stochGauge(detail,osc.get(x.ticker));field(detail,"Thesis",x.why);field(detail,"Entry",x.entry);field(detail,"Valuation",x.valuation);field(detail,"Risk",x.risk);if(x.researchDate)add(detail,"small","Research date: "+x.researchDate);}
   if(!shown.length)add(rows,"p","No matching securities.","pp-muted");count.textContent=shown.length+" / "+found.length+" matching";more.hidden=found.length<=limit;}
  for(const control of [search,cf,af,sf])control.addEventListener(control===search?"input":"change",()=>{limit=12;paint();});paint();
