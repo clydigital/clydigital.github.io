@@ -1,6 +1,6 @@
 {
   "contractVersion": "power-stack-public-prices/1",
-  "generatedAt": "2026-12-05T03:47:38.343Z",
+  "generatedAt": "2026-12-07T06:58:03.721Z",
   "isDelayed": true,
   "description": "Completed sessions, delayed price changes and optional daily technical observations. Independent of Bluebelly and personal positions; not executable quotes.",
   "technicalContract": "power-stack-daily-technicals/1",
@@ -23,13 +23,31 @@
       "changePct": -3.495,
       "change3dPct": -3.235,
       "change5dPct": 0.279,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 1.855
+        },
+        {
+          "date": "2026-12-02",
+          "close": 1.82
+        },
+        {
+          "date": "2026-12-03",
+          "close": 1.86
+        },
+        {
+          "date": "2026-12-04",
+          "close": 1.795
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
         "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 493,
+        "lookbackSessions": 490,
         "emaBands": {
           "20": {
             "basis": 1.88,
@@ -84,13 +102,31 @@
       "changePct": -0.74,
       "change3dPct": -3.175,
       "change5dPct": 2.131,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 3.465
+        },
+        {
+          "date": "2026-12-02",
+          "close": 3.41
+        },
+        {
+          "date": "2026-12-03",
+          "close": 3.38
+        },
+        {
+          "date": "2026-12-04",
+          "close": 3.355
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
         "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 493,
+        "lookbackSessions": 490,
         "emaBands": {
           "20": {
             "basis": 3.378,
@@ -114,9 +150,9 @@
             "state": "ABOVE_UPPER"
           },
           "200": {
-            "basis": 3.137,
-            "lower": 3.073,
-            "upper": 3.201,
+            "basis": 3.138,
+            "lower": 3.074,
+            "upper": 3.202,
             "sdMultiplier": 0.25,
             "state": "ABOVE_UPPER"
           }
@@ -139,57 +175,75 @@
       "providerSymbol": "3191.HK",
       "currency": "HKD",
       "status": "CLOSED",
-      "sessionDate": "2026-12-03",
-      "close": 69.8,
-      "previousClose": 71.4,
-      "changePct": -2.241,
-      "change3dPct": -2.241,
-      "change5dPct": 19.726,
+      "sessionDate": "2026-12-04",
+      "close": 68.3,
+      "previousClose": 69.8,
+      "changePct": -2.149,
+      "change3dPct": -3.449,
+      "change5dPct": 2.246,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 70.74
+        },
+        {
+          "date": "2026-12-02",
+          "close": 71.4
+        },
+        {
+          "date": "2026-12-03",
+          "close": 69.8
+        },
+        {
+          "date": "2026-12-04",
+          "close": 68.3
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 492,
+        "lookbackSessions": 490,
         "emaBands": {
           "20": {
-            "basis": 66.02,
-            "lower": 62.327,
-            "upper": 69.713,
+            "basis": 66.237,
+            "lower": 62.469,
+            "upper": 70.005,
             "sdMultiplier": 1,
-            "state": "ABOVE_UPPER"
+            "state": "INSIDE"
           },
           "50": {
-            "basis": 69.314,
-            "lower": 62.222,
-            "upper": 76.406,
+            "basis": 69.275,
+            "lower": 62.642,
+            "upper": 75.907,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 74.163,
-            "lower": 68.398,
-            "upper": 79.928,
+            "basis": 74.047,
+            "lower": 68.472,
+            "upper": 79.623,
             "sdMultiplier": 0.5,
-            "state": "INSIDE"
+            "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 73.778,
-            "lower": 69.697,
-            "upper": 77.859,
+            "basis": 73.722,
+            "lower": 69.653,
+            "upper": 77.791,
             "sdMultiplier": 0.25,
-            "state": "INSIDE"
+            "state": "BELOW_LOWER"
           }
         },
-        "band20Event": "NONE",
+        "band20Event": "REJECTED_UPPER_BAND",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsiD": 96.32,
+        "stochRsiD": 92.13,
         "stochRsiDMethod": "14,14,3,3 SMA D",
-        "stochRsi14": 85.3,
-        "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 56.5,
-        "volumeToPrior20": 0.19
+        "stochRsi14": 73.3,
+        "stochRsiZone": "NEUTRAL",
+        "rsi14": 53.5,
+        "volumeToPrior20": 0.7
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/3191.HK?interval=1d&range=2y&includePrePost=false",
@@ -206,6 +260,24 @@
       "changePct": -8.042,
       "change3dPct": -10.696,
       "change5dPct": -11.967,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 589
+        },
+        {
+          "date": "2026-12-02",
+          "close": 588.5
+        },
+        {
+          "date": "2026-12-03",
+          "close": 572
+        },
+        {
+          "date": "2026-12-04",
+          "close": 526
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "UNAVAILABLE",
@@ -246,6 +318,24 @@
       "changePct": -5.853,
       "change3dPct": -3.518,
       "change5dPct": 9.061,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 173.4
+        },
+        {
+          "date": "2026-12-02",
+          "close": 176.6
+        },
+        {
+          "date": "2026-12-03",
+          "close": 177.7
+        },
+        {
+          "date": "2026-12-04",
+          "close": 167.3
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "UNAVAILABLE",
@@ -272,6 +362,24 @@
       "changePct": 0.512,
       "change3dPct": 0.076,
       "change5dPct": 6.418,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 39.27
+        },
+        {
+          "date": "2026-12-02",
+          "close": 39.45
+        },
+        {
+          "date": "2026-12-03",
+          "close": 39.1
+        },
+        {
+          "date": "2026-12-04",
+          "close": 39.3
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "UNAVAILABLE",
@@ -295,13 +403,31 @@
       "changePct": -2.842,
       "change3dPct": -4.121,
       "change5dPct": -5.153,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 87.35
+        },
+        {
+          "date": "2026-12-02",
+          "close": 86.7
+        },
+        {
+          "date": "2026-12-03",
+          "close": 86.2
+        },
+        {
+          "date": "2026-12-04",
+          "close": 83.75
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
         "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 493,
+        "lookbackSessions": 490,
         "emaBands": {
           "20": {
             "basis": 88.646,
@@ -325,9 +451,9 @@
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 112.806,
-            "lower": 108.747,
-            "upper": 116.866,
+            "basis": 112.828,
+            "lower": 108.768,
+            "upper": 116.888,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
@@ -356,6 +482,24 @@
       "changePct": -0.283,
       "change3dPct": -1.515,
       "change5dPct": -3.534,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 351.19
+        },
+        {
+          "date": "2026-12-02",
+          "close": 350.95
+        },
+        {
+          "date": "2026-12-03",
+          "close": 346.85
+        },
+        {
+          "date": "2026-12-04",
+          "close": 345.87
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -417,6 +561,24 @@
       "changePct": 0.363,
       "change3dPct": -2.035,
       "change5dPct": -6.896,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 223.14
+        },
+        {
+          "date": "2026-12-02",
+          "close": 222.81
+        },
+        {
+          "date": "2026-12-03",
+          "close": 217.81
+        },
+        {
+          "date": "2026-12-04",
+          "close": 218.6
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -472,57 +634,75 @@
       "providerSymbol": "ADYEN.AS",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-12-03",
-      "close": 839.4,
-      "previousClose": 864.3,
-      "changePct": -2.881,
-      "change3dPct": -2.339,
-      "change5dPct": -3.339,
+      "sessionDate": "2026-12-04",
+      "close": 843.8,
+      "previousClose": 839.4,
+      "changePct": 0.524,
+      "change3dPct": -1.079,
+      "change5dPct": -4.396,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 853
+        },
+        {
+          "date": "2026-12-02",
+          "close": 864.3
+        },
+        {
+          "date": "2026-12-03",
+          "close": 839.4
+        },
+        {
+          "date": "2026-12-04",
+          "close": 843.8
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 510,
+        "lookbackSessions": 511,
         "emaBands": {
           "20": {
-            "basis": 854.958,
-            "lower": 828.641,
-            "upper": 881.275,
+            "basis": 853.895,
+            "lower": 829.942,
+            "upper": 877.848,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 875.379,
-            "lower": 834.594,
-            "upper": 916.163,
+            "basis": 874.14,
+            "lower": 833.129,
+            "upper": 915.152,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 899.307,
-            "lower": 860.206,
-            "upper": 938.409,
+            "basis": 898.208,
+            "lower": 859.157,
+            "upper": 937.259,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 964.9,
-            "lower": 948.183,
-            "upper": 981.616,
+            "basis": 963.695,
+            "lower": 946.948,
+            "upper": 980.442,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsiD": 76.48,
+        "stochRsiD": 71.58,
         "stochRsiDMethod": "14,14,3,3 SMA D",
-        "stochRsi14": 58.2,
+        "stochRsi14": 63,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 45.4,
-        "volumeToPrior20": 1.23
+        "rsi14": 46.5,
+        "volumeToPrior20": 0.73
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/ADYEN.AS?interval=1d&range=2y&includePrePost=false",
@@ -539,6 +719,24 @@
       "changePct": 2.193,
       "change3dPct": 7.724,
       "change5dPct": 5.43,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 169.61
+        },
+        {
+          "date": "2026-12-02",
+          "close": 174.39
+        },
+        {
+          "date": "2026-12-03",
+          "close": 178.79
+        },
+        {
+          "date": "2026-12-04",
+          "close": 182.71
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -594,57 +792,75 @@
       "providerSymbol": "AIR.PA",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-12-03",
-      "close": 202.85,
-      "previousClose": 202.6,
-      "changePct": 0.123,
-      "change3dPct": 4.81,
-      "change5dPct": 4.648,
+      "sessionDate": "2026-12-04",
+      "close": 200.85,
+      "previousClose": 202.85,
+      "changePct": -0.986,
+      "change3dPct": 5.477,
+      "change5dPct": 2.621,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 190.42
+        },
+        {
+          "date": "2026-12-02",
+          "close": 202.6
+        },
+        {
+          "date": "2026-12-03",
+          "close": 202.85
+        },
+        {
+          "date": "2026-12-04",
+          "close": 200.85
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 510,
+        "lookbackSessions": 511,
         "emaBands": {
           "20": {
-            "basis": 197.255,
-            "lower": 190.834,
-            "upper": 203.676,
+            "basis": 197.597,
+            "lower": 191.203,
+            "upper": 203.992,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 196.88,
-            "lower": 190.771,
-            "upper": 202.989,
+            "basis": 197.036,
+            "lower": 190.886,
+            "upper": 203.185,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 195.835,
-            "lower": 191.902,
-            "upper": 199.767,
+            "basis": 195.934,
+            "lower": 192.008,
+            "upper": 199.86,
             "sdMultiplier": 0.5,
             "state": "ABOVE_UPPER"
           },
           "200": {
-            "basis": 192.981,
-            "lower": 189.385,
-            "upper": 196.578,
+            "basis": 193.06,
+            "lower": 189.458,
+            "upper": 196.661,
             "sdMultiplier": 0.25,
             "state": "ABOVE_UPPER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsiD": 41.5,
+        "stochRsiD": 62.72,
         "stochRsiDMethod": "14,14,3,3 SMA D",
-        "stochRsi14": 96.6,
+        "stochRsi14": 85.8,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 56.2,
-        "volumeToPrior20": 0.74
+        "rsi14": 53.9,
+        "volumeToPrior20": 0.75
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/AIR.PA?interval=1d&range=2y&includePrePost=false",
@@ -661,6 +877,24 @@
       "changePct": -8.011,
       "change3dPct": -2.709,
       "change5dPct": 6.266,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 463.7
+        },
+        {
+          "date": "2026-12-02",
+          "close": 457.75
+        },
+        {
+          "date": "2026-12-03",
+          "close": 490.43
+        },
+        {
+          "date": "2026-12-04",
+          "close": 451.14
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -722,6 +956,24 @@
       "changePct": -1.646,
       "change3dPct": -3.033,
       "change5dPct": 0.157,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 262.48
+        },
+        {
+          "date": "2026-12-02",
+          "close": 262.47
+        },
+        {
+          "date": "2026-12-03",
+          "close": 258.78
+        },
+        {
+          "date": "2026-12-04",
+          "close": 254.52
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -783,6 +1035,24 @@
       "changePct": -3.512,
       "change3dPct": -2.466,
       "change5dPct": 3.583,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 73.81
+        },
+        {
+          "date": "2026-12-02",
+          "close": 74.79
+        },
+        {
+          "date": "2026-12-03",
+          "close": 74.61
+        },
+        {
+          "date": "2026-12-04",
+          "close": 71.99
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -838,57 +1108,75 @@
       "providerSymbol": "ASML.AS",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-12-03",
-      "close": 1263.8,
-      "previousClose": 1207.6,
-      "changePct": 4.654,
-      "change3dPct": 3.421,
-      "change5dPct": 8.184,
+      "sessionDate": "2026-12-04",
+      "close": 1235,
+      "previousClose": 1263.8,
+      "changePct": -2.279,
+      "change3dPct": 1.546,
+      "change5dPct": 3.088,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 1216.2
+        },
+        {
+          "date": "2026-12-02",
+          "close": 1207.6
+        },
+        {
+          "date": "2026-12-03",
+          "close": 1263.8
+        },
+        {
+          "date": "2026-12-04",
+          "close": 1235
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 510,
+        "lookbackSessions": 511,
         "emaBands": {
           "20": {
-            "basis": 1264.181,
-            "lower": 1190.477,
-            "upper": 1337.885,
+            "basis": 1261.402,
+            "lower": 1187.634,
+            "upper": 1335.17,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 1353.039,
-            "lower": 1204.599,
-            "upper": 1501.478,
+            "basis": 1348.41,
+            "lower": 1198.949,
+            "upper": 1497.871,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 1397.566,
-            "lower": 1337.279,
-            "upper": 1457.853,
+            "basis": 1394.347,
+            "lower": 1333.295,
+            "upper": 1455.399,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 1347.755,
-            "lower": 1308.384,
-            "upper": 1387.126,
+            "basis": 1346.633,
+            "lower": 1307.228,
+            "upper": 1386.038,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsiD": 80.94,
+        "stochRsiD": 88.02,
         "stochRsiDMethod": "14,14,3,3 SMA D",
-        "stochRsi14": 100,
+        "stochRsi14": 84.5,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 47.5,
-        "volumeToPrior20": 0.84
+        "rsi14": 45.1,
+        "volumeToPrior20": 1.07
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/ASML.AS?interval=1d&range=2y&includePrePost=false",
@@ -905,6 +1193,24 @@
       "changePct": -7.818,
       "change3dPct": -7.219,
       "change5dPct": 1.55,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 341.86
+        },
+        {
+          "date": "2026-12-02",
+          "close": 340.36
+        },
+        {
+          "date": "2026-12-03",
+          "close": 344.08
+        },
+        {
+          "date": "2026-12-04",
+          "close": 317.18
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -966,6 +1272,24 @@
       "changePct": -1.749,
       "change3dPct": -1.259,
       "change5dPct": -0.427,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 92.17
+        },
+        {
+          "date": "2026-12-02",
+          "close": 92.74
+        },
+        {
+          "date": "2026-12-03",
+          "close": 92.63
+        },
+        {
+          "date": "2026-12-04",
+          "close": 91.01
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1027,6 +1351,24 @@
       "changePct": -1.012,
       "change3dPct": -1.232,
       "change5dPct": 3.033,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 49.52
+        },
+        {
+          "date": "2026-12-02",
+          "close": 49.2
+        },
+        {
+          "date": "2026-12-03",
+          "close": 49.41
+        },
+        {
+          "date": "2026-12-04",
+          "close": 48.91
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1082,16 +1424,34 @@
       "providerSymbol": null,
       "currency": "USD",
       "status": "CLOSED",
-      "sessionDate": "2026-12-04",
-      "close": 45979.2712,
-      "previousClose": 53662.0524,
-      "changePct": -14.317,
-      "change3dPct": -23.118,
-      "change5dPct": -22.552,
+      "sessionDate": "2026-12-06",
+      "close": 45781.4345,
+      "previousClose": 42902.0962,
+      "changePct": 6.711,
+      "change3dPct": -14.686,
+      "change5dPct": -23.449,
+      "closeHistory": [
+        {
+          "date": "2026-12-03",
+          "close": 53662.0524
+        },
+        {
+          "date": "2026-12-04",
+          "close": 45979.2712
+        },
+        {
+          "date": "2026-12-05",
+          "close": 42902.0962
+        },
+        {
+          "date": "2026-12-06",
+          "close": 45781.4345
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "UNAVAILABLE",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-06",
         "timeframe": "1D",
         "reason": "NEED_250_COMPLETED_SESSIONS",
         "indicatorBasis": "Completed daily unadjusted OHLC; not 4H, intraday, broker or split-adjusted"
@@ -1112,6 +1472,24 @@
       "changePct": -0.712,
       "change3dPct": 6.451,
       "change5dPct": 12.405,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 123.09
+        },
+        {
+          "date": "2026-12-02",
+          "close": 126.69
+        },
+        {
+          "date": "2026-12-03",
+          "close": 131.97
+        },
+        {
+          "date": "2026-12-04",
+          "close": 131.03
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1173,6 +1551,24 @@
       "changePct": -2.968,
       "change3dPct": -0.721,
       "change5dPct": 3.252,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 66.53
+        },
+        {
+          "date": "2026-12-02",
+          "close": 67.22
+        },
+        {
+          "date": "2026-12-03",
+          "close": 68.07
+        },
+        {
+          "date": "2026-12-04",
+          "close": 66.05
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1234,6 +1630,24 @@
       "changePct": -5.863,
       "change3dPct": -2.123,
       "change5dPct": 4.179,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 253.43
+        },
+        {
+          "date": "2026-12-02",
+          "close": 261.14
+        },
+        {
+          "date": "2026-12-03",
+          "close": 263.5
+        },
+        {
+          "date": "2026-12-04",
+          "close": 248.05
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1295,6 +1709,24 @@
       "changePct": 0.058,
       "change3dPct": -0.116,
       "change5dPct": 0.678,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 120.45
+        },
+        {
+          "date": "2026-12-02",
+          "close": 121.36
+        },
+        {
+          "date": "2026-12-03",
+          "close": 120.24
+        },
+        {
+          "date": "2026-12-04",
+          "close": 120.31
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1356,6 +1788,24 @@
       "changePct": 1.709,
       "change3dPct": 2.37,
       "change5dPct": 0.625,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 267.48
+        },
+        {
+          "date": "2026-12-02",
+          "close": 269.59
+        },
+        {
+          "date": "2026-12-03",
+          "close": 269.22
+        },
+        {
+          "date": "2026-12-04",
+          "close": 273.82
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1417,6 +1867,24 @@
       "changePct": -6.223,
       "change3dPct": -16.671,
       "change5dPct": -14.686,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 109.59
+        },
+        {
+          "date": "2026-12-02",
+          "close": 108.1
+        },
+        {
+          "date": "2026-12-03",
+          "close": 97.38
+        },
+        {
+          "date": "2026-12-04",
+          "close": 91.32
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1478,6 +1946,24 @@
       "changePct": -9.952,
       "change3dPct": -12.622,
       "change5dPct": -11.525,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 117.02
+        },
+        {
+          "date": "2026-12-02",
+          "close": 113.02
+        },
+        {
+          "date": "2026-12-03",
+          "close": 113.55
+        },
+        {
+          "date": "2026-12-04",
+          "close": 102.25
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1539,6 +2025,24 @@
       "changePct": -1.449,
       "change3dPct": -7.332,
       "change5dPct": -9.071,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 194.49
+        },
+        {
+          "date": "2026-12-02",
+          "close": 192.37
+        },
+        {
+          "date": "2026-12-03",
+          "close": 182.88
+        },
+        {
+          "date": "2026-12-04",
+          "close": 180.23
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1600,6 +2104,24 @@
       "changePct": -1.587,
       "change3dPct": 14.74,
       "change5dPct": 23.071,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 232.97
+        },
+        {
+          "date": "2026-12-02",
+          "close": 239.25
+        },
+        {
+          "date": "2026-12-03",
+          "close": 271.62
+        },
+        {
+          "date": "2026-12-04",
+          "close": 267.31
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1661,6 +2183,24 @@
       "changePct": -12.23,
       "change3dPct": -6.055,
       "change5dPct": 8.584,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 51.03
+        },
+        {
+          "date": "2026-12-02",
+          "close": 52.11
+        },
+        {
+          "date": "2026-12-03",
+          "close": 54.62
+        },
+        {
+          "date": "2026-12-04",
+          "close": 47.94
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1722,6 +2262,24 @@
       "changePct": -1.448,
       "change3dPct": -1.09,
       "change5dPct": -1.09,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 8.26
+        },
+        {
+          "date": "2026-12-02",
+          "close": 8.16
+        },
+        {
+          "date": "2026-12-03",
+          "close": 8.29
+        },
+        {
+          "date": "2026-12-04",
+          "close": 8.17
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1783,6 +2341,24 @@
       "changePct": 0.867,
       "change3dPct": 6.235,
       "change5dPct": 4.164,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 81
+        },
+        {
+          "date": "2026-12-02",
+          "close": 84.2
+        },
+        {
+          "date": "2026-12-03",
+          "close": 85.31
+        },
+        {
+          "date": "2026-12-04",
+          "close": 86.05
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1844,6 +2420,24 @@
       "changePct": -0.009,
       "change3dPct": -0.609,
       "change5dPct": -0.066,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 213.61
+        },
+        {
+          "date": "2026-12-02",
+          "close": 215.67
+        },
+        {
+          "date": "2026-12-03",
+          "close": 212.33
+        },
+        {
+          "date": "2026-12-04",
+          "close": 212.31
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -1905,13 +2499,31 @@
       "changePct": -5.042,
       "change3dPct": 1.802,
       "change5dPct": 6.604,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 1.11
+        },
+        {
+          "date": "2026-12-02",
+          "close": 1.23
+        },
+        {
+          "date": "2026-12-03",
+          "close": 1.19
+        },
+        {
+          "date": "2026-12-04",
+          "close": 1.13
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
         "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 490,
+        "lookbackSessions": 487,
         "emaBands": {
           "20": {
             "basis": 1.152,
@@ -1966,6 +2578,24 @@
       "changePct": -5.585,
       "change3dPct": 0.612,
       "change5dPct": 12.055,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 353.01
+        },
+        {
+          "date": "2026-12-02",
+          "close": 357.15
+        },
+        {
+          "date": "2026-12-03",
+          "close": 376.18
+        },
+        {
+          "date": "2026-12-04",
+          "close": 355.17
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2027,6 +2657,24 @@
       "changePct": -0.815,
       "change3dPct": -0.314,
       "change5dPct": -0.008,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 509.16
+        },
+        {
+          "date": "2026-12-02",
+          "close": 512.61
+        },
+        {
+          "date": "2026-12-03",
+          "close": 511.73
+        },
+        {
+          "date": "2026-12-04",
+          "close": 507.56
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2088,6 +2736,24 @@
       "changePct": 1.244,
       "change3dPct": 1.296,
       "change5dPct": -0.678,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 57.87
+        },
+        {
+          "date": "2026-12-02",
+          "close": 57.76
+        },
+        {
+          "date": "2026-12-03",
+          "close": 57.9
+        },
+        {
+          "date": "2026-12-04",
+          "close": 58.62
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2149,6 +2815,24 @@
       "changePct": -3.716,
       "change3dPct": -2.442,
       "change5dPct": 5.173,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 351.36
+        },
+        {
+          "date": "2026-12-02",
+          "close": 352.11
+        },
+        {
+          "date": "2026-12-03",
+          "close": 356.01
+        },
+        {
+          "date": "2026-12-04",
+          "close": 342.78
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2210,6 +2894,24 @@
       "changePct": 0.067,
       "change3dPct": 5.473,
       "change5dPct": 0.29,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 170.65
+        },
+        {
+          "date": "2026-12-02",
+          "close": 176.45
+        },
+        {
+          "date": "2026-12-03",
+          "close": 179.87
+        },
+        {
+          "date": "2026-12-04",
+          "close": 179.99
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2271,6 +2973,24 @@
       "changePct": 0.446,
       "change3dPct": 3.129,
       "change5dPct": 6.48,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 52.42
+        },
+        {
+          "date": "2026-12-02",
+          "close": 53.09
+        },
+        {
+          "date": "2026-12-03",
+          "close": 53.82
+        },
+        {
+          "date": "2026-12-04",
+          "close": 54.06
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2332,6 +3052,24 @@
       "changePct": -7.687,
       "change3dPct": -8.542,
       "change5dPct": 6.034,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 80.89
+        },
+        {
+          "date": "2026-12-02",
+          "close": 79.05
+        },
+        {
+          "date": "2026-12-03",
+          "close": 80.14
+        },
+        {
+          "date": "2026-12-04",
+          "close": 73.98
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2393,6 +3131,24 @@
       "changePct": 2.208,
       "change3dPct": 6.04,
       "change5dPct": 4.648,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 78.14
+        },
+        {
+          "date": "2026-12-02",
+          "close": 79.58
+        },
+        {
+          "date": "2026-12-03",
+          "close": 81.07
+        },
+        {
+          "date": "2026-12-04",
+          "close": 82.86
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2454,6 +3210,24 @@
       "changePct": -6.682,
       "change3dPct": -2.186,
       "change5dPct": 6.781,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 802.72
+        },
+        {
+          "date": "2026-12-02",
+          "close": 819.28
+        },
+        {
+          "date": "2026-12-03",
+          "close": 841.39
+        },
+        {
+          "date": "2026-12-04",
+          "close": 785.17
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2515,6 +3289,24 @@
       "changePct": 1.193,
       "change3dPct": 4.927,
       "change5dPct": 3.741,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 330.62
+        },
+        {
+          "date": "2026-12-02",
+          "close": 335.41
+        },
+        {
+          "date": "2026-12-03",
+          "close": 342.82
+        },
+        {
+          "date": "2026-12-04",
+          "close": 346.91
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2576,6 +3368,24 @@
       "changePct": 1.189,
       "change3dPct": 4.875,
       "change5dPct": 3.756,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 71.39
+        },
+        {
+          "date": "2026-12-02",
+          "close": 72.43
+        },
+        {
+          "date": "2026-12-03",
+          "close": 73.99
+        },
+        {
+          "date": "2026-12-04",
+          "close": 74.87
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2637,6 +3447,24 @@
       "changePct": -2.167,
       "change3dPct": -4.864,
       "change5dPct": 3.793,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 299.98
+        },
+        {
+          "date": "2026-12-02",
+          "close": 291.63
+        },
+        {
+          "date": "2026-12-03",
+          "close": 291.71
+        },
+        {
+          "date": "2026-12-04",
+          "close": 285.39
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2698,6 +3526,24 @@
       "changePct": -1.413,
       "change3dPct": -2.105,
       "change5dPct": -2.787,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 2.85
+        },
+        {
+          "date": "2026-12-02",
+          "close": 2.86
+        },
+        {
+          "date": "2026-12-03",
+          "close": 2.83
+        },
+        {
+          "date": "2026-12-04",
+          "close": 2.79
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2759,13 +3605,31 @@
       "changePct": -3.825,
       "change3dPct": -2.222,
       "change5dPct": -4.348,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 1.8
+        },
+        {
+          "date": "2026-12-02",
+          "close": 1.85
+        },
+        {
+          "date": "2026-12-03",
+          "close": 1.83
+        },
+        {
+          "date": "2026-12-04",
+          "close": 1.76
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
         "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 490,
+        "lookbackSessions": 487,
         "emaBands": {
           "20": {
             "basis": 1.877,
@@ -2820,6 +3684,24 @@
       "changePct": 0.026,
       "change3dPct": 0.144,
       "change5dPct": -0.339,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 76.24
+        },
+        {
+          "date": "2026-12-02",
+          "close": 76.33
+        },
+        {
+          "date": "2026-12-03",
+          "close": 76.33
+        },
+        {
+          "date": "2026-12-04",
+          "close": 76.35
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2881,6 +3763,24 @@
       "changePct": 0.542,
       "change3dPct": 0.398,
       "change5dPct": -0.851,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 90.52
+        },
+        {
+          "date": "2026-12-02",
+          "close": 90.41
+        },
+        {
+          "date": "2026-12-03",
+          "close": 90.39
+        },
+        {
+          "date": "2026-12-04",
+          "close": 90.88
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -2936,57 +3836,75 @@
       "providerSymbol": "IFX.DE",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-12-03",
-      "close": 47.86,
-      "previousClose": 45.73,
-      "changePct": 4.658,
-      "change3dPct": 7.744,
-      "change5dPct": 12.997,
+      "sessionDate": "2026-12-04",
+      "close": 47.03,
+      "previousClose": 47.86,
+      "changePct": -1.734,
+      "change3dPct": 3.647,
+      "change5dPct": 8.14,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 45.375
+        },
+        {
+          "date": "2026-12-02",
+          "close": 45.73
+        },
+        {
+          "date": "2026-12-03",
+          "close": 47.86
+        },
+        {
+          "date": "2026-12-04",
+          "close": 47.03
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 506,
+        "lookbackSessions": 507,
         "emaBands": {
           "20": {
-            "basis": 47.023,
-            "lower": 43.982,
-            "upper": 50.065,
+            "basis": 47.024,
+            "lower": 43.998,
+            "upper": 50.05,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 50.688,
-            "lower": 44.987,
-            "upper": 56.39,
+            "basis": 50.545,
+            "lower": 44.845,
+            "upper": 56.245,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 54.121,
-            "lower": 51.113,
-            "upper": 57.129,
+            "basis": 53.981,
+            "lower": 50.972,
+            "upper": 56.989,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 54.029,
-            "lower": 50.859,
-            "upper": 57.199,
+            "basis": 53.959,
+            "lower": 50.789,
+            "upper": 57.129,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsiD": 70.92,
+        "stochRsiD": 85.6,
         "stochRsiDMethod": "14,14,3,3 SMA D",
-        "stochRsi14": 100,
+        "stochRsi14": 89.2,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 49.7,
-        "volumeToPrior20": 0.71
+        "rsi14": 47.9,
+        "volumeToPrior20": 0.69
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/IFX.DE?interval=1d&range=2y&includePrePost=false",
@@ -3003,6 +3921,24 @@
       "changePct": -1.301,
       "change3dPct": 1.112,
       "change5dPct": 3.476,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 99.81
+        },
+        {
+          "date": "2026-12-02",
+          "close": 100.4
+        },
+        {
+          "date": "2026-12-03",
+          "close": 102.25
+        },
+        {
+          "date": "2026-12-04",
+          "close": 100.92
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -3064,6 +4000,24 @@
       "changePct": -7.215,
       "change3dPct": -6.444,
       "change5dPct": 1.934,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 62.54
+        },
+        {
+          "date": "2026-12-02",
+          "close": 60.5
+        },
+        {
+          "date": "2026-12-03",
+          "close": 63.06
+        },
+        {
+          "date": "2026-12-04",
+          "close": 58.51
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -3125,6 +4079,24 @@
       "changePct": -0.329,
       "change3dPct": 0.102,
       "change5dPct": 0.734,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 275.52
+        },
+        {
+          "date": "2026-12-02",
+          "close": 276.97
+        },
+        {
+          "date": "2026-12-03",
+          "close": 276.71
+        },
+        {
+          "date": "2026-12-04",
+          "close": 275.8
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -3186,6 +4158,24 @@
       "changePct": -4.683,
       "change3dPct": -4.974,
       "change5dPct": 4.141,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 258.54
+        },
+        {
+          "date": "2026-12-02",
+          "close": 256.06
+        },
+        {
+          "date": "2026-12-03",
+          "close": 257.75
+        },
+        {
+          "date": "2026-12-04",
+          "close": 245.68
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -3247,6 +4237,24 @@
       "changePct": -8.201,
       "change3dPct": -8.962,
       "change5dPct": -2.259,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 91.72
+        },
+        {
+          "date": "2026-12-02",
+          "close": 88.3
+        },
+        {
+          "date": "2026-12-03",
+          "close": 90.96
+        },
+        {
+          "date": "2026-12-04",
+          "close": 83.5
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -3308,6 +4316,24 @@
       "changePct": 0.34,
       "change3dPct": 1.371,
       "change5dPct": 6.416,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 320.22
+        },
+        {
+          "date": "2026-12-02",
+          "close": 326.09
+        },
+        {
+          "date": "2026-12-03",
+          "close": 323.51
+        },
+        {
+          "date": "2026-12-04",
+          "close": 324.61
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -3369,6 +4395,24 @@
       "changePct": 0.262,
       "change3dPct": 0.379,
       "change5dPct": -0.731,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 102.85
+        },
+        {
+          "date": "2026-12-02",
+          "close": 102.91
+        },
+        {
+          "date": "2026-12-03",
+          "close": 102.97
+        },
+        {
+          "date": "2026-12-04",
+          "close": 103.24
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -3424,57 +4468,75 @@
       "providerSymbol": "MC.PA",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-12-03",
-      "close": 398.8,
-      "previousClose": 395.45,
-      "changePct": 0.847,
-      "change3dPct": 0.771,
-      "change5dPct": -0.561,
+      "sessionDate": "2026-12-04",
+      "close": 396.65,
+      "previousClose": 398.8,
+      "changePct": -0.539,
+      "change3dPct": -0.339,
+      "change5dPct": -1.072,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 398
+        },
+        {
+          "date": "2026-12-02",
+          "close": 395.45
+        },
+        {
+          "date": "2026-12-03",
+          "close": 398.8
+        },
+        {
+          "date": "2026-12-04",
+          "close": 396.65
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 510,
+        "lookbackSessions": 511,
         "emaBands": {
           "20": {
-            "basis": 396.334,
-            "lower": 389.758,
-            "upper": 402.91,
+            "basis": 396.364,
+            "lower": 390.331,
+            "upper": 402.397,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 401.158,
-            "lower": 392.027,
-            "upper": 410.289,
+            "basis": 400.981,
+            "lower": 391.852,
+            "upper": 410.111,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 418.815,
-            "lower": 401.493,
-            "upper": 436.138,
+            "basis": 418.376,
+            "lower": 401.424,
+            "upper": 435.329,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 450.529,
-            "lower": 439.838,
-            "upper": 461.219,
+            "basis": 449.993,
+            "lower": 439.437,
+            "upper": 460.548,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsiD": 75.38,
+        "stochRsiD": 74.73,
         "stochRsiDMethod": "14,14,3,3 SMA D",
-        "stochRsi14": 84.9,
-        "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 51.9,
-        "volumeToPrior20": 0.68
+        "stochRsi14": 76.8,
+        "stochRsiZone": "NEUTRAL",
+        "rsi14": 50.1,
+        "volumeToPrior20": 0.85
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/MC.PA?interval=1d&range=2y&includePrePost=false",
@@ -3491,6 +4553,24 @@
       "changePct": -0.288,
       "change3dPct": -3.437,
       "change5dPct": -0.518,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 647.97
+        },
+        {
+          "date": "2026-12-02",
+          "close": 646.3
+        },
+        {
+          "date": "2026-12-03",
+          "close": 627.51
+        },
+        {
+          "date": "2026-12-04",
+          "close": 625.7
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -3552,13 +4632,31 @@
       "changePct": -1.322,
       "change3dPct": -1.084,
       "change5dPct": 1.358,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 8.3
+        },
+        {
+          "date": "2026-12-02",
+          "close": 8.33
+        },
+        {
+          "date": "2026-12-03",
+          "close": 8.32
+        },
+        {
+          "date": "2026-12-04",
+          "close": 8.21
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
         "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 490,
+        "lookbackSessions": 487,
         "emaBands": {
           "20": {
             "basis": 8.055,
@@ -3613,13 +4711,31 @@
       "changePct": -7.925,
       "change3dPct": -8.614,
       "change5dPct": -3.175,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 2.67
+        },
+        {
+          "date": "2026-12-02",
+          "close": 2.54
+        },
+        {
+          "date": "2026-12-03",
+          "close": 2.65
+        },
+        {
+          "date": "2026-12-04",
+          "close": 2.44
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
         "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 490,
+        "lookbackSessions": 487,
         "emaBands": {
           "20": {
             "basis": 2.907,
@@ -3643,8 +4759,8 @@
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 2.909,
-            "lower": 2.713,
+            "basis": 2.91,
+            "lower": 2.714,
             "upper": 3.105,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
@@ -3674,6 +4790,24 @@
       "changePct": 0.114,
       "change3dPct": -0.961,
       "change5dPct": 4.561,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 379.86
+        },
+        {
+          "date": "2026-12-02",
+          "close": 378.74
+        },
+        {
+          "date": "2026-12-03",
+          "close": 375.78
+        },
+        {
+          "date": "2026-12-04",
+          "close": 376.21
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -3735,6 +4869,24 @@
       "changePct": -3.663,
       "change3dPct": -5.355,
       "change5dPct": -8.694,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 475.46
+        },
+        {
+          "date": "2026-12-02",
+          "close": 476.54
+        },
+        {
+          "date": "2026-12-03",
+          "close": 467.11
+        },
+        {
+          "date": "2026-12-04",
+          "close": 450
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -3796,6 +4948,24 @@
       "changePct": -9.245,
       "change3dPct": -24.581,
       "change5dPct": -21.098,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 85.39
+        },
+        {
+          "date": "2026-12-02",
+          "close": 83.97
+        },
+        {
+          "date": "2026-12-03",
+          "close": 70.96
+        },
+        {
+          "date": "2026-12-04",
+          "close": 64.4
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -3857,6 +5027,24 @@
       "changePct": -4.47,
       "change3dPct": -0.615,
       "change5dPct": 12.386,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 731.58
+        },
+        {
+          "date": "2026-12-02",
+          "close": 719.51
+        },
+        {
+          "date": "2026-12-03",
+          "close": 761.1
+        },
+        {
+          "date": "2026-12-04",
+          "close": 727.08
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -3912,57 +5100,75 @@
       "providerSymbol": "NOVO-B.CO",
       "currency": "DKK",
       "status": "CLOSED",
-      "sessionDate": "2026-12-03",
-      "close": 288.1,
-      "previousClose": 283.45,
-      "changePct": 1.64,
-      "change3dPct": 2.801,
-      "change5dPct": 3.913,
+      "sessionDate": "2026-12-04",
+      "close": 286.2,
+      "previousClose": 288.1,
+      "changePct": -0.659,
+      "change3dPct": 0.633,
+      "change5dPct": 1.996,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 284.4
+        },
+        {
+          "date": "2026-12-02",
+          "close": 283.45
+        },
+        {
+          "date": "2026-12-03",
+          "close": 288.1
+        },
+        {
+          "date": "2026-12-04",
+          "close": 286.2
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 497,
+        "lookbackSessions": 498,
         "emaBands": {
           "20": {
-            "basis": 276.076,
-            "lower": 269.539,
-            "upper": 282.613,
+            "basis": 277.04,
+            "lower": 270.275,
+            "upper": 283.805,
             "sdMultiplier": 1,
             "state": "ABOVE_UPPER"
           },
           "50": {
-            "basis": 273.438,
-            "lower": 262.111,
-            "upper": 284.765,
+            "basis": 273.939,
+            "lower": 262.383,
+            "upper": 285.494,
             "sdMultiplier": 1,
             "state": "ABOVE_UPPER"
           },
           "100": {
-            "basis": 277.992,
-            "lower": 266.444,
-            "upper": 289.54,
+            "basis": 278.154,
+            "lower": 266.859,
+            "upper": 289.45,
             "sdMultiplier": 0.5,
             "state": "INSIDE"
           },
           "200": {
-            "basis": 294.395,
-            "lower": 287.551,
-            "upper": 301.238,
+            "basis": 294.313,
+            "lower": 287.491,
+            "upper": 301.135,
             "sdMultiplier": 0.25,
-            "state": "INSIDE"
+            "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsiD": 79.59,
+        "stochRsiD": 84.02,
         "stochRsiDMethod": "14,14,3,3 SMA D",
-        "stochRsi14": 97.5,
+        "stochRsi14": 86.7,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 64.4,
-        "volumeToPrior20": 1.2
+        "rsi14": 61.9,
+        "volumeToPrior20": 0.77
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/NOVO-B.CO?interval=1d&range=2y&includePrePost=false",
@@ -3979,6 +5185,24 @@
       "changePct": -0.91,
       "change3dPct": 0.852,
       "change5dPct": 1.075,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 68.05
+        },
+        {
+          "date": "2026-12-02",
+          "close": 69.81
+        },
+        {
+          "date": "2026-12-03",
+          "close": 69.26
+        },
+        {
+          "date": "2026-12-04",
+          "close": 68.63
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -4040,6 +5264,24 @@
       "changePct": -7.81,
       "change3dPct": -11.4,
       "change5dPct": -7.761,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 156.67
+        },
+        {
+          "date": "2026-12-02",
+          "close": 151.72
+        },
+        {
+          "date": "2026-12-03",
+          "close": 150.57
+        },
+        {
+          "date": "2026-12-04",
+          "close": 138.81
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -4101,6 +5343,24 @@
       "changePct": -5.129,
       "change3dPct": -5.497,
       "change5dPct": 4.299,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 118.61
+        },
+        {
+          "date": "2026-12-02",
+          "close": 116.56
+        },
+        {
+          "date": "2026-12-03",
+          "close": 118.15
+        },
+        {
+          "date": "2026-12-04",
+          "close": 112.09
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -4156,57 +5416,75 @@
       "providerSymbol": "OR.PA",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-12-03",
-      "close": 457.2,
-      "previousClose": 456.4,
-      "changePct": 0.175,
-      "change3dPct": 2.488,
-      "change5dPct": 2.707,
+      "sessionDate": "2026-12-04",
+      "close": 463.9,
+      "previousClose": 457.2,
+      "changePct": 1.465,
+      "change3dPct": 3.169,
+      "change5dPct": 4.529,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 449.65
+        },
+        {
+          "date": "2026-12-02",
+          "close": 456.4
+        },
+        {
+          "date": "2026-12-03",
+          "close": 457.2
+        },
+        {
+          "date": "2026-12-04",
+          "close": 463.9
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 510,
+        "lookbackSessions": 511,
         "emaBands": {
           "20": {
-            "basis": 443.359,
-            "lower": 437.712,
-            "upper": 449.006,
+            "basis": 445.315,
+            "lower": 438.46,
+            "upper": 452.171,
             "sdMultiplier": 1,
             "state": "ABOVE_UPPER"
           },
           "50": {
-            "basis": 426.76,
-            "lower": 397.829,
-            "upper": 455.691,
+            "basis": 428.217,
+            "lower": 399.199,
+            "upper": 457.234,
             "sdMultiplier": 1,
             "state": "ABOVE_UPPER"
           },
           "100": {
-            "basis": 410.135,
-            "lower": 396.135,
-            "upper": 424.134,
+            "basis": 411.199,
+            "lower": 396.9,
+            "upper": 425.498,
             "sdMultiplier": 0.5,
             "state": "ABOVE_UPPER"
           },
           "200": {
-            "basis": 395.322,
-            "lower": 388.441,
-            "upper": 402.204,
+            "basis": 396.005,
+            "lower": 388.992,
+            "upper": 403.017,
             "sdMultiplier": 0.25,
             "state": "ABOVE_UPPER"
           }
         },
         "band20Event": "NONE",
-        "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsiD": 69.14,
+        "donchian20": "CLOSE_ABOVE_PRIOR_20_HIGH",
+        "stochRsiD": 84.76,
         "stochRsiDMethod": "14,14,3,3 SMA D",
         "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 69.1,
-        "volumeToPrior20": 1.01
+        "rsi14": 73,
+        "volumeToPrior20": 0.84
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/OR.PA?interval=1d&range=2y&includePrePost=false",
@@ -4223,6 +5501,24 @@
       "changePct": -2.118,
       "change3dPct": -1.457,
       "change5dPct": 3.34,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 180.55
+        },
+        {
+          "date": "2026-12-02",
+          "close": 183.84
+        },
+        {
+          "date": "2026-12-03",
+          "close": 181.77
+        },
+        {
+          "date": "2026-12-04",
+          "close": 177.92
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -4284,6 +5580,24 @@
       "changePct": 0.239,
       "change3dPct": 0.399,
       "change5dPct": 4.01,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 250.83
+        },
+        {
+          "date": "2026-12-02",
+          "close": 252.79
+        },
+        {
+          "date": "2026-12-03",
+          "close": 251.23
+        },
+        {
+          "date": "2026-12-04",
+          "close": 251.83
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -4345,6 +5659,24 @@
       "changePct": -3.738,
       "change3dPct": 0.371,
       "change5dPct": 12.788,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 652.43
+        },
+        {
+          "date": "2026-12-02",
+          "close": 679.75
+        },
+        {
+          "date": "2026-12-03",
+          "close": 680.28
+        },
+        {
+          "date": "2026-12-04",
+          "close": 654.85
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -4406,6 +5738,24 @@
       "changePct": -2.641,
       "change3dPct": -2.328,
       "change5dPct": 0.525,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 670.01
+        },
+        {
+          "date": "2026-12-02",
+          "close": 666.26
+        },
+        {
+          "date": "2026-12-03",
+          "close": 672.16
+        },
+        {
+          "date": "2026-12-04",
+          "close": 654.41
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -4461,57 +5811,75 @@
       "providerSymbol": "RHM.DE",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-12-03",
-      "close": 765.4,
-      "previousClose": 769.1,
-      "changePct": -0.481,
-      "change3dPct": -1.162,
-      "change5dPct": -0.039,
+      "sessionDate": "2026-12-04",
+      "close": 800.2,
+      "previousClose": 765.4,
+      "changePct": 4.547,
+      "change3dPct": 4.437,
+      "change5dPct": 1.15,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 766.2
+        },
+        {
+          "date": "2026-12-02",
+          "close": 769.1
+        },
+        {
+          "date": "2026-12-03",
+          "close": 765.4
+        },
+        {
+          "date": "2026-12-04",
+          "close": 800.2
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 506,
+        "lookbackSessions": 507,
         "emaBands": {
           "20": {
-            "basis": 793.922,
-            "lower": 756.148,
-            "upper": 831.696,
+            "basis": 794.52,
+            "lower": 757.389,
+            "upper": 831.651,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 879.461,
-            "lower": 761.929,
-            "upper": 996.993,
+            "basis": 876.353,
+            "lower": 758.573,
+            "upper": 994.132,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 977.379,
-            "lower": 909.143,
-            "upper": 1045.616,
+            "basis": 973.871,
+            "lower": 904.947,
+            "upper": 1042.794,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 1122.171,
-            "lower": 1061.585,
-            "upper": 1182.756,
+            "basis": 1118.967,
+            "lower": 1058.886,
+            "upper": 1179.048,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsiD": 87.45,
+        "stochRsiD": 87.23,
         "stochRsiDMethod": "14,14,3,3 SMA D",
-        "stochRsi14": 84.1,
+        "stochRsi14": 100,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 39.4,
-        "volumeToPrior20": 0.67
+        "rsi14": 47,
+        "volumeToPrior20": 0.88
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/RHM.DE?interval=1d&range=2y&includePrePost=false",
@@ -4528,6 +5896,24 @@
       "changePct": -0.073,
       "change3dPct": 0.544,
       "change5dPct": 0.641,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 218.59
+        },
+        {
+          "date": "2026-12-02",
+          "close": 219.62
+        },
+        {
+          "date": "2026-12-03",
+          "close": 219.94
+        },
+        {
+          "date": "2026-12-04",
+          "close": 219.78
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -4583,57 +5969,75 @@
       "providerSymbol": "SAP.DE",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-12-03",
-      "close": 186.02,
-      "previousClose": 189.08,
-      "changePct": -1.618,
-      "change3dPct": -3.296,
-      "change5dPct": -4.183,
+      "sessionDate": "2026-12-04",
+      "close": 191.06,
+      "previousClose": 186.02,
+      "changePct": 2.709,
+      "change3dPct": 0.674,
+      "change5dPct": -2.341,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 189.78
+        },
+        {
+          "date": "2026-12-02",
+          "close": 189.08
+        },
+        {
+          "date": "2026-12-03",
+          "close": 186.02
+        },
+        {
+          "date": "2026-12-04",
+          "close": 191.06
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 506,
+        "lookbackSessions": 507,
         "emaBands": {
           "20": {
-            "basis": 195.416,
-            "lower": 184.67,
-            "upper": 206.163,
+            "basis": 195.001,
+            "lower": 184.561,
+            "upper": 205.442,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 195.465,
-            "lower": 184.262,
-            "upper": 206.668,
+            "basis": 195.293,
+            "lower": 184.186,
+            "upper": 206.4,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 187.87,
-            "lower": 178.351,
-            "upper": 197.389,
+            "basis": 187.933,
+            "lower": 178.728,
+            "upper": 197.137,
             "sdMultiplier": 0.5,
             "state": "INSIDE"
           },
           "200": {
-            "basis": 184.088,
-            "lower": 178.09,
-            "upper": 190.086,
+            "basis": 184.157,
+            "lower": 178.146,
+            "upper": 190.169,
             "sdMultiplier": 0.25,
-            "state": "INSIDE"
+            "state": "ABOVE_UPPER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsiD": 34.8,
+        "stochRsiD": 36.6,
         "stochRsiDMethod": "14,14,3,3 SMA D",
-        "stochRsi14": 21.9,
-        "stochRsiZone": "NEUTRAL",
-        "rsi14": 36.4,
-        "volumeToPrior20": 0.79
+        "stochRsi14": 87.5,
+        "stochRsiZone": "OVERBOUGHT",
+        "rsi14": 43.7,
+        "volumeToPrior20": 0.85
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SAP.DE?interval=1d&range=2y&includePrePost=false",
@@ -4650,6 +6054,24 @@
       "changePct": 0.03,
       "change3dPct": 0.07,
       "change5dPct": -0.238,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 100.4
+        },
+        {
+          "date": "2026-12-02",
+          "close": 100.42
+        },
+        {
+          "date": "2026-12-03",
+          "close": 100.44
+        },
+        {
+          "date": "2026-12-04",
+          "close": 100.47
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -4705,57 +6127,75 @@
       "providerSymbol": "SIE.DE",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-12-03",
-      "close": 269.25,
-      "previousClose": 260.95,
-      "changePct": 3.181,
-      "change3dPct": 6.465,
-      "change5dPct": 7.571,
+      "sessionDate": "2026-12-04",
+      "close": 267.8,
+      "previousClose": 269.25,
+      "changePct": -0.539,
+      "change3dPct": 3.578,
+      "change5dPct": 6.017,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 258.55
+        },
+        {
+          "date": "2026-12-02",
+          "close": 260.95
+        },
+        {
+          "date": "2026-12-03",
+          "close": 269.25
+        },
+        {
+          "date": "2026-12-04",
+          "close": 267.8
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 506,
+        "lookbackSessions": 507,
         "emaBands": {
           "20": {
-            "basis": 262.299,
-            "lower": 252.375,
-            "upper": 272.223,
+            "basis": 262.823,
+            "lower": 252.869,
+            "upper": 272.777,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 266.342,
-            "lower": 257.729,
-            "upper": 274.954,
+            "basis": 266.399,
+            "lower": 257.91,
+            "upper": 274.888,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 267.371,
-            "lower": 262.828,
-            "upper": 271.913,
+            "basis": 267.379,
+            "lower": 262.847,
+            "upper": 271.912,
             "sdMultiplier": 0.5,
             "state": "INSIDE"
           },
           "200": {
-            "basis": 262.009,
-            "lower": 256.881,
-            "upper": 267.136,
+            "basis": 262.066,
+            "lower": 256.952,
+            "upper": 267.181,
             "sdMultiplier": 0.25,
             "state": "ABOVE_UPPER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsiD": 47.63,
+        "stochRsiD": 65.13,
         "stochRsiDMethod": "14,14,3,3 SMA D",
-        "stochRsi14": 100,
+        "stochRsi14": 93.7,
         "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 54.2,
-        "volumeToPrior20": 0.75
+        "rsi14": 53,
+        "volumeToPrior20": 0.71
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SIE.DE?interval=1d&range=2y&includePrePost=false",
@@ -4772,6 +6212,24 @@
       "changePct": -1.465,
       "change3dPct": -2.319,
       "change5dPct": -2.398,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 49.58
+        },
+        {
+          "date": "2026-12-02",
+          "close": 49.91
+        },
+        {
+          "date": "2026-12-03",
+          "close": 49.15
+        },
+        {
+          "date": "2026-12-04",
+          "close": 48.43
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -4833,6 +6291,24 @@
       "changePct": -6.049,
       "change3dPct": -5.639,
       "change5dPct": 0.166,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 467.13
+        },
+        {
+          "date": "2026-12-02",
+          "close": 455.42
+        },
+        {
+          "date": "2026-12-03",
+          "close": 469.17
+        },
+        {
+          "date": "2026-12-04",
+          "close": 440.79
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -4894,6 +6370,24 @@
       "changePct": -8.951,
       "change3dPct": -7.532,
       "change5dPct": 2.299,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 3.85
+        },
+        {
+          "date": "2026-12-02",
+          "close": 3.84
+        },
+        {
+          "date": "2026-12-03",
+          "close": 3.91
+        },
+        {
+          "date": "2026-12-04",
+          "close": 3.56
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -4955,6 +6449,24 @@
       "changePct": 1.325,
       "change3dPct": 9.151,
       "change5dPct": 20.033,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 93.87
+        },
+        {
+          "date": "2026-12-02",
+          "close": 90.07
+        },
+        {
+          "date": "2026-12-03",
+          "close": 101.12
+        },
+        {
+          "date": "2026-12-04",
+          "close": 102.46
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -5016,6 +6528,24 @@
       "changePct": -6.585,
       "change3dPct": -5.012,
       "change5dPct": 2.633,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 144.86
+        },
+        {
+          "date": "2026-12-02",
+          "close": 141.16
+        },
+        {
+          "date": "2026-12-03",
+          "close": 147.3
+        },
+        {
+          "date": "2026-12-04",
+          "close": 137.6
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -5077,6 +6607,24 @@
       "changePct": -4.851,
       "change3dPct": -3.993,
       "change5dPct": -1.183,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 137.5
+        },
+        {
+          "date": "2026-12-02",
+          "close": 139.87
+        },
+        {
+          "date": "2026-12-03",
+          "close": 138.74
+        },
+        {
+          "date": "2026-12-04",
+          "close": 132.01
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "UNAVAILABLE",
@@ -5103,6 +6651,24 @@
       "changePct": -1.502,
       "change3dPct": -1.484,
       "change5dPct": -0.033,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 739.05
+        },
+        {
+          "date": "2026-12-02",
+          "close": 738.86
+        },
+        {
+          "date": "2026-12-03",
+          "close": 739.18
+        },
+        {
+          "date": "2026-12-04",
+          "close": 728.08
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -5164,6 +6730,24 @@
       "changePct": 1.298,
       "change3dPct": -3.596,
       "change5dPct": -2.316,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 80.93
+        },
+        {
+          "date": "2026-12-02",
+          "close": 80.11
+        },
+        {
+          "date": "2026-12-03",
+          "close": 77.02
+        },
+        {
+          "date": "2026-12-04",
+          "close": 78.02
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -5219,57 +6803,75 @@
       "providerSymbol": "SU.PA",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-12-03",
-      "close": 237.9,
-      "previousClose": 232.95,
-      "changePct": 2.125,
-      "change3dPct": 5.569,
-      "change5dPct": 8.605,
+      "sessionDate": "2026-12-04",
+      "close": 231.3,
+      "previousClose": 237.9,
+      "changePct": -2.774,
+      "change3dPct": 0.478,
+      "change5dPct": 5.041,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 230.2
+        },
+        {
+          "date": "2026-12-02",
+          "close": 232.95
+        },
+        {
+          "date": "2026-12-03",
+          "close": 237.9
+        },
+        {
+          "date": "2026-12-04",
+          "close": 231.3
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 510,
+        "lookbackSessions": 511,
         "emaBands": {
           "20": {
-            "basis": 232.903,
-            "lower": 224.867,
-            "upper": 240.939,
+            "basis": 232.751,
+            "lower": 224.759,
+            "upper": 240.742,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 245.648,
-            "lower": 224.273,
-            "upper": 267.023,
+            "basis": 245.085,
+            "lower": 224.493,
+            "upper": 265.678,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 257.016,
-            "lower": 243.412,
-            "upper": 270.621,
+            "basis": 256.507,
+            "lower": 242.781,
+            "upper": 270.233,
             "sdMultiplier": 0.5,
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 259.934,
-            "lower": 254.493,
-            "upper": 265.375,
+            "basis": 259.649,
+            "lower": 254.173,
+            "upper": 265.126,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
         },
         "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsiD": 76.67,
+        "stochRsiD": 88.77,
         "stochRsiDMethod": "14,14,3,3 SMA D",
-        "stochRsi14": 100,
-        "stochRsiZone": "OVERBOUGHT",
-        "rsi14": 51.7,
-        "volumeToPrior20": 0.81
+        "stochRsi14": 72.9,
+        "stochRsiZone": "NEUTRAL",
+        "rsi14": 46.7,
+        "volumeToPrior20": 0.78
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SU.PA?interval=1d&range=2y&includePrePost=false",
@@ -5286,6 +6888,24 @@
       "changePct": -3.178,
       "change3dPct": -5.21,
       "change5dPct": 1.55,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 41.46
+        },
+        {
+          "date": "2026-12-02",
+          "close": 42.54
+        },
+        {
+          "date": "2026-12-03",
+          "close": 40.59
+        },
+        {
+          "date": "2026-12-04",
+          "close": 39.3
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -5347,13 +6967,31 @@
       "changePct": -0.922,
       "change3dPct": -1.074,
       "change5dPct": 3.2,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 13.04
+        },
+        {
+          "date": "2026-12-02",
+          "close": 13.04
+        },
+        {
+          "date": "2026-12-03",
+          "close": 13.02
+        },
+        {
+          "date": "2026-12-04",
+          "close": 12.9
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
         "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 490,
+        "lookbackSessions": 487,
         "emaBands": {
           "20": {
             "basis": 12.828,
@@ -5377,9 +7015,9 @@
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 13.611,
-            "lower": 13.447,
-            "upper": 13.774,
+            "basis": 13.612,
+            "lower": 13.449,
+            "upper": 13.775,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
@@ -5408,6 +7046,24 @@
       "changePct": 0.801,
       "change3dPct": 0.789,
       "change5dPct": -0.935,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 79.88
+        },
+        {
+          "date": "2026-12-02",
+          "close": 79.8
+        },
+        {
+          "date": "2026-12-03",
+          "close": 79.87
+        },
+        {
+          "date": "2026-12-04",
+          "close": 80.51
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -5469,6 +7125,24 @@
       "changePct": -3.322,
       "change3dPct": -3.254,
       "change5dPct": 2.662,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 424.46
+        },
+        {
+          "date": "2026-12-02",
+          "close": 424.59
+        },
+        {
+          "date": "2026-12-03",
+          "close": 424.76
+        },
+        {
+          "date": "2026-12-04",
+          "close": 410.65
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -5530,6 +7204,24 @@
       "changePct": -4.691,
       "change3dPct": -5.263,
       "change5dPct": 1.435,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 378.32
+        },
+        {
+          "date": "2026-12-02",
+          "close": 370.61
+        },
+        {
+          "date": "2026-12-03",
+          "close": 376.05
+        },
+        {
+          "date": "2026-12-04",
+          "close": 358.41
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -5585,57 +7277,75 @@
       "providerSymbol": "TTE.PA",
       "currency": "EUR",
       "status": "CLOSED",
-      "sessionDate": "2026-12-03",
-      "close": 80.92,
-      "previousClose": 82.25,
-      "changePct": -1.617,
-      "change3dPct": 2.249,
-      "change5dPct": 3.267,
+      "sessionDate": "2026-12-04",
+      "close": 80.55,
+      "previousClose": 80.92,
+      "changePct": -0.457,
+      "change3dPct": 0.099,
+      "change5dPct": 2.533,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 80.47
+        },
+        {
+          "date": "2026-12-02",
+          "close": 82.25
+        },
+        {
+          "date": "2026-12-03",
+          "close": 80.92
+        },
+        {
+          "date": "2026-12-04",
+          "close": 80.55
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
-        "asOf": "2026-12-03",
+        "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 510,
+        "lookbackSessions": 511,
         "emaBands": {
           "20": {
-            "basis": 79.922,
-            "lower": 78.344,
-            "upper": 81.499,
+            "basis": 79.981,
+            "lower": 78.391,
+            "upper": 81.572,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "50": {
-            "basis": 79.591,
-            "lower": 77.043,
-            "upper": 82.14,
+            "basis": 79.629,
+            "lower": 77.079,
+            "upper": 82.179,
             "sdMultiplier": 1,
             "state": "INSIDE"
           },
           "100": {
-            "basis": 78.116,
-            "lower": 76.648,
-            "upper": 79.585,
+            "basis": 78.164,
+            "lower": 76.742,
+            "upper": 79.587,
             "sdMultiplier": 0.5,
             "state": "ABOVE_UPPER"
           },
           "200": {
-            "basis": 74.538,
-            "lower": 73.484,
-            "upper": 75.592,
+            "basis": 74.598,
+            "lower": 73.555,
+            "upper": 75.641,
             "sdMultiplier": 0.25,
             "state": "ABOVE_UPPER"
           }
         },
-        "band20Event": "REJECTED_UPPER_BAND",
+        "band20Event": "NONE",
         "donchian20": "INSIDE_PRIOR_20_RANGE",
-        "stochRsiD": 75.04,
+        "stochRsiD": 81.7,
         "stochRsiDMethod": "14,14,3,3 SMA D",
-        "stochRsi14": 72,
+        "stochRsi14": 64.7,
         "stochRsiZone": "NEUTRAL",
-        "rsi14": 54,
-        "volumeToPrior20": 0.81
+        "rsi14": 52.4,
+        "volumeToPrior20": 0.82
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/TTE.PA?interval=1d&range=2y&includePrePost=false",
@@ -5652,6 +7362,24 @@
       "changePct": 1.387,
       "change3dPct": -3.489,
       "change5dPct": 0.938,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 240.78
+        },
+        {
+          "date": "2026-12-02",
+          "close": 240.29
+        },
+        {
+          "date": "2026-12-03",
+          "close": 229.2
+        },
+        {
+          "date": "2026-12-04",
+          "close": 232.38
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -5713,6 +7441,24 @@
       "changePct": 0.421,
       "change3dPct": 0.28,
       "change5dPct": -0.728,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 57.09
+        },
+        {
+          "date": "2026-12-02",
+          "close": 57.02
+        },
+        {
+          "date": "2026-12-03",
+          "close": 57.01
+        },
+        {
+          "date": "2026-12-04",
+          "close": 57.25
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -5774,6 +7520,24 @@
       "changePct": -3.43,
       "change3dPct": -2.707,
       "change5dPct": 0.162,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 108.23
+        },
+        {
+          "date": "2026-12-02",
+          "close": 107.4
+        },
+        {
+          "date": "2026-12-03",
+          "close": 109.04
+        },
+        {
+          "date": "2026-12-04",
+          "close": 105.3
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -5835,6 +7599,24 @@
       "changePct": -0.135,
       "change3dPct": 1.409,
       "change5dPct": 8.194,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 351.43
+        },
+        {
+          "date": "2026-12-02",
+          "close": 356.72
+        },
+        {
+          "date": "2026-12-03",
+          "close": 356.86
+        },
+        {
+          "date": "2026-12-04",
+          "close": 356.38
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -5896,6 +7678,24 @@
       "changePct": -2.29,
       "change3dPct": -0.669,
       "change5dPct": 3.209,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 435.13
+        },
+        {
+          "date": "2026-12-02",
+          "close": 436.71
+        },
+        {
+          "date": "2026-12-03",
+          "close": 442.35
+        },
+        {
+          "date": "2026-12-04",
+          "close": 432.22
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -5957,6 +7757,24 @@
       "changePct": -3.492,
       "change3dPct": -1.496,
       "change5dPct": 5.218,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 131.01
+        },
+        {
+          "date": "2026-12-02",
+          "close": 134.14
+        },
+        {
+          "date": "2026-12-03",
+          "close": 133.72
+        },
+        {
+          "date": "2026-12-04",
+          "close": 129.05
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6018,6 +7836,24 @@
       "changePct": 2.734,
       "change3dPct": -5.513,
       "change5dPct": -8.947,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 10.34
+        },
+        {
+          "date": "2026-12-02",
+          "close": 10.28
+        },
+        {
+          "date": "2026-12-03",
+          "close": 9.51
+        },
+        {
+          "date": "2026-12-04",
+          "close": 9.77
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6079,6 +7915,24 @@
       "changePct": 1.872,
       "change3dPct": 7.469,
       "change5dPct": 6.312,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 129.61
+        },
+        {
+          "date": "2026-12-02",
+          "close": 132.28
+        },
+        {
+          "date": "2026-12-03",
+          "close": 136.73
+        },
+        {
+          "date": "2026-12-04",
+          "close": 139.29
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6140,6 +7994,24 @@
       "changePct": -0.079,
       "change3dPct": 2.575,
       "change5dPct": 3.779,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 160.36
+        },
+        {
+          "date": "2026-12-02",
+          "close": 164.29
+        },
+        {
+          "date": "2026-12-03",
+          "close": 164.62
+        },
+        {
+          "date": "2026-12-04",
+          "close": 164.49
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6201,6 +8073,24 @@
       "changePct": 0.747,
       "change3dPct": 1.721,
       "change5dPct": 0.844,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 51.7
+        },
+        {
+          "date": "2026-12-02",
+          "close": 51.56
+        },
+        {
+          "date": "2026-12-03",
+          "close": 52.2
+        },
+        {
+          "date": "2026-12-04",
+          "close": 52.59
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6262,6 +8152,24 @@
       "changePct": -0.552,
       "change3dPct": -2.579,
       "change5dPct": 0.512,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 110.89
+        },
+        {
+          "date": "2026-12-02",
+          "close": 110.57
+        },
+        {
+          "date": "2026-12-03",
+          "close": 108.63
+        },
+        {
+          "date": "2026-12-04",
+          "close": 108.03
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6323,6 +8231,24 @@
       "changePct": 0.127,
       "change3dPct": -0.285,
       "change5dPct": 2.011,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 63.09
+        },
+        {
+          "date": "2026-12-02",
+          "close": 63.64
+        },
+        {
+          "date": "2026-12-03",
+          "close": 62.83
+        },
+        {
+          "date": "2026-12-04",
+          "close": 62.91
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6384,6 +8310,24 @@
       "changePct": -0.265,
       "change3dPct": -0.686,
       "change5dPct": -1.242,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 56.84
+        },
+        {
+          "date": "2026-12-02",
+          "close": 57.21
+        },
+        {
+          "date": "2026-12-03",
+          "close": 56.6
+        },
+        {
+          "date": "2026-12-04",
+          "close": 56.45
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6445,6 +8389,24 @@
       "changePct": -0.958,
       "change3dPct": 0.371,
       "change5dPct": 3.074,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 170.02
+        },
+        {
+          "date": "2026-12-02",
+          "close": 170.88
+        },
+        {
+          "date": "2026-12-03",
+          "close": 172.3
+        },
+        {
+          "date": "2026-12-04",
+          "close": 170.65
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6506,6 +8468,24 @@
       "changePct": -3.758,
       "change3dPct": -2.857,
       "change5dPct": 0.412,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 165.54
+        },
+        {
+          "date": "2026-12-02",
+          "close": 164.07
+        },
+        {
+          "date": "2026-12-03",
+          "close": 167.09
+        },
+        {
+          "date": "2026-12-04",
+          "close": 160.81
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6567,6 +8547,24 @@
       "changePct": 1.003,
       "change3dPct": 2.32,
       "change5dPct": -0.065,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 90.52
+        },
+        {
+          "date": "2026-12-02",
+          "close": 91.67
+        },
+        {
+          "date": "2026-12-03",
+          "close": 91.7
+        },
+        {
+          "date": "2026-12-04",
+          "close": 92.62
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6628,6 +8626,24 @@
       "changePct": 1.071,
       "change3dPct": 1.837,
       "change5dPct": 0.498,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 43.56
+        },
+        {
+          "date": "2026-12-02",
+          "close": 43.79
+        },
+        {
+          "date": "2026-12-03",
+          "close": 43.89
+        },
+        {
+          "date": "2026-12-04",
+          "close": 44.36
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6689,6 +8705,24 @@
       "changePct": -0.538,
       "change3dPct": 1.185,
       "change5dPct": 1.555,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 43.89
+        },
+        {
+          "date": "2026-12-02",
+          "close": 44.5
+        },
+        {
+          "date": "2026-12-03",
+          "close": 44.65
+        },
+        {
+          "date": "2026-12-04",
+          "close": 44.41
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6750,6 +8784,24 @@
       "changePct": 1.567,
       "change3dPct": 2.539,
       "change5dPct": 0.641,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 180.79
+        },
+        {
+          "date": "2026-12-02",
+          "close": 183.84
+        },
+        {
+          "date": "2026-12-03",
+          "close": 182.52
+        },
+        {
+          "date": "2026-12-04",
+          "close": 185.38
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6811,6 +8863,24 @@
       "changePct": -0.679,
       "change3dPct": -1.203,
       "change5dPct": -0.017,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 121.41
+        },
+        {
+          "date": "2026-12-02",
+          "close": 121.36
+        },
+        {
+          "date": "2026-12-03",
+          "close": 120.77
+        },
+        {
+          "date": "2026-12-04",
+          "close": 119.95
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6872,6 +8942,24 @@
       "changePct": 0.576,
       "change3dPct": 0.117,
       "change5dPct": 1.324,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 162.11
+        },
+        {
+          "date": "2026-12-02",
+          "close": 163.06
+        },
+        {
+          "date": "2026-12-03",
+          "close": 161.37
+        },
+        {
+          "date": "2026-12-04",
+          "close": 162.3
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
@@ -6933,13 +9021,31 @@
       "changePct": -4.557,
       "change3dPct": -5.75,
       "change5dPct": -3.085,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 4
+        },
+        {
+          "date": "2026-12-02",
+          "close": 3.95
+        },
+        {
+          "date": "2026-12-03",
+          "close": 3.95
+        },
+        {
+          "date": "2026-12-04",
+          "close": 3.77
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
         "asOf": "2026-12-04",
         "timeframe": "1D",
         "indicatorBasis": "Completed daily unadjusted OHLC; EMA + rolling close SD; not 4H or corporate-action-adjusted",
-        "lookbackSessions": 490,
+        "lookbackSessions": 487,
         "emaBands": {
           "20": {
             "basis": 4.191,
@@ -6963,9 +9069,9 @@
             "state": "BELOW_LOWER"
           },
           "200": {
-            "basis": 4.496,
-            "lower": 4.268,
-            "upper": 4.723,
+            "basis": 4.495,
+            "lower": 4.267,
+            "upper": 4.722,
             "sdMultiplier": 0.25,
             "state": "BELOW_LOWER"
           }
@@ -6994,6 +9100,24 @@
       "changePct": 1.119,
       "change3dPct": 1.243,
       "change5dPct": -0.959,
+      "closeHistory": [
+        {
+          "date": "2026-12-01",
+          "close": 57.12
+        },
+        {
+          "date": "2026-12-02",
+          "close": 56.99
+        },
+        {
+          "date": "2026-12-03",
+          "close": 57.19
+        },
+        {
+          "date": "2026-12-04",
+          "close": 57.83
+        }
+      ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "OBSERVED",
