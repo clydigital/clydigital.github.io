@@ -339,7 +339,7 @@ async function openDesk(){
 }
 const isParetoHash=!location.hash||/^#pp-(decisions|watchlist|categories|portfolio|research)$/.test(location.hash);
 if(PAGE==="index"&&publicOverview&&isParetoHash&&!new URLSearchParams(location.search).has("legacy")){
- try{const {mountParetoHome}=await import("./pareto-home.mjs?v=20261203-stoch5");
+ try{const {mountParetoHome}=await import("./pareto-home.mjs?v=20261207-price-reader1");
  await mountParetoHome({url:SUPABASE_URL,key:SUPABASE_PUBLISHABLE_KEY,explicitUnlock});}catch(error){$("pp-loading")?.remove();await openDesk();console.error("Minimal desk unavailable",error);}
 }else if(PAGE==="index"&&publicOverview&&!explicitUnlock){
  if(wantsOwner){await init();}else await openDesk();
