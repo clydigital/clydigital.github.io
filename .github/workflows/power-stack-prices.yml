@@ -9,6 +9,9 @@ on:
       - 'power-stack/scripts/test-technicals.mjs'
       - 'power-stack/scripts/test-refresh-prices.mjs'
       - 'power-stack/owner-portfolio-table.mjs'
+      - 'power-stack/pareto-market.mjs'
+      - 'power-stack/pareto-home.mjs'
+      - 'power-stack/scripts/test-pareto-market.mjs'
       - 'power-stack/portfolio.html'
       - '.github/workflows/power-stack-prices.yml'
   push:
@@ -45,7 +48,7 @@ jobs:
           node --check power-stack/scripts/refresh-prices.mjs
           node --check power-stack/scripts/price-technicals.mjs
           node --check power-stack/owner-portfolio-table.mjs
-          node --test power-stack/scripts/test-refresh-prices.mjs power-stack/scripts/test-technicals.mjs
+          node --test power-stack/scripts/test-refresh-prices.mjs power-stack/scripts/test-technicals.mjs power-stack/scripts/test-pareto-market.mjs power-stack/scripts/test-market-views.mjs power-stack/scripts/test-pareto-overview.mjs
           node power-stack/scripts/refresh-prices.mjs --check
   refresh:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
