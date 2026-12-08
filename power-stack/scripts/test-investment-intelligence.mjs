@@ -18,8 +18,8 @@ const bb=(ticker,currency="USD",status="SOURCE_DATED")=>({id:ticker,ticker,name:
 const edition=universe=>({contract:"ps-investment-intelligence/1",asOf:"2026-11-25T23:00:00Z",universe});
 const legacyRow=(ticker,currency="USD")=>({ticker,status:"CLOSED",close:999,currency,sessionDate:"2026-11-25",sourceUrl:"https://query1.finance.yahoo.com/v8/finance/chart/"+ticker,changePct:1,change3dPct:2,change5dPct:3});
 const legacy=rows=>({contractVersion:"power-stack-public-prices/1",generatedAt:"2026-11-25T23:00:00Z",rows});
-test("covered equities use BB, uncovered bond ETF keeps dated legacy, aliases match local listing",()=>{const p=mergeEditionQuotes(legacy([legacyRow("NVDA"),legacyRow("TLT"),legacyRow("DAYANG","MYR")]),edition([bb("NVDA"),bb("5141.KL","MYR")]),now);const q=quotes(p,now).holding;assert.equal(q.get("NVDA").close,50);assert.equal(q.get("NVDA").day,-2);assert.equal(q.get("NVDA").technical,null);assert.equal(q.get("TLT").close,999);assert.equal(q.get("DAYANG").currency,"MYR");assert.equal(q.get("DAYANG").close,50);assert.equal(q.has("5141.KL"),false)});
-test("unavailable BB observation cannot silently resurrect legacy equity price",()=>{const q=quotes(mergeEditionQuotes(legacy([legacyRow("NVDA")]),edition([bb("NVDA","USD","MONITORED_UNAVAILABLE")]),now),now).holding;assert.equal(q.has("NVDA"),false)});
+test("qualified same-session independent closes prevail over archived observations and preserve local listing aliases",()=>{const p=mergeEditionQuotes(legacy([legacyRow("NVDA"),legacyRow("TLT"),legacyRow("DAYANG","MYR")]),edition([bb("NVDA"),bb("5141.KL","MYR")]),now);const q=quotes(p,now).holding;assert.equal(q.get("NVDA").close,999);assert.equal(q.get("NVDA").day,1);assert.equal(q.get("NVDA").technical,null);assert.equal(q.get("TLT").close,999);assert.equal(q.get("DAYANG").currency,"MYR");assert.equal(q.get("DAYANG").close,999);assert.equal(q.has("5141.KL"),false)});
+test("unavailable archived observation does not suppress qualified independent close",()=>{const q=quotes(mergeEditionQuotes(legacy([legacyRow("NVDA")]),edition([bb("NVDA","USD","MONITORED_UNAVAILABLE")]),now),now).holding;assert.equal(q.get("NVDA").close,999)});
 test("new full universe is not truncated in holdings and market selectors",()=>{const p=mergeEditionQuotes(legacy([]),edition(Array.from({length:180},(_,i)=>bb("Z"+i))),now);const q=quotes(p,now).holding;assert.equal(q.size,180);assert.equal(expandMarketRows([],[],p,q).length,180)});
 test("stale edition and old tape cannot invent a valid quote",()=>{const p=mergeEditionQuotes(legacy([legacyRow("TLT")]),edition([bb("NVDA")]),new Date("2026-12-10T00:00:00Z"));assert.equal(quotes(p,new Date("2026-12-10T00:00:00Z")).holding.size,0)});
 
@@ -165,4 +165,16 @@ test("editorial actions require complete underwriting; reviewed EMA anchors requ
   assert(!run({...monitor,price:51}).textContent.includes("48.00–56.00"));
   assert(!run({...monitor,asOf:"2026-11-24"}).textContent.includes("48.00–56.00"));
  }finally{globalThis.document=prior}
+});
+
+test("archived observation only fills a qualified same-listing gap or genuinely newer date",()=>{
+ const newer={...bb("NVDA"),marketObservation:{...bb("NVDA").marketObservation,asOf:"2026-11-26"}};
+ const time=new Date("2026-11-27T00:00:00Z");
+ const pick=(r,item=bb("NVDA"))=>quotes(mergeEditionQuotes(legacy([r]),edition([item]),time),time).holding.get("NVDA");
+ assert.equal(pick({...legacyRow("NVDA"),status:"UNAVAILABLE",close:null}).close,50);
+ assert.equal(pick({...legacyRow("NVDA"),sourceUrl:"https://example.org/"}).close,50);
+ assert.equal(pick(legacyRow("NVDA"),newer).close,50);
+ assert.equal(pick({...legacyRow("NVDA"),sessionDate:"2026-11-26"}).close,999);
+ assert.equal(pick(legacyRow("NVDA"),bb("NVDA","EUR")).currency,"USD");
+ assert.equal(pick({...legacyRow("NVDA"),status:"UNAVAILABLE",close:null},bb("NVDA","EUR")),undefined);
 });
