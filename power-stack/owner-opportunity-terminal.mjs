@@ -469,7 +469,7 @@ function card(item,prices,ownerResearch=[]){
  evidence.append(make("strong",null,"Research context · "+item.reviewed));
  evidence.append(make("p",null,state.researchFresh?
   "Saved macro research · "+state.researchState+" · "+state.researchAsOf+". "+state.researchReason:
-  "Fresh macro / fundamental admission not verified; consult Bluebelly and original sources."));
+  "Fresh macro / fundamental admission not verified; consult Pareto and original sources."));
  node.append(evidence);
  const steps=make("div","pso-steps");
  for(const [label,value] of [["Entry test",item.trigger],["No-go / cover",item.invalidation]]){
@@ -640,7 +640,7 @@ export function renderOpportunityTerminal(target,prices=new Map(),options={}){
  scannerDrawer.append(scannerSummary);
  const radar=make("section","pso-radar");
  radar.append(make("h3",null,"Market discovery · completed daily bars"));
- const radarNote=make("p","pso-radar-note","Candidate discovery, not a trade recommendation. A single daily trigger does not verify a 4H retest, the Bluebelly regime, borrow or valuation.");
+ const radarNote=make("p","pso-radar-note","Candidate discovery, not a trade recommendation. A single daily trigger does not verify a 4H retest, the current market regime, borrow or valuation.");
  radar.append(radarNote);
  radar.append(make("p","pso-radar-note","Stochastic RSI extremes are shown separately as momentum context, never as directional trading candidates."));
  const scan=make("div","pso-radar-list");
@@ -650,8 +650,8 @@ export function renderOpportunityTerminal(target,prices=new Map(),options={}){
  const oscillatorRows=make("div","pso-radar-list");
  oscillators.append(oscillatorRows);
  radar.append(oscillators);
- const macroLink=make("a","pso-macro-link","Cross-check the latest Bluebelly market context");
- macroLink.href="https://bluebelly-desk.vercel.app/markets";
+ const macroLink=make("a","pso-macro-link","Cross-check current Pareto market context");
+ macroLink.href="https://clydigital.github.io/pareto/";
  macroLink.target="_blank";macroLink.rel="noopener noreferrer";radar.append(macroLink);
  scannerDrawer.append(radar);shell.append(scannerDrawer);
  function renderScan(){

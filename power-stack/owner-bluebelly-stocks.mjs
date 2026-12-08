@@ -1,8 +1,4 @@
-/** Bluebelly's public, dynamic equity universe. No owner membership or orders.
- * Coverage is distinct from a completed investment case. Never write this into
- * the legacy independent feed; retire that feed only after parity verification.
- */
-export const BB_STOCK_COVERAGE_URL="https://bluebelly-desk.vercel.app/api/markets/stocks";
+/** Historical Bluebelly equity coverage validator. Offline only; no hosted source or network requests. Retained for dated archived packets and regression tests. */
 const REGIONS=new Set(["US","EU","ASIA"]);
 const MONEY=new Set(["USD","EUR","DKK","MYR","KRW","TWD","HKD","CNY","GBP","JPY","SGD","CHF","CAD","AUD","NOK","SEK","INR"]);
 const STATES=new Set(["SOURCE_DATED","MONITORED_UNAVAILABLE"]);
