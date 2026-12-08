@@ -110,3 +110,14 @@ test("newer qualified private closes fill historical and canonical gaps, preserv
  assert.equal(applyOwnerCloseObservations([base[0]],[{...q,ticker:"CANON"},sameTickerOtherCurrency],now).lines[0].close,105);
  assert.equal(applyOwnerCloseObservations([{...base[0],currency:null}],[{...q,ticker:"CANON"},sameTickerOtherCurrency],now).count,0);
 });
+
+test("idea expansion cannot replace recorded currency or splice older return fields into newer quotes",()=>{
+ const base=[{ticker:"XOM",held:true,quantity:10,currency:"USD",close:100,session:"2026-11-20",day:2,threeDay:3}];
+ const ideas=[{ticker:"XOM",currency:"USD"}];
+ const mismatched=new Map([["XOM",{currency:"EUR",close:999,session:"2026-11-23"}]]);
+ assert.equal(expandMarketRows(base,ideas,{},mismatched)[0].close,100);
+ assert.equal(expandMarketRows(base,ideas,{},mismatched)[0].currency,"USD");
+ const newer=new Map([["XOM",{currency:"USD",close:105,session:"2026-11-23",day:null,threeDay:null}]]);
+ const row=expandMarketRows(base,ideas,{},newer)[0];
+ assert.equal(row.close,105);assert.equal(row.day,null);assert.equal(row.threeDay,null);assert.equal(row.quantity,10);
+});

@@ -174,10 +174,12 @@ function project(snapshot,priceFeed){
  }
  for(const w of list(snapshot?.watchlist,200)){
   const id=ticker(w.ticker);if(!id)continue;
-  const old=result.get(id)||{},q=scan.watch.get(id)||scan.holding.get(id)||{};
+  const old=result.get(id)||{},observed=scan.watch.get(id)||scan.holding.get(id);
+  const currency=old.currency||safe(w.currency,8);
+  const q=observed&&(!currency||currency===observed.currency)?observed:{};
   result.set(id,{ticker:id,name:old.name||safe(w.name,100)||id,
    held:old.held||false,onWatchlist:true,quantity:old.quantity??null,
-   currency:old.currency||q.currency||"",quantityAsOf:old.quantityAsOf||"",
+   currency:currency||q.currency||"",quantityAsOf:old.quantityAsOf||"",
    close:old.close??q.close??null,
    day:old.day??q.day??null,threeDay:old.threeDay??q.threeDay??null,
    fiveDay:old.fiveDay??q.fiveDay??null,session:old.session??q.session??null,
