@@ -278,7 +278,9 @@ test("Figtree UI, icons and regional market bridge have font CSP and accessible 
   assert(html.includes('src="auth-gate.mjs?v=20261207-close3d1"'),page);
  }
  for(const page of ["index","ideas"])
-  assert(read(page+".html").includes("connect-src 'self' https://qdtlrfgxpsnxajiptrno.supabase.co;")&&!read(page+".html").includes("bluebelly-desk.vercel.app"));
+  assert(read(page+".html").includes("connect-src 'self' https://qdtlrfgxpsnxajiptrno.supabase.co;"));
+ assert(read("index.html").includes("Open current Pareto market data"));
+ assert(read("index.html").includes("Historical Bluebelly archive (not current)"));
 });
 
 
