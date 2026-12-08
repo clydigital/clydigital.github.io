@@ -47,6 +47,15 @@ export async function loadParetoMarket(db,ownerId,now=new Date()){
  if(!db||typeof ownerId!=="string"||!ownerId)return null;
  try{const {data,error}=await db.from("pareto_dashboard_snapshot").select("revision,snapshot,committed_at").eq("singleton",true).eq("owner_id",ownerId).maybeSingle();return error?null:projectParetoMarket(data,now);}catch{return null;}
 }
+// A newer row is not a qualified fallback merely because it says CLOSED.
+function qualifiedFallback(row){
+ try{
+  const u=new URL(row.sourceUrl);if(u.protocol!=="https:"||u.username||u.password)return false;
+  if(row.quoteAuthority==="PARETO")return row.sourceUrl===source;
+  if(row.quoteAuthority==="BLUEBELLY")return ["www.nasdaq.com","finance.yahoo.com","massive.com","www.massive.com","polygon.io","www.polygon.io"].includes(u.hostname);
+  return (["query1.finance.yahoo.com","query2.finance.yahoo.com"].includes(u.hostname)&&u.pathname.startsWith("/v8/finance/chart/"))||(u.hostname==="stooq.com"&&u.pathname==="/q/d/l/");
+ }catch{return false;}
+}
 export function mergeParetoPrices(feed,market){
  if(!market)return feed;
  const map=new Map(list(feed?.rows).map(r=>[r.ticker,r]));
@@ -54,7 +63,7 @@ export function mergeParetoPrices(feed,market){
   const old=map.get(r.ticker);
   // Exact ticker and currency only; preserve independently dated newer
   // fallback prices rather than presenting a stale canonical mark as current.
-  if(old?.currency&&old.currency!==r.currency||old?.status==="CLOSED"&&day(old.sessionDate)&&old.sessionDate>r.sessionDate)continue;
+  if(old?.currency&&old.currency!==r.currency||old?.status==="CLOSED"&&price(old.close)&&day(old.sessionDate)&&old.sessionDate>r.sessionDate&&qualifiedFallback(old))continue;
   map.set(r.ticker,{...r,name:old?.name||r.ticker});
  }
  const rows=[...map.values()],generatedAt=Date.parse(feed?.generatedAt)>Date.parse(market.generatedAt)?feed.generatedAt:market.generatedAt;

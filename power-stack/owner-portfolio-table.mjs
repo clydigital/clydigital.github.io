@@ -17,7 +17,7 @@ export function recentSession(date,now=new Date()){
  if(typeof date!=="string"||!/^20\d{2}-\d{2}-\d{2}$/.test(date))return false;
  const stamp=Date.parse(date+"T00:00:00Z");
  const today=Date.parse(now.toISOString().slice(0,10)+"T00:00:00Z");
- if(!Number.isFinite(stamp)||stamp>today)return false;
+ if(!Number.isFinite(stamp)||new Date(stamp).toISOString().slice(0,10)!==date||stamp>today)return false;
  let businessDays=0;
  for(let t=stamp+86400000;t<=today;t+=86400000){const day=new Date(t).getUTCDay();if(day&&day!==6)businessDays++;}
  return businessDays<=3; // Same business-day grace as producer.
@@ -36,8 +36,8 @@ export async function loadPriceFeed(fetcher=fetch,edition=null) {
   return mergeEditionQuotes(data,edition);
  } catch {return mergeEditionQuotes(null,edition);}
 }
-// Canonical manually published BB observations. Legacy tape remains only for instruments
-// not yet covered by BB; no new network call or schedule. Preserve listing identities.
+// Dated research observations may fill genuine gaps, never suppress qualified newer closes.
+// Preserve original listing identity and provenance; no new network requests.
 export function mergeEditionQuotes(feed,edition,now=new Date()){
  const universe=edition?.contract==="ps-investment-intelligence/1"&&Array.isArray(edition.universe)?edition.universe:null;
  if(!universe)return feed;
@@ -49,10 +49,25 @@ export function mergeEditionQuotes(feed,edition,now=new Date()){
  return {ticker:id,name:item.name,currency:q?.currency||null,status:available?"CLOSED":"UNAVAILABLE",close:available?q.price:null,sessionDate:available?q.asOf:null,changePct:available?num(q.changePct):null,change3dPct:available?num(q.change3dPct):null,change5dPct:available?num(q.change5dPct):null,sourceUrl:available?q.sourceUrl:null,quoteAuthority:"BLUEBELLY",technicals:null};};
  const editionStamp=Date.parse(edition.asOf||"");const editionValid=Number.isFinite(editionStamp)&&editionStamp<=now.getTime()&&now.getTime()-editionStamp<=72*3600000;
  const legacyStamp=Date.parse(feed?.generatedAt||"");const legacyValid=Number.isFinite(legacyStamp)&&legacyStamp<=now.getTime()&&now.getTime()-legacyStamp<=72*3600000;
- for(const item of legacy){const id=ticker(item.ticker);if(!id)continue;const bb=by.get(aliases[id]||id);if(bb){const q=bbRow(id,bb);rows.push(editionValid?q:{...q,status:"UNAVAILABLE",close:null,sessionDate:null,changePct:null,change3dPct:null,change5dPct:null,sourceUrl:null});used.add(aliases[id]||id);}else{rows.push(legacyValid?{...item,quoteAuthority:"LEGACY_UNCOVERED"}:{...item,status:"UNAVAILABLE",close:null,sessionDate:null,changePct:null,change3dPct:null,change5dPct:null,technicals:null,quoteAuthority:"LEGACY_UNCOVERED"});}}
- for(const [id,item] of by){if(used.has(id))continue;const q=bbRow(id,item);rows.push(editionValid?q:{...q,status:"UNAVAILABLE",close:null,sessionDate:null,changePct:null,change3dPct:null,change5dPct:null,sourceUrl:null});}
+ const unavailable=q=>({...q,status:"UNAVAILABLE",close:null,sessionDate:null,changePct:null,change3dPct:null,change5dPct:null,sourceUrl:null,technicals:null});
+ for(const item of legacy){
+  const id=ticker(item.ticker);if(!id)continue;
+  const bb=by.get(aliases[id]||id);
+  const live=legacyValid?{...item,quoteAuthority:"INDEPENDENT"}:unavailable({...item,quoteAuthority:"INDEPENDENT"});
+  // Use the same downstream source, currency, date and close validation before selecting.
+  const liveOk=quotes({rows:[live]},now).holding.has(id);
+  if(!bb){rows.push(liveOk?live:unavailable(live));continue;}
+  used.add(aliases[id]||id);
+  const q=editionValid?bbRow(id,bb):unavailable(bbRow(id,bb));
+  const archivedOk=quotes({rows:[q]},now).holding.has(id);
+  const compatible=!live.currency||!q.currency||live.currency===q.currency;
+  if(liveOk&&(!archivedOk||!compatible||live.sessionDate>=q.sessionDate))rows.push(live);
+  else if(archivedOk&&compatible)rows.push(q);
+  else rows.push(unavailable(live));
+ }
+ for(const [id,item] of by){if(used.has(id))continue;const q=bbRow(id,item);rows.push(editionValid?q:unavailable(q));}
  const generatedAt=editionValid&&(!legacyValid||editionStamp>=legacyStamp)?edition.asOf:legacyValid?feed.generatedAt:null;
- return {contractVersion:"power-stack-public-prices/1",generatedAt,rows,coverage:{tracked:rows.length,fresh:rows.filter(x=>x.status==="CLOSED"&&recentSession(x.sessionDate,now)).length},sourceMode:"BB_FIRST_MANUAL_EDITION"};
+ return {contractVersion:"power-stack-public-prices/1",generatedAt,rows,coverage:{tracked:rows.length,fresh:rows.filter(x=>x.status==="CLOSED"&&recentSession(x.sessionDate,now)).length},sourceMode:"NEWEST_QUALIFIED_CLOSE"};
 }
 function approvedBBSource(value){try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password&&["www.nasdaq.com","finance.yahoo.com","massive.com","www.massive.com","polygon.io","www.polygon.io"].includes(u.hostname)}catch{return false}}
 
@@ -107,7 +122,7 @@ export function quotes(feed,now=new Date()){
    close:price,day:num(raw.changePct),threeDay:num(raw.change3dPct),
    fiveDay:num(raw.change5dPct),session:raw.sessionDate,currency:raw.currency,
    technical:validatedDailyTechnical(raw.technicals,raw.sessionDate,price),
-   basis:raw.quoteAuthority==="PARETO"?"Pareto completed close (unadjusted)":raw.quoteAuthority==="BLUEBELLY"?"Archived research source-dated close":id==="BTC"?"BTC UTC daily sample":"Legacy exchange close (uncovered instrument)",
+   basis:raw.quoteAuthority==="PARETO"?"Pareto completed close (unadjusted)":raw.quoteAuthority==="BLUEBELLY"?"Archived research source-dated close":id==="BTC"?"BTC UTC daily sample":"Independent delayed exchange close",
   });
  }
  return {asOf:typeof feed?.generatedAt==="string"?feed.generatedAt:null,holding:result,watch:result,
@@ -116,7 +131,7 @@ export function quotes(feed,now=new Date()){
 
 /** Merge only source-qualified regular-session closes for already-private instruments.
  * Do not carry return metrics from an older session into a newer close. */
-export function applyOwnerCloseObservations(lines,observations,now=new Date(),canonicalTickers=new Set()) {
+export function applyOwnerCloseObservations(lines,observations,now=new Date()) {
  const best=new Map();
  for(const row of Array.isArray(observations)?observations:[]){
   const id=ticker(row?.ticker),date=row?.observed_on,price=typeof row?.price==="number"?row.price:typeof row?.price==="string"&&/^\d+(?:\.\d+)?$/.test(row.price)?Number(row.price):NaN;
@@ -129,15 +144,16 @@ export function applyOwnerCloseObservations(lines,observations,now=new Date(),ca
    ||(source==="Twelve Data / regular session close"&&["twelvedata.com","api.twelvedata.com"].includes(host));
   const recorded=Date.parse(row.source_recorded_at||row.ingested_at||"");
   if(!approved||!Number.isFinite(recorded)||recorded>now.getTime())continue;
-  const old=best.get(id);if(!old||date>old.observed_on||date===old.observed_on&&recorded>old.recorded)best.set(id,{...row,price,recorded});
+  const key=id+"|"+row.currency;const old=best.get(key);if(!old||date>old.observed_on||date===old.observed_on&&recorded>old.recorded)best.set(key,{...row,price,recorded});
  }
  let count=0;
  const updated=lines.map(line=>{
   if(!line.held&&!line.onWatchlist&&!line.ideaTracked)return line;
-  // Canonical BB membership wins even when its observation is missing or stale.
-  // Do not conceal a canonical gap using the historical private quote ledger.
-  if(canonicalTickers.has(line.ticker))return line;
-  const q=best.get(line.ticker);if(!q||line.currency&&line.currency!==q.currency||line.session&&line.session>=q.observed_on)return line;
+  // Same-session qualified observations retain their existing authority. A newer
+  // private close can fill a missing or older observation, never a different currency.
+  const id=ticker(line.ticker);const matches=line.currency?[best.get(id+"|"+line.currency)].filter(Boolean):[...best.entries()].filter(([k])=>k.startsWith(id+"|")).map(([,v])=>v);
+  const q=matches.length===1?matches[0]:null;
+  if(!q||line.session&&Number.isFinite(line.close)&&line.close>0&&line.session>=q.observed_on)return line;
   count++;
   return {...line,close:q.price,currency:q.currency,session:q.observed_on,day:null,threeDay:null,fiveDay:null,basis:"Private verified exchange close",quoteSource:q.source_name};
  });
@@ -149,19 +165,21 @@ function project(snapshot,priceFeed){
  for(const h of list(snapshot?.holdings,100)){
   const id=ticker(h.ticker);if(!id)continue;
   const p=h.position&&typeof h.position==="object"?h.position:{};
-  const q=scan.holding.get(id)||{};
+  const observed=scan.holding.get(id);const q=observed&&(!p.currency||p.currency===observed.currency)?observed:{};
   result.set(id,{ticker:id,name:safe(h.name,100)||id,held:true,onWatchlist:false,
-   quantity:num(p.quantity),currency:q.currency||safe(p.currency,8),quantityAsOf:safe(p.quantityAsOf,30),
+   quantity:num(p.quantity),currency:safe(p.currency,8)||q.currency||"",quantityAsOf:safe(p.quantityAsOf,30),
    close:q.close??null,day:q.day??null,threeDay:q.threeDay??null,
    fiveDay:q.fiveDay??null,session:q.session??null,basis:q.basis||"",action:safe(h.action,240),
    thesis:safe(h.verdict,240),entry:"",invalidation:safe(h.weakness,300)});
  }
  for(const w of list(snapshot?.watchlist,200)){
   const id=ticker(w.ticker);if(!id)continue;
-  const old=result.get(id)||{},q=scan.watch.get(id)||scan.holding.get(id)||{};
+  const old=result.get(id)||{},observed=scan.watch.get(id)||scan.holding.get(id);
+  const currency=old.currency||safe(w.currency,8);
+  const q=observed&&(!currency||currency===observed.currency)?observed:{};
   result.set(id,{ticker:id,name:old.name||safe(w.name,100)||id,
    held:old.held||false,onWatchlist:true,quantity:old.quantity??null,
-   currency:old.currency||q.currency||"",quantityAsOf:old.quantityAsOf||"",
+   currency:currency||q.currency||"",quantityAsOf:old.quantityAsOf||"",
    close:old.close??q.close??null,
    day:old.day??q.day??null,threeDay:old.threeDay??q.threeDay??null,
    fiveDay:old.fiveDay??q.fiveDay??null,session:old.session??q.session??null,
@@ -262,8 +280,7 @@ export async function initPortfolioTable(db,host,user,{edition=null}={}){
   &&Date.now()-feedAt<=72*3600000?priceFeed:null;
  const {lines:recorded,asOf}=project(data.snapshot,validFeed);
  const trackedIdeas=ideaResult.error?[]:(ideaResult.data||[]);
- const canonicalTickers=new Set((priceFeed?.rows??[]).filter(row=>row.quoteAuthority==="BLUEBELLY"||row.quoteAuthority==="PARETO").map(row=>ticker(row.ticker)).filter(Boolean));
- const merged=applyOwnerCloseObservations(expandMarketRows(recorded,trackedIdeas,validFeed,quotes(validFeed).holding),privateQuotes.error?[]:privateQuotes.data,new Date(),canonicalTickers);
+ const merged=applyOwnerCloseObservations(expandMarketRows(recorded,trackedIdeas,validFeed,quotes(validFeed).holding),privateQuotes.error?[]:privateQuotes.data,new Date());
  const lines=merged.lines;const weights=sleeveWeights(lines);
  const scopeFromHash=hash=>({"#holdings":"holdings","#watchlist":"watchlist",
   "#bonds":"bonds","#research":"ideas","#markets":"markets"})[hash]||"all";
@@ -286,7 +303,7 @@ export async function initPortfolioTable(db,host,user,{edition=null}={}){
  heading.append(title,el("span","Delayed closes · "+
   (validFeed?asOf:"feed unavailable or overdue")+
   (validFeed?" · "+eligibleNow+" source-qualified quotes":""),"ps-table-note"));
- heading.append(el("p",privateQuotes.error?"Private quote refresh unavailable; showing verified public observations only.":merged.count+" non-canonical instruments updated from newer private closes; Canonical and archived research gaps remain visible; unavailable same-session returns show —.","ps-table-note"));
+ heading.append(el("p",privateQuotes.error?"Private quote refresh unavailable; showing verified public observations only.":merged.count+" instruments updated from newer qualified private closes; Research gaps remain visible; unavailable same-session returns show —.","ps-table-note"));
  const opportunities=el("a","Review investment ideas →","ps-table-opportunities");
  opportunities.href="ideas.html";heading.append(opportunities);host.append(heading);
  const controls=el("div",null,"ps-table-controls"),input=el("input"),chips=el("div",null,"ps-table-chips");

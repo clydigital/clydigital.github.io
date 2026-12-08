@@ -47,17 +47,19 @@ export function expandMarketRows(base,ideas,feed,quoteMap=new Map()){
  }
  for(const idea of rows(ideas)){
   const ticker=validTicker(idea.ticker);if(!ticker)continue;
-  const old=combined.get(ticker),quote=quoteMap.get(ticker);
+  const old=combined.get(ticker),observed=quoteMap.get(ticker);
+  const currency=old?.currency||String(idea.currency||"");
+  const quote=observed&&(!currency||currency===observed.currency)&&(!old?.session||observed.session>=old.session)?observed:null;
   combined.set(ticker,{
    ticker,name:old?.name||String(idea.name||ticker).slice(0,110),
    held:old?.held||false,onWatchlist:old?.onWatchlist||false,
    ideaTracked:true,bond:isBondEtf(ticker),marketOnly:false,
    marketTracked:marketTickers.has(ticker),
    quantity:old?.quantity??null,quantityAsOf:old?.quantityAsOf||"",
-   currency:quote?.currency||old?.currency||String(idea.currency||""),
-   close:quote?.close??old?.close??null,day:quote?.day??old?.day??null,
-   threeDay:quote?.threeDay??old?.threeDay??null,fiveDay:quote?.fiveDay??old?.fiveDay??null,
-   session:quote?.session||old?.session||null,basis:quote?.basis||old?.basis||"",
+   currency:currency||quote?.currency||"",
+   close:quote?quote.close??null:old?.close??null,day:quote?quote.day??null:old?.day??null,
+   threeDay:quote?quote.threeDay??null:old?.threeDay??null,fiveDay:quote?quote.fiveDay??null:old?.fiveDay??null,
+   session:quote?quote.session??null:old?.session??null,basis:quote?quote.basis||"":old?.basis||"",
    action:old?.action||"",thesis:old?.thesis||String(idea.macro_reason||"").slice(0,250),
    entry:old?.entry||"",invalidation:old?.invalidation||""
   });
