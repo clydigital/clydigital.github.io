@@ -264,7 +264,12 @@ test("Figtree UI, icons and regional market bridge have font CSP and accessible 
  assert(styles.includes(".psr-mover-row"));
  assert(styles.includes("prefers-reduced-motion:reduce"));
  assert(bridge.includes("bluebelly-equity-coverage/1"));
- assert(bridge.includes("https://bluebelly-desk.vercel.app/api/markets/stocks"));
+ assert(!bridge.includes("vercel.app"));
+ assert(bridge.includes("loadBluebellyStockCoverage(){return null;}"));
+ const editorial=read("editorial-terminal.mjs");
+ assert(!editorial.includes("loadBluebellyStockCoverage"));
+ assert(editorial.includes("https://clydigital.github.io/pareto/"));
+ assert(!read("owner-opportunity-terminal.mjs").includes("bluebelly-desk.vercel.app"));
  for(const page of ["index","ideas","research","sectors","decisions","portfolio","archive"]){
   const html=read(page+".html");
   assert(html.includes("owner-figtree-visuals.css?v=20261113-fg1"),page);
@@ -273,7 +278,9 @@ test("Figtree UI, icons and regional market bridge have font CSP and accessible 
   assert(html.includes('src="auth-gate.mjs?v=20261207-close3d1"'),page);
  }
  for(const page of ["index","ideas"])
-  assert(read(page+".html").includes("connect-src 'self' https://qdtlrfgxpsnxajiptrno.supabase.co https://bluebelly-desk.vercel.app"));
+  assert(read(page+".html").includes("connect-src 'self' https://qdtlrfgxpsnxajiptrno.supabase.co;"));
+ assert(read("index.html").includes("Open current Pareto market data"));
+ assert(read("index.html").includes("Historical Bluebelly archive (not current)"));
 });
 
 

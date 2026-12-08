@@ -1,5 +1,4 @@
 // Power Stack editorial terminal — generic renderer, no private data in source.
-import {loadBluebellyStockCoverage} from "./owner-bluebelly-stocks.mjs?v=20261127-ema1";
 const finite=Number.isFinite, list=x=>Array.isArray(x)?x:[], txt=x=>typeof x==="string"?x.trim():"";
 const fmt=x=>finite(x)?x.toLocaleString("en-GB",{maximumFractionDigits:3,minimumFractionDigits:Math.abs(x)<10?3:2}):"—";
 const pct=x=>finite(x)?(x>0?"+":"")+x.toFixed(2)+"%":"—";
@@ -145,4 +144,11 @@ export function mountEditorial(page,main,p,legacy,options={}){
  for(const old of main.querySelectorAll("#ps-pareto-quick,#ps-pareto-format-20261130"))old.remove();
  main.prepend(root);return root;
 }
-export async function mountPublicEditorial(host){loadStyle();const root=node("section",undefined,"pse-terminal pse-public");mast(root,"index",{});const n=add(root,"p","Loading public Bluebelly observations…","pse-caption");host.replaceChildren(root);const data=await loadBluebellyStockCoverage();if(!data){n.textContent="Public feed unavailable. No current price or EMA position inferred.";return;}n.textContent="Public feed · dates and freshness shown per instrument. Investment actions are private; unlock protected records or use your saved local edition.";const dated=data.rows.filter(q=>q.status==="SOURCE_DATED"),sessions={};for(const q of dated)sessions[q.asOf]=(sessions[q.asOf]||0)+1;root.firstElementChild.remove();const h=node("div");mast(h,"index",{marketCoverage:{...data.coverage,sessionDates:sessions}});root.prepend(h.firstElementChild);stockPanel(root,publicRows(data),"Market watchlist",12);}
+export async function mountPublicEditorial(host){
+ loadStyle();
+ const root=node("section",undefined,"pse-terminal pse-public");
+ mast(root,"index",{});
+ add(root,"p","Current shared market research is in Pareto. Investment actions and owner observations remain private; unlock protected records or use your saved local edition. No current price or EMA position is inferred from this archive.","pse-caption");
+ const link=add(root,"a","Open current Pareto market intelligence");link.href="https://clydigital.github.io/pareto/";link.target="_blank";link.rel="noopener noreferrer";
+ host.replaceChildren(root);
+}
