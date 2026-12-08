@@ -1,6 +1,6 @@
 {
   "contractVersion": "power-stack-public-prices/1",
-  "generatedAt": "2026-12-08T00:32:13.758Z",
+  "generatedAt": "2026-12-08T07:51:13.870Z",
   "isDelayed": true,
   "description": "Completed sessions, delayed price changes and optional daily technical observations. Independent of Bluebelly and personal positions; not executable quotes.",
   "technicalContract": "power-stack-daily-technicals/1",
@@ -544,7 +544,7 @@
         "stochRsi14": 31.9,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 50.8,
-        "volumeToPrior20": 0.7
+        "volumeToPrior20": 0.71
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/AAPL?interval=1d&range=2y&includePrePost=false",
@@ -1018,7 +1018,7 @@
         "stochRsi14": 43.6,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 48.6,
-        "volumeToPrior20": 0.64
+        "volumeToPrior20": 0.67
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/AMZN?interval=1d&range=2y&includePrePost=false",
@@ -1534,7 +1534,7 @@
         "stochRsi14": 89.4,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 56,
-        "volumeToPrior20": 1.2
+        "volumeToPrior20": 1.21
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/BWXT?interval=1d&range=2y&includePrePost=false",
@@ -1613,7 +1613,7 @@
         "stochRsi14": 77.6,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 42.2,
-        "volumeToPrior20": 0.51
+        "volumeToPrior20": 0.6
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CCJ?interval=1d&range=2y&includePrePost=false",
@@ -1692,7 +1692,7 @@
         "stochRsi14": 41.5,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 43.9,
-        "volumeToPrior20": 0.76
+        "volumeToPrior20": 0.79
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CEG?interval=1d&range=2y&includePrePost=false",
@@ -1850,7 +1850,7 @@
         "stochRsi14": 33.2,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 38.3,
-        "volumeToPrior20": 1.06
+        "volumeToPrior20": 1.15
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CI?interval=1d&range=2y&includePrePost=false",
@@ -2087,7 +2087,7 @@
         "stochRsi14": 46.9,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 29.6,
-        "volumeToPrior20": 0.77
+        "volumeToPrior20": 0.78
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CRM?interval=1d&range=2y&includePrePost=false",
@@ -2324,7 +2324,7 @@
         "stochRsi14": 74.6,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 27.7,
-        "volumeToPrior20": 0.82
+        "volumeToPrior20": 0.85
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/CTVA?interval=1d&range=2y&includePrePost=false",
@@ -2719,7 +2719,7 @@
         "stochRsi14": 74.2,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 45.3,
-        "volumeToPrior20": 0.61
+        "volumeToPrior20": 0.65
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/DIA?interval=1d&range=2y&includePrePost=false",
@@ -3193,7 +3193,7 @@
         "stochRsi14": 95.3,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 53.7,
-        "volumeToPrior20": 0.53
+        "volumeToPrior20": 0.54
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/GDX?interval=1d&range=2y&includePrePost=false",
@@ -3351,7 +3351,7 @@
         "stochRsi14": 98.5,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 48.2,
-        "volumeToPrior20": 0.76
+        "volumeToPrior20": 0.77
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/GLD?interval=1d&range=2y&includePrePost=false",
@@ -3509,7 +3509,7 @@
         "stochRsi14": 74.7,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 47.1,
-        "volumeToPrior20": 0.66
+        "volumeToPrior20": 0.69
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/GOOGL?interval=1d&range=2y&includePrePost=false",
@@ -3588,7 +3588,7 @@
         "stochRsi14": 19.8,
         "stochRsiZone": "OVERSOLD",
         "rsi14": 38,
-        "volumeToPrior20": 0.85
+        "volumeToPrior20": 0.89
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/GRAB?interval=1d&range=2y&includePrePost=false",
@@ -4062,7 +4062,7 @@
         "stochRsi14": 61.9,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 40,
-        "volumeToPrior20": 0.7
+        "volumeToPrior20": 0.71
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/INTC?interval=1d&range=2y&includePrePost=false",
@@ -4378,7 +4378,7 @@
         "stochRsi14": 67.8,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 62.5,
-        "volumeToPrior20": 3.12
+        "volumeToPrior20": 3.13
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/LNG?interval=1d&range=2y&includePrePost=false",
@@ -4457,7 +4457,7 @@
         "stochRsi14": 39.3,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 46.1,
-        "volumeToPrior20": 0.96
+        "volumeToPrior20": 0.98
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/LQD?interval=1d&range=2y&includePrePost=false",
@@ -4931,7 +4931,7 @@
         "stochRsi14": 34.1,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 32.5,
-        "volumeToPrior20": 0.79
+        "volumeToPrior20": 0.8
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/MSFT?interval=1d&range=2y&includePrePost=false",
@@ -5010,7 +5010,7 @@
         "stochRsi14": 40.3,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 25.7,
-        "volumeToPrior20": 1.54
+        "volumeToPrior20": 1.53
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/MSTR?interval=1d&range=2y&includePrePost=false",
@@ -5089,7 +5089,7 @@
         "stochRsi14": 67.6,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 43.9,
-        "volumeToPrior20": 0.83
+        "volumeToPrior20": 0.84
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/MU?interval=1d&range=2y&includePrePost=false",
@@ -5247,7 +5247,7 @@
         "stochRsi14": 68.6,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 46.2,
-        "volumeToPrior20": 0.6
+        "volumeToPrior20": 0.62
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/NTR?interval=1d&range=2y&includePrePost=false",
@@ -5405,7 +5405,7 @@
         "stochRsi14": 60,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 43.4,
-        "volumeToPrior20": 1.09
+        "volumeToPrior20": 1.24
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/NVT?interval=1d&range=2y&includePrePost=false",
@@ -5642,7 +5642,7 @@
         "stochRsi14": 85.9,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 46.5,
-        "volumeToPrior20": 0.81
+        "volumeToPrior20": 0.83
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/PSX?interval=1d&range=2y&includePrePost=false",
@@ -5958,7 +5958,7 @@
         "stochRsi14": 78.6,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 51.3,
-        "volumeToPrior20": 1.06
+        "volumeToPrior20": 1.08
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/RSP?interval=1d&range=2y&includePrePost=false",
@@ -6353,7 +6353,7 @@
         "stochRsi14": 62.5,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 39.8,
-        "volumeToPrior20": 0.71
+        "volumeToPrior20": 0.73
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SMH?interval=1d&range=2y&includePrePost=false",
@@ -6511,7 +6511,7 @@
         "stochRsi14": 74.8,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 40.4,
-        "volumeToPrior20": 0.96
+        "volumeToPrior20": 0.97
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SNDK?interval=1d&range=2y&includePrePost=false",
@@ -6590,7 +6590,7 @@
         "stochRsi14": 59.7,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 41.9,
-        "volumeToPrior20": 0.81
+        "volumeToPrior20": 0.83
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SOXX?interval=1d&range=2y&includePrePost=false",
@@ -6713,7 +6713,7 @@
         "stochRsi14": 68.9,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 42,
-        "volumeToPrior20": 0.66
+        "volumeToPrior20": 0.68
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/SPY?interval=1d&range=2y&includePrePost=false",
@@ -7977,7 +7977,7 @@
         "stochRsi14": 97.7,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 59.8,
-        "volumeToPrior20": 0.66
+        "volumeToPrior20": 0.69
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/WPM?interval=1d&range=2y&includePrePost=false",
@@ -8135,7 +8135,7 @@
         "stochRsi14": 77.7,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 51.6,
-        "volumeToPrior20": 1.06
+        "volumeToPrior20": 1.07
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/XLB?interval=1d&range=2y&includePrePost=false",
@@ -8451,7 +8451,7 @@
         "stochRsi14": 64.2,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 49.6,
-        "volumeToPrior20": 1.01
+        "volumeToPrior20": 1.02
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/XLI?interval=1d&range=2y&includePrePost=false",
@@ -8530,7 +8530,7 @@
         "stochRsi14": 64.8,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 40.4,
-        "volumeToPrior20": 0.78
+        "volumeToPrior20": 0.79
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/XLK?interval=1d&range=2y&includePrePost=false",
@@ -8609,7 +8609,7 @@
         "stochRsi14": 66.7,
         "stochRsiZone": "NEUTRAL",
         "rsi14": 59,
-        "volumeToPrior20": 0.59
+        "volumeToPrior20": 0.6
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/XLP?interval=1d&range=2y&includePrePost=false",
@@ -8688,7 +8688,7 @@
         "stochRsi14": 88.2,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 56.7,
-        "volumeToPrior20": 0.97
+        "volumeToPrior20": 0.98
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/XLRE?interval=1d&range=2y&includePrePost=false",
@@ -8846,7 +8846,7 @@
         "stochRsi14": 94.4,
         "stochRsiZone": "OVERBOUGHT",
         "rsi14": 55.6,
-        "volumeToPrior20": 0.93
+        "volumeToPrior20": 0.94
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/XLV?interval=1d&range=2y&includePrePost=false",
