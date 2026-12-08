@@ -158,12 +158,51 @@ function closeStrip(parent,x){
  add(box,"strong",(h.change>=0?"+":"")+h.change.toFixed(2)+"% · "+cash(q,h.points[0].close)+" → "+cash(q,q.price));
  add(box,"small","Closing range "+cash(q,h.low)+" – "+cash(q,h.high));
 }
+
+/* Freshness triage v1. Projected owner/local data only; never refresh a date by re-rendering. */
+export function powerStackGapRows(p,mode,now=Date.now()){
+ const out=[],day=86400000,stamp=x=>typeof x==="string"&&Number.isFinite(Date.parse(x))&&Date.parse(x)<=now?Date.parse(x):null;
+ const add=(area,priority,cause,state,evidence,action)=>out.push({area,priority,cause,state,evidence,action});
+ const age=(area,value,days,priority,action)=>{const t=stamp(value);if(t===null)add(area,priority,"FRESHNESS","UNKNOWN","No valid source date",action);else if(now-t>=days*day)add(area,priority,"FRESHNESS","REVIEW DUE",value+" · "+Math.floor((now-t)/day)+" calendar days old",action);};
+ if(!p){add("Latest investment research","P1","ACCESS","NOT LOADED","No owner or saved edition loaded","Open latest research; do not infer missing private data");age("Public macro archive","2026-11-23",3,"P1","Review against Pareto; archived overview is not current");return out;}
+ if(mode!=="owner")add("Saved research edition","P1","PUBLICATION","OFFLINE","Saved copy is not automatically synced","Open latest owner research before relying on decisions");
+ age("Investment research edition",p.asOf,3,"P1","Review and publish changed investment findings only");
+ age("Macro evidence",p.macro?.sourceAsOf,3,"P1","Read latest Pareto macro evidence; refresh affected thesis");
+ age("Latest research sweep",p.sourceResearch?.latestSweep?.asOf,3,"P1","Compare newer Pareto investigations and issuer events");
+ const rows=list(p.watchlist),decisions=list(p.decisionWatch),map=new Map(rows.map(x=>[x.ticker,x]));
+ const stale=[],missing=[],unvalued=[],review=[],unknownDecisionDates=[];
+ for(const d of decisions){const x=map.get(d.ticker),q=x?.quote,t=stamp(q?.asOf),label=d.ticker+" ("+d.group+")";
+  if(t===null)missing.push(label);
+  else if(q.currency==="USD"&&p.paretoMarket?.session&&q.asOf.slice(0,10)<p.paretoMarket.session)stale.push(label+" "+q.asOf.slice(0,10));
+  else if(now-t>=5*day)stale.push(label+" "+q.asOf.slice(0,10));
+  if(!text(x?.valuation))unvalued.push(label);
+  const rt=stamp(d.asOf);if(rt===null)unknownDecisionDates.push(label);else if(now-rt>=3*day)review.push(label+" "+d.asOf.slice(0,10));
+ }
+ if(missing.length)add("Decision price coverage","P0","ACQUISITION","UNKNOWN",missing.join(", "),"Refresh exact instruments through existing market reader");
+ if(stale.length)add("Decision price freshness","P0","FRESHNESS","REVIEW DUE",stale.join(", "),"Check latest completed exchange session and source date; non-US age is advisory");
+ if(review.length||unknownDecisionDates.length)add("Decision review dates","P1","FRESHNESS","REVIEW DUE",[...review,...unknownDecisionDates.map(x=>x+" date unknown")].join(", "),"Revisit only affected decisions and retain old history");
+ if(unvalued.length)add("Decision valuation","P0","QUALIFICATION","MISSING",unvalued.join(", "),"Supply dated valuation and assumptions before a value-based allocation");
+ if(decisions.length>unvalued.length)add("Valuation qualification","P1","QUALIFICATION","UNVERIFIED","Existing valuation text is not a structured dated fair-value receipt","Check valuation method, source vintage and scenario range for decision candidates");
+ if(mode==="owner"&&!p.paretoMarket)add("Canonical market bridge","P1","ACCESS","UNKNOWN","No Pareto market receipt in this edition","Retry existing owner reader; preserve dated fallback");
+ return out.sort((a,b)=>a.priority.localeCompare(b.priority));
+}
+function renderPowerStackGaps(host,p,mode){
+ const rows=powerStackGapRows(p,mode),box=add(host,"section",undefined,"pp-panel");
+ add(box,"h2","Freshness & decision gaps");
+ add(box,"p",rows.filter(x=>x.priority==="P0").length+" decision blockers · "+rows.filter(x=>x.priority==="P1").length+" material review items","pp-muted");
+ const detail=add(box,"details",undefined,"pp-detail");add(detail,"summary","What needs updating?");
+ for(const x of rows){const item=add(detail,"article",undefined,"pp-research-card");add(item,"h3",x.priority+" · "+x.area+" · "+x.state);add(item,"small",x.cause);add(item,"p",x.evidence);add(item,"p","Next: "+x.action);}
+ add(detail,"p","Detection only. Three-day research and five-day price thresholds are review prompts; actual completed-session and issuer calendars take precedence. No orders, valuations or research records are changed.","pp-muted");
+ link(detail,"Open Pareto data health","https://clydigital.github.io/pareto/#data-health");
+}
+
 export function renderDesk(host,p,mode){
  host.replaceChildren();window.onhashchange=null;
- if(!p){add(host,"h1","Your investment desk");add(host,"p","No saved research edition. Open the latest private research, or view public market data in Pareto.");return;}
+ if(!p){add(host,"h1","Your investment desk");add(host,"p","No saved research edition. Open the latest private research, or view public market data in Pareto.");renderPowerStackGaps(host,null,mode);return;}
  const header=add(host,"header",undefined,"pp-heading");add(header,"p","POWER STACK / DECISION DESK","pp-kicker");add(header,"h1","What to do next.");
  if(p.paretoMarket)add(header,"p","Pareto market revision "+p.paretoMarket.revision+" · US session "+p.paretoMarket.session+" · "+p.paretoMarket.coverage.prices+"/"+p.paretoMarket.coverage.total+" canonical closes. Uncovered instruments use separately dated fallback prices.","pp-muted");
  add(header,"p",(mode==="owner"?"Latest owner edition":"Saved browser copy · not automatically refreshed")+" · "+localDate(p.asOf),"pp-muted");
+ renderPowerStackGaps(host,p,mode);
  const d=add(host,"section",undefined,"pp-panel");d.id="pp-decisions";add(d,"h2","Buy / Sell / Consider");
  const charts=new Map(p.manualChartWatch.map(x=>[x.ticker,x]));const quotes=new Map(p.watchlist.filter(x=>x.quote).map(x=>[x.ticker,x.quote]));const historyRows=new Map(p.watchlist.map(x=>[x.ticker,x]));const osc=new Map(list(p.oscillators).map(x=>[x.ticker,x]));
  const filters=add(d,"div",undefined,"pp-board-filters");

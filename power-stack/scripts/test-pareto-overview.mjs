@@ -39,3 +39,14 @@ test("price ladders use only source-dated close, never a historical chart mark",
 
 import {threeDayHistory} from "../pareto-home.mjs";
 test("three session close strip ends at authoritative close, rejects missing range and preserves raw dates",()=>{const q={price:12,currency:"USD",asOf:"2026-12-04"};const pts=[{date:"2026-12-01",close:10,currency:"USD"},{date:"2026-12-02",close:11,currency:"USD"},{date:"2026-12-03",close:9,currency:"USD"},{date:"2026-12-04",close:99,currency:"USD"}];const h=threeDayHistory(q,pts);assert.equal(h.points.at(-1).close,12);assert.equal(h.low,9);assert.equal(h.high,12);assert.ok(Math.abs(h.change-20)<1e-8);assert.equal(threeDayHistory(q,pts.slice(2)),null);assert.equal(threeDayHistory({...q,change3dPct:1},pts),null);});
+
+import {powerStackGapRows} from "../pareto-home.mjs";
+test("freshness triage distinguishes access from absent or stale evidence",()=>{
+ const now=Date.parse("2026-12-09T03:00:00+08:00");
+ const publicRows=powerStackGapRows(null,"public",now);assert.ok(publicRows.some(x=>x.cause==="ACCESS"));assert.ok(!publicRows.some(x=>x.priority==="P0"));
+ const p={asOf:"2026-12-08",macro:{sourceAsOf:"2026-12-01"},sourceResearch:{latestSweep:{asOf:"2026-12-08"}},paretoMarket:{session:"2026-12-07"},decisionWatch:[{ticker:"ABC",group:"BUY",asOf:"2026-12-01"},{ticker:"XYZ",group:"CONSIDER",asOf:"2026-12-08"}],watchlist:[{ticker:"ABC",valuation:"Fair value needs review",quote:{currency:"USD",asOf:"2026-12-04"}}]};
+ const rows=powerStackGapRows(p,"owner",now);
+ for(const area of ["Macro evidence","Decision price coverage","Decision price freshness","Decision review dates","Decision valuation","Valuation qualification"])assert.ok(rows.some(x=>x.area===area),area);
+ assert.ok(!rows.some(x=>x.area==="Investment research edition"));
+ assert.ok(powerStackGapRows(p,"saved",now).some(x=>x.area==="Saved research edition"));
+});
