@@ -41,7 +41,29 @@ export function projectParetoMarket(row,now=new Date()){
   technicalSeen.add(x.symbol);
   technicalRows.push({ticker:x.symbol,company:x.symbol,region:"US",currency:"USD",timeZone:"America/New_York",status:"SOURCE_DATED",asOf:session,price:x.price,changePct:move(x.returns?.["1"]),change3dPct:move(x.returns?.["3"]),change5dPct:move(x.returns?.["5"]),sourceUrl:technicalSource,sourceName:"Pareto · Twelve Data completed history (indicative)",emaScan:compact?null:x.scan,emaMeasurements:measurements,sessionFreshness:"SNAPSHOT_SESSION_ONLY",oscillator:m?{ticker:x.symbol,value:m.d,frame:"1D",asOf:session,source:"Pareto · Twelve Data"}:null});
  }
- return {revision:row.revision,session,generatedAt:s.generatedAt,rows,technicalRows,tracked:[...keys],coverage:{prices:rows.length,technicals:technicalRows.length,total:keys.size}};
+ // The newer owner-only universe contains provisional close-bridge measurements.
+ // They are observations, not native scans or evidence of crosses/holds.
+ const universe=s.universeDaily,universeRows=list(universe?.rows);
+ const dailyCounts=new Map();for(const u of universeRows)dailyCounts.set(u?.symbol,(dailyCounts.get(u?.symbol)||0)+1);
+ const closes=new Map(rows.map(r=>[r.ticker,r]));
+ if(universe?.session===session&&universeRows.length<=250)for(const u of universeRows){
+  const t=u?.symbol,q=closes.get(t);
+  if(!keys.has(t)||dailyCounts.get(t)!==1||u.session!==session||!q||!["NATIVE_HISTORY","PROVISIONAL_CLOSE_BRIDGE"].includes(u.basis)||!price(u.technicalClose)||Math.abs(u.technicalClose-q.close)>Math.max(.011,q.close*1e-7))continue;
+  if(u.basis==="NATIVE_HISTORY"?u.historySession!==session:!day(u.historySession)||u.historySession>=session)continue;
+  const bands=list(u.bands),measurements=[20,50].flatMap(period=>{
+   const matches=bands.filter(b=>b?.frame==="D"&&b.period===period),b=matches.length===1?matches[0]:null;
+   if(!b||b.anchorDay!==session||!["READY","SHORT_WARMUP"].includes(b.warmup)||!Number.isSafeInteger(b.sampleCount)||b.sampleCount<period||b.warmup==="READY"&&b.sampleCount<5*period||![b.lower,b.ema,b.upper].every(price)||b.lower>b.ema||b.ema>b.upper)return [];
+   return [{frame:"D",period,asOf:session,anchorDay:session,ema:b.ema,lower:b.lower,upper:b.upper,multiplier:1,warmup:b.warmup,sampleCount:b.sampleCount,band:u.technicalClose<b.lower?"below_lower":u.technicalClose>b.upper?"above_upper":"inside",side:u.technicalClose<b.ema?"below":u.technicalClose>b.ema?"above":"at",distancePct:100*(u.technicalClose/b.ema-1)}];
+  });
+  if(!measurements.length)continue;
+  const provisional=u.basis==="PROVISIONAL_CLOSE_BRIDGE",label=provisional?"Pareto · provisional close bridge; adjustment parity unverified":"Pareto · native daily history";
+  const existing=technicalRows.find(r=>r.ticker===t);
+  if(existing){existing.dailyLevels=measurements;existing.dailyBasis=u.basis;existing.dailySource=label;existing.dailyPrice=u.technicalClose;continue;}
+  const m=u.dailyStochRsi,d=m?.asOf===session&&finite(m.d)&&m.d>=0&&m.d<=100?m.d:null;
+  technicalSeen.add(t);
+  technicalRows.push({ticker:t,company:t,region:"US",currency:"USD",status:"SOURCE_DATED",asOf:session,price:u.technicalClose,changePct:q.changePct,change3dPct:q.change3dPct,change5dPct:q.change5dPct,sourceUrl:source,sourceName:label,emaScan:null,emaMeasurements:null,dailyLevels:measurements,dailyBasis:u.basis,dailySource:label,dailyPrice:u.technicalClose,sessionFreshness:provisional?"PROVISIONAL_CLOSE_BRIDGE":"SNAPSHOT_SESSION_ONLY",oscillator:d===null?null:{ticker:t,value:d,frame:"1D",asOf:session,source:label}});
+ }
+ return {revision:row.revision,session,generatedAt:s.generatedAt,rows,technicalRows,tracked:[...keys],coverage:{prices:rows.length,technicals:technicalRows.length,total:keys.size,provisionalDaily:technicalRows.filter(r=>r.dailyBasis==="PROVISIONAL_CLOSE_BRIDGE").length,nativeDaily:technicalRows.filter(r=>r.dailyBasis==="NATIVE_HISTORY").length}};
 }
 export async function loadParetoMarket(db,ownerId,now=new Date()){
  if(!db||typeof ownerId!=="string"||!ownerId)return null;

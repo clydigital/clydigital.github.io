@@ -33,3 +33,13 @@ test("priority compact technical evidence feeds PowerStack without inventing ful
  expanded.snapshot.sharedHistoryRows=[invalid];assert.equal(projectParetoMarket(expanded,now).technicalRows.some(x=>x.ticker==="AMZN"),false);
  }
 });
+
+ test("universe daily close bridge is displayed as provisional measurements, never a native scan",()=>{
+ const input=structuredClone(row);const t="NVDA",close=138.81;
+ input.snapshot.universeDaily={session,rows:[{symbol:t,session,basis:"PROVISIONAL_CLOSE_BRIDGE",historySession:"2026-12-03",technicalClose:close,bands:[{frame:"D",period:20,anchorDay:session,warmup:"READY",sampleCount:100,ema:145,lower:140,upper:150},{frame:"D",period:50,anchorDay:session,warmup:"READY",sampleCount:250,ema:150,lower:143,upper:157}],dailyStochRsi:{asOf:session,d:21}}]};
+ const market=projectParetoMarket(input,now),r=market.technicalRows.find(x=>x.ticker===t);
+ assert.equal(r.dailyBasis,"PROVISIONAL_CLOSE_BRIDGE");assert.equal(r.emaScan,null);assert.equal(r.dailyLevels.length,2);assert.equal(r.dailyLevels[0].band,"below_lower");assert.equal(market.coverage.provisionalDaily,1);
+ const d=projectEdition({contract:"ps-investment-intelligence/1",asOf:at,universe:[{ticker:t}]},[],null,null,[],market);assert.equal(d.dailyTechnical[0].dailyBasis,"PROVISIONAL_CLOSE_BRIDGE");assert.equal(projectEdition(d).dailyTechnical.length,1);
+ const bad=structuredClone(input);bad.snapshot.universeDaily.rows[0].technicalClose=100;assert.equal(projectParetoMarket(bad,now).technicalRows.some(x=>x.ticker===t),false);
+ const duplicate=structuredClone(input);duplicate.snapshot.universeDaily.rows.push(duplicate.snapshot.universeDaily.rows[0]);assert.equal(projectParetoMarket(duplicate,now).technicalRows.some(x=>x.ticker===t),false);
+ });
