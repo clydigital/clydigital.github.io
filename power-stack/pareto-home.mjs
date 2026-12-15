@@ -206,6 +206,31 @@ function renderPowerStackGaps(host,p,mode){
  link(detail,"Open Pareto data health","https://clydigital.github.io/pareto/#data-health");
 }
 
+// Personal EODHD and OTC gold observations remain in memory, not offline copies.
+export function projectPersonalDaily(bursa,gold,now=new Date()){
+ const out=[],positive=x=>Number.isFinite(x)&&x>0,day=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(Date.parse(x)).toISOString().slice(0,10)===x;
+ const dateOK=x=>day(x)&&Date.parse(x)<=+now&&+now-Date.parse(x)<=7*86400000;
+ const alias={"MY:5141":"DAYANG","MY:6742":"YTLPOWR","MY:5347":"TENAGA"};
+ const band=(b,n,count,asOf)=>b?.period===n&&b.multiplier===1&&Number.isSafeInteger(count)&&count>=n&&(b.sampleCount===count)&&["READY","SHORT_WARMUP"].includes(b.warmup??b.status)&&(b.warmup??b.status)===(count>=5*n?"READY":"SHORT_WARMUP")&&[b.lower,b.ema,b.upper].every(positive)&&b.lower<=b.ema&&b.ema<=b.upper?{period:n,frame:"D",asOf,anchorDay:asOf,ema:b.ema,lower:b.lower,upper:b.upper,warmup:b.warmup??b.status,sampleCount:count}:null;
+ for(const x of list(bursa).slice(0,3)){
+  const p=x?.payload,id=p?.instrumentId,ticker=alias[id];
+  if(!ticker||out.some(r=>r.ticker===ticker)||p.version!==1||p.source!=="EODHD"||p.scope!=="PERSONAL_ONLY"||p.currency!=="MYR"||p.symbol!==id.slice(3)+".KLSE"||p.adjustment!=="PROVIDER_ADJUSTED_CLOSE"||p.calendar!=="UNVERIFIED"||!dateOK(p.asOf)||!Number.isFinite(Date.parse(p.retrievedAt))||Date.parse(p.retrievedAt)>+now||!positive(p.adjustedClose)||!positive(p.rawClose))continue;
+  const d=list(p.frames).find(f=>f.frame==="D"),last=list(p.bars).at(-1);
+  if(!d||d.asOf!==p.asOf||d.qualification!=="CALENDAR_UNVERIFIED"||d.adjustedClose!==p.adjustedClose||d.sampleCount!==list(p.bars).length||last?.date!==p.asOf||last.adjusted_close!==p.adjustedClose||last.close!==p.rawClose)continue;
+  const dailyLevels=[20,50].map(n=>band(list(d.bands).find(b=>b.period===n),n,d.sampleCount,p.asOf)).filter(Boolean);
+  if(dailyLevels.length)out.push({ticker,asOf:p.asOf,dailyCurrency:"MYR",dailyPrice:p.adjustedClose,dailyLevels,dailySource:"EODHD personal adjusted close · calendar unverified",rawClose:p.rawClose});
+ }
+ const q=gold?.result,d=list(q?.frames).find(f=>f.frame==="D"),date=q?.asOf?.slice(0,10);
+ if(gold?.status==="READABLE"&&q?.symbol==="XAUUSD"&&q.status==="INDICATIVE"&&dateOK(date)&&positive(q.close)&&d){
+  const dailyLevels=[20,50].map(n=>band(list(d.bands).find(b=>b.period===n),n,d.bars,date)).filter(Boolean);
+  if(dailyLevels.length)out.push({ticker:"XAUUSD",asOf:date,dailyCurrency:"USD",dailyPrice:q.close,dailyLevels,dailySource:"Biquote OTC gold · broker indicative, not exchange settlement"});
+ }
+ return out;
+}
+async function loadPersonalDaily(db,id){
+ const [bursa,gold]=await Promise.allSettled([db.from("pareto_bursa_personal").select("payload").eq("owner_id",id).limit(3),import("../pareto/biquote-public.js").then(m=>m.readBiquoteGold())]);
+ return projectPersonalDaily(bursa.status==="fulfilled"&&!bursa.value.error?bursa.value.data:[],gold.status==="fulfilled"?gold.value:null);
+}
 export function renderDesk(host,p,mode){
  host.replaceChildren();window.onhashchange=null;
  if(!p){add(host,"h1","Your investment desk");add(host,"p","No saved research edition. Open the latest private research, or view public market data in Pareto.");renderPowerStackGaps(host,null,mode);return;}
@@ -214,13 +239,13 @@ export function renderDesk(host,p,mode){
  add(header,"p",(mode==="owner"?"Latest owner edition":"Saved browser copy · not automatically refreshed")+" · "+localDate(p.asOf),"pp-muted");
  renderPowerStackGaps(host,p,mode);
  const d=add(host,"section",undefined,"pp-panel");d.id="pp-decisions";add(d,"h2","Buy / Sell / Consider");
- const technical=new Map(list(p.dailyTechnical).map(x=>[x.ticker,x]));
+ const technical=new Map([...list(p.dailyTechnical),...(mode==="owner"?list(p.personalDaily):[])].map(x=>[x.ticker,x]));
  function dailyCard(parent,ticker,quote){
   const t=technical.get(ticker);
   const box=add(parent,"div",undefined,"pp-detail-field");
   add(box,"strong","Daily technical conditions");
-  if(!t||quote?.currency&&quote.currency!=="USD"||quote?.asOf&&quote.asOf>t.asOf){add(box,"small","Current matching 20D / 50D history unavailable","pp-muted");return;}
-  add(box,"small",t.asOf+" · "+t.dailySource,"pp-muted");
+  if(!t||quote?.currency&&quote.currency!==(t.dailyCurrency||"USD")||quote?.asOf&&quote.asOf>t.asOf){add(box,"small","Current matching 20D / 50D history unavailable","pp-muted");return;}
+  add(box,"small",t.asOf+" · "+t.dailySource,"pp-muted");if(t.dailyCurrency)add(box,"small",t.dailyCurrency+" "+fmt(t.dailyPrice)+" technical reference"+(t.rawClose?" · raw close "+fmt(t.rawClose):""),"pp-muted");
   for(const n of [20,50]){
    const b=t.dailyLevels.find(x=>x.period===n);
    if(!b){add(box,"small",n+"D EMA unavailable","pp-muted");continue;}
@@ -332,13 +357,13 @@ export async function mountParetoHome({url,key,explicitUnlock=false}){
    if(attempt!==epoch)return;
    if(identity.error||identity.data?.user?.id!==id||identity.data?.user?.app_metadata?.provider!=="google"||access.error||access.data?.owner_user_id!==id||access.data?.legacy_source_retired!==true){publicView("Owner access could not be verified. Protected research remains locked.");return;}
    owner=id;
-   const [edition,tracker,observations,pareto]=await Promise.all([db.from("power_stack_intelligence_editions").select("edition_as_of,payload").eq("owner_user_id",id).order("edition_as_of",{ascending:false}).limit(1).maybeSingle(),db.from("power_stack_idea_tracker").select("ticker,name").eq("owner_user_id",id),db.from("power_stack_quote_observations").select("ticker,price,currency,observed_on,source_name,timestamp_basis").eq("owner_user_id",id).order("observed_on",{ascending:false}).limit(1000),loadParetoMarket(db,id)]);
+   const [edition,tracker,observations,pareto,personalDaily]=await Promise.all([db.from("power_stack_intelligence_editions").select("edition_as_of,payload").eq("owner_user_id",id).order("edition_as_of",{ascending:false}).limit(1).maybeSingle(),db.from("power_stack_idea_tracker").select("ticker,name").eq("owner_user_id",id),db.from("power_stack_quote_observations").select("ticker,price,currency,observed_on,source_name,timestamp_basis").eq("owner_user_id",id).order("observed_on",{ascending:false}).limit(1000),loadParetoMarket(db,id),loadPersonalDaily(db,id)]);
    if(attempt!==epoch||owner!==id)return;
    let tape=null;try{const response=await fetch("./market-prices.json",{cache:"no-store",signal:AbortSignal.timeout(4000)});if(response.ok)tape=await response.json();}catch{}
    if(attempt!==epoch||owner!==id)return;
    const p=edition.error?null:projectEdition(edition.data?.payload,tracker.error?[]:tracker.data,access.data.snapshot,tape,observations.error?[]:observations.data,pareto);
    if(!p){publicView("Latest private edition unavailable. Any displayed saved copy is dated and separate.");return;}
-   ownerView(p,Boolean(tracker.error),edition.error?null:projectEdition(edition.data?.payload,tracker.error?[]:tracker.data,access.data.snapshot,tape,observations.error?[]:observations.data));if(/^#pp-(decisions|watchlist|categories|portfolio|research)$/.test(location.hash))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+   p.personalDaily=personalDaily;ownerView(p,Boolean(tracker.error),edition.error?null:projectEdition(edition.data?.payload,tracker.error?[]:tracker.data,access.data.snapshot,tape,observations.error?[]:observations.data));if(/^#pp-(decisions|watchlist|categories|portfolio|research)$/.test(location.hash))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }catch(e){if(attempt===epoch)publicView("Session or research unavailable. Retry Open latest research; saved copies remain dated.");}
   finally{busy=false;}
  }
