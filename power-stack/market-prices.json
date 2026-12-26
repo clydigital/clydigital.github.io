@@ -1,6 +1,6 @@
 {
   "contractVersion": "power-stack-public-prices/1",
-  "generatedAt": "2026-12-25T17:47:39.277Z",
+  "generatedAt": "2026-12-26T02:36:22.098Z",
   "isDelayed": true,
   "description": "Completed sessions, delayed price changes and optional daily technical observations. Independent of Bluebelly and personal positions; not executable quotes.",
   "technicalContract": "power-stack-daily-technicals/1",
@@ -359,17 +359,13 @@
       "providerSymbol": "688825.SS",
       "currency": "CNY",
       "status": "CLOSED",
-      "sessionDate": "2026-12-24",
-      "close": 37.41,
-      "previousClose": 37.22,
-      "changePct": 0.51,
-      "change3dPct": -7.63,
-      "change5dPct": -7.675,
+      "sessionDate": "2026-12-25",
+      "close": 36.98,
+      "previousClose": 37.41,
+      "changePct": -1.149,
+      "change3dPct": -3.168,
+      "change5dPct": -10.633,
       "closeHistory": [
-        {
-          "date": "2026-12-21",
-          "close": 40.5
-        },
         {
           "date": "2026-12-22",
           "close": 38.19
@@ -381,18 +377,22 @@
         {
           "date": "2026-12-24",
           "close": 37.41
+        },
+        {
+          "date": "2026-12-25",
+          "close": 36.98
         }
       ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "UNAVAILABLE",
-        "asOf": "2026-12-24",
+        "asOf": "2026-12-25",
         "timeframe": "1D",
         "reason": "NEED_250_COMPLETED_SESSIONS",
         "indicatorBasis": "Completed daily unadjusted OHLC; not 4H, intraday, broker or split-adjusted",
-        "stochRsiD": 19.43,
+        "stochRsiD": 5.77,
         "stochRsiDMethod": "14,14,3,3 SMA D",
-        "lookbackSessions": 103
+        "lookbackSessions": 104
       },
       "sourceName": "Yahoo Finance daily chart (unofficial, delayed)",
       "sourceUrl": "https://query2.finance.yahoo.com/v8/finance/chart/688825.SS?interval=1d&range=2y&includePrePost=false",
@@ -1430,17 +1430,13 @@
       "providerSymbol": null,
       "currency": "USD",
       "status": "CLOSED",
-      "sessionDate": "2026-12-24",
-      "close": 49033.2107,
-      "previousClose": 46982.2604,
-      "changePct": 4.365,
-      "change3dPct": 8.78,
-      "change5dPct": 4.04,
+      "sessionDate": "2026-12-25",
+      "close": 49914.2438,
+      "previousClose": 49033.2107,
+      "changePct": 1.797,
+      "change3dPct": 2.445,
+      "change5dPct": 8.628,
       "closeHistory": [
-        {
-          "date": "2026-12-21",
-          "close": 45075.7608
-        },
         {
           "date": "2026-12-22",
           "close": 48722.9261
@@ -1452,12 +1448,16 @@
         {
           "date": "2026-12-24",
           "close": 49033.2107
+        },
+        {
+          "date": "2026-12-25",
+          "close": 49914.2438
         }
       ],
       "technicals": {
         "contractVersion": "power-stack-daily-technicals/1",
         "status": "UNAVAILABLE",
-        "asOf": "2026-12-24",
+        "asOf": "2026-12-25",
         "timeframe": "1D",
         "reason": "NEED_250_COMPLETED_SESSIONS",
         "indicatorBasis": "Completed daily unadjusted OHLC; not 4H, intraday, broker or split-adjusted"
